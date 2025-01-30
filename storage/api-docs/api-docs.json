@@ -1,0 +1,2242 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "PURI Swagger",
+        "description": "PURI Swagger Application API",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/app-configuration": {
+            "get": {
+                "tags": [
+                    "AppConfiguration"
+                ],
+                "summary": "Get app configuration",
+                "description": "Get app configuration",
+                "operationId": "getAppConfig",
+                "responses": {
+                    "200": {
+                        "description": "App configuration data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/app-versions": {
+            "get": {
+                "tags": [
+                    "AppVersion"
+                ],
+                "summary": "Get all versions",
+                "description": "Get all versions",
+                "operationId": "getAppVersions",
+                "responses": {
+                    "200": {
+                        "description": "AppVersions data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/app-versions/{id}": {
+            "get": {
+                "tags": [
+                    "AppVersion"
+                ],
+                "summary": "Get version by id",
+                "description": "Get version by id",
+                "operationId": "getAppVersionById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a version",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "AppVersion data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/master-assays": {
+            "get": {
+                "tags": [
+                    "Master Assays"
+                ],
+                "summary": "Get all master assays",
+                "description": "Get all master assays",
+                "operationId": "getMasterAssays",
+                "responses": {
+                    "200": {
+                        "description": "Master Assays data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/master-assays/{id}": {
+            "get": {
+                "tags": [
+                    "Master Assays"
+                ],
+                "summary": "Get master assay by id",
+                "description": "Get master assay by id",
+                "operationId": "getMasterAssayById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a master assay",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Master Assay data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/assay-templates": {
+            "get": {
+                "tags": [
+                    "Assay Templates"
+                ],
+                "summary": "Get all assay templates",
+                "description": "Get all assay templates",
+                "operationId": "getAssayTemplates",
+                "responses": {
+                    "200": {
+                        "description": "Assay Templates data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/assay-templates/{id}": {
+            "get": {
+                "tags": [
+                    "Assay Templates"
+                ],
+                "summary": "Get assay template by id",
+                "description": "Get assay template by id",
+                "operationId": "getAssayTemplateById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a assay template",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Assay Template data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/assay-item-templates": {
+            "get": {
+                "tags": [
+                    "Assay Templates"
+                ],
+                "summary": "Get all assay item templates",
+                "description": "Get all assay item templates",
+                "operationId": "getAssayItemTemplates",
+                "responses": {
+                    "200": {
+                        "description": "Assay Item Templates data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/assay-item-templates/{id}": {
+            "get": {
+                "tags": [
+                    "Assay Templates"
+                ],
+                "summary": "Get assay item template by id",
+                "description": "Get assay item template by id",
+                "operationId": "getAssayItemTemplateById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a assay template",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Assay Item Template data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/brands": {
+            "get": {
+                "tags": [
+                    "Brand"
+                ],
+                "summary": "Get all brands",
+                "description": "Get all brands",
+                "operationId": "getBrands",
+                "responses": {
+                    "200": {
+                        "description": "Brands data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/brand/{id}": {
+            "get": {
+                "tags": [
+                    "Brand"
+                ],
+                "summary": "Get brand by id",
+                "description": "Get brand by id",
+                "operationId": "getBrandById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a brand",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Brand data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/companies": {
+            "get": {
+                "tags": [
+                    "Company"
+                ],
+                "summary": "Get all companies",
+                "description": "Get all companies",
+                "operationId": "getCompanies",
+                "responses": {
+                    "200": {
+                        "description": "Companies data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/companies/{id}": {
+            "get": {
+                "tags": [
+                    "Company"
+                ],
+                "summary": "Get company by id",
+                "description": "Get company by id",
+                "operationId": "getCompanyById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a company",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Company data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/consent-users": {
+            "get": {
+                "tags": [
+                    "Consent"
+                ],
+                "summary": "Get all consent users",
+                "description": "Get all consent users",
+                "operationId": "getConsentUsers",
+                "responses": {
+                    "200": {
+                        "description": "Consent Users data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/consent-users/{id}": {
+            "get": {
+                "tags": [
+                    "Consent"
+                ],
+                "summary": "Get consent user by id",
+                "description": "Get consent user by id",
+                "operationId": "getConsentUserById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a consent user",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consent User data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/consent-texts": {
+            "get": {
+                "tags": [
+                    "Consent"
+                ],
+                "summary": "Get all consent texts",
+                "description": "Get all consent texts",
+                "operationId": "getConsentTexts",
+                "responses": {
+                    "200": {
+                        "description": "Consent Texts data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/consent-texts/{id}": {
+            "get": {
+                "tags": [
+                    "Consent"
+                ],
+                "summary": "Get consent text by id",
+                "description": "Get consent text by id",
+                "operationId": "getConsentTextById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a consent text",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consent Text data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/countries": {
+            "get": {
+                "tags": [
+                    "Country"
+                ],
+                "summary": "Get all countries",
+                "description": "Get all countries",
+                "operationId": "getCountries",
+                "responses": {
+                    "200": {
+                        "description": "Countries data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/countries/{id}": {
+            "get": {
+                "tags": [
+                    "Country"
+                ],
+                "summary": "Get country by id",
+                "description": "Get country by id",
+                "operationId": "getCountryById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a country",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Country data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/diagnoses": {
+            "get": {
+                "tags": [
+                    "Diagnoses"
+                ],
+                "summary": "Get all users diagnoses",
+                "description": "Get all users diagnoses",
+                "operationId": "getDiagnoses",
+                "responses": {
+                    "200": {
+                        "description": "Users diagnoses data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/diagnoses/{id}": {
+            "get": {
+                "tags": [
+                    "Diagnoses"
+                ],
+                "summary": "Get user diagnoses by id",
+                "description": "Get user diagnoses by id",
+                "operationId": "getDiagnoseById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a diagnoses",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User diagnose data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/diagnoses-illness": {
+            "get": {
+                "tags": [
+                    "Diagnoses"
+                ],
+                "summary": "Get all diagnoses illness",
+                "description": "Get all diagnoses illness",
+                "operationId": "getDiagnosesIllness",
+                "responses": {
+                    "200": {
+                        "description": "Diagnoses Illness active data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/diagnoses-illness/{id}": {
+            "get": {
+                "tags": [
+                    "Diagnoses"
+                ],
+                "summary": "Get diagnoses illness by id",
+                "description": "Get diagnoses illness by id",
+                "operationId": "getDiagnosesIllnessById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a diagnoses",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Diagnoses Illness data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/pubsub": {
+            "post": {
+                "tags": [
+                    "Subscription"
+                ],
+                "summary": "Listen for Android events",
+                "description": "Listen for Android events",
+                "operationId": "listenAndroid",
+                "responses": {
+                    "200": {
+                        "description": "Android Event data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/pubsub-ios": {
+            "post": {
+                "tags": [
+                    "Subscription"
+                ],
+                "summary": "Listen for Apple events",
+                "description": "Listen for Apple events",
+                "operationId": "listenApple",
+                "responses": {
+                    "200": {
+                        "description": "Apple Event data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/images": {
+            "get": {
+                "tags": [
+                    "Image"
+                ],
+                "summary": "Get all images",
+                "description": "Get all images",
+                "operationId": "getImages",
+                "responses": {
+                    "200": {
+                        "description": "Images data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/images/{id}": {
+            "get": {
+                "tags": [
+                    "Image"
+                ],
+                "summary": "Get image by id",
+                "description": "Get image by id",
+                "operationId": "getImageById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a image",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Image data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/languages": {
+            "get": {
+                "tags": [
+                    "Language"
+                ],
+                "summary": "Get all languages",
+                "description": "Get all languages",
+                "operationId": "getLanguages",
+                "responses": {
+                    "200": {
+                        "description": "Languages data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/languages/{id}": {
+            "get": {
+                "tags": [
+                    "Language"
+                ],
+                "summary": "Get language by id",
+                "description": "Get language by id",
+                "operationId": "getLanguageById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a language",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Language data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/languages-texts": {
+            "get": {
+                "tags": [
+                    "Language"
+                ],
+                "summary": "Get all languages texts",
+                "description": "Get all languages texts",
+                "operationId": "getLanguageTexts",
+                "responses": {
+                    "200": {
+                        "description": "Languages data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/languages-texts/{id}": {
+            "get": {
+                "tags": [
+                    "Language"
+                ],
+                "summary": "Get language text by id",
+                "description": "Get language text by id",
+                "operationId": "getLanguageTextById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a language text",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Language Text data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/products": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get all products",
+                "description": "Get all products",
+                "operationId": "getProducts",
+                "responses": {
+                    "200": {
+                        "description": "Products data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get product by name",
+                "description": "Get product by name",
+                "operationId": "getProductByName",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "description": "Name",
+                                        "type": "name"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Product data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/products/{id}": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get product by id",
+                "description": "Get product by id",
+                "operationId": "getProductById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a product",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Product data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/products/favourite/{productId}": {
+            "post": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Set product as favourite / not favourite",
+                "description": "Set product as favourite / not favourite",
+                "operationId": "setFavouriteProduct",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a product",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "properties": {
+                                    "is_favourite": {
+                                        "description": "Is favourite",
+                                        "type": "is_favourite"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Favourite product set as favourite / not favourite"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/products-categories": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get all product categories",
+                "description": "Get all product categories",
+                "operationId": "getProductCategories",
+                "responses": {
+                    "200": {
+                        "description": "Product Categories data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/product-categories/{id}": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get product category by id",
+                "description": "Get product category by id",
+                "operationId": "getProductCategoryById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a product category",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Product Category data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/chart/{productId}": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get chart by product id",
+                "description": "Get chart by product id",
+                "operationId": "getChart",
+                "parameters": [
+                    {
+                        "parameter": "productId",
+                        "name": "productId",
+                        "in": "path",
+                        "description": "The ID specific to a product",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Chart data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/cancel-subscription": {
+            "post": {
+                "tags": [
+                    "Subscription"
+                ],
+                "summary": "Cancel an active subscription",
+                "description": "Cancel an active subscription",
+                "operationId": "cancelSubscription",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "properties": {
+                                    "device_type": {
+                                        "description": "Device type",
+                                        "type": "device_type"
+                                    },
+                                    "product_id": {
+                                        "description": "Product id",
+                                        "type": "product_id"
+                                    },
+                                    "token": {
+                                        "description": "Token",
+                                        "type": "token"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Subscription canceled"
+                    },
+                    "422": {
+                        "description": "Fail to cancel subscription"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/subscriptions": {
+            "get": {
+                "tags": [
+                    "Subscription"
+                ],
+                "summary": "Get active subscription for current user",
+                "description": "Get active subscription for current user",
+                "operationId": "getSubscriptions",
+                "responses": {
+                    "200": {
+                        "description": "Subscriptions data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/reports": {
+            "post": {
+                "tags": [
+                    "Reports"
+                ],
+                "summary": "Get reports by assay id",
+                "description": "Get reports by assay id",
+                "operationId": "reportsByAssay",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a assay",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reports filtered by assay"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/results": {
+            "get": {
+                "tags": [
+                    "Result"
+                ],
+                "summary": "Get all results",
+                "description": "Get all results",
+                "operationId": "getResults",
+                "responses": {
+                    "200": {
+                        "description": "Results data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Result"
+                ],
+                "summary": "Create result",
+                "description": "Create result",
+                "operationId": "createResult",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "product_id",
+                                    "date",
+                                    "master_assay_data"
+                                ],
+                                "properties": {
+                                    "product_id": {
+                                        "description": "Product id",
+                                        "type": "product_id"
+                                    },
+                                    "date": {
+                                        "description": "Date",
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "master_assay_data": {
+                                        "description": "Master assay data",
+                                        "type": "master_assay_data"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Result added successfully!"
+                    },
+                    "400": {
+                        "description": "Wrong data sent to server."
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/resultsByAssay": {
+            "post": {
+                "tags": [
+                    "Result"
+                ],
+                "summary": "Get result by assay id",
+                "description": "Get result by assay id",
+                "operationId": "getResultsByAssay",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a assay",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Results data filtered by assay"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/results/{id}": {
+            "get": {
+                "tags": [
+                    "Result"
+                ],
+                "summary": "Get result by id",
+                "description": "Get result by id",
+                "operationId": "getResultById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a result",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Result data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/listen-stripe": {
+            "post": {
+                "tags": [
+                    "Subscription"
+                ],
+                "summary": "Listen for Stripe events",
+                "description": "Listen for Stripe events",
+                "operationId": "listen",
+                "responses": {
+                    "200": {
+                        "description": "Stripe Event data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/themes": {
+            "get": {
+                "tags": [
+                    "Theme"
+                ],
+                "summary": "Get all themes",
+                "description": "Get all themes",
+                "operationId": "getThemes",
+                "responses": {
+                    "200": {
+                        "description": "Themes data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/themes/{id}": {
+            "get": {
+                "tags": [
+                    "Theme"
+                ],
+                "summary": "Get theme by id",
+                "description": "Get theme by id",
+                "operationId": "getThemeById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a theme",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Theme data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/units": {
+            "get": {
+                "tags": [
+                    "Unit"
+                ],
+                "summary": "Get all units",
+                "description": "Get all units",
+                "operationId": "getUnits",
+                "responses": {
+                    "200": {
+                        "description": "Units data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/units/{id}": {
+            "get": {
+                "tags": [
+                    "Unit"
+                ],
+                "summary": "Get unit by id",
+                "description": "Get unit by id",
+                "operationId": "getUnitById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a unit",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Unit data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/users": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Get all users",
+                "description": "Get all users",
+                "operationId": "getUsers",
+                "responses": {
+                    "200": {
+                        "description": "Users data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/users/{id}": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Get user by id",
+                "description": "Get user by id",
+                "operationId": "getUserById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a user",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/user-settings-list": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Get all user settings list",
+                "description": "Get all user settings list",
+                "operationId": "getUserSettingsList",
+                "responses": {
+                    "200": {
+                        "description": "Users Settings data"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/user-settings-list/{id}": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Get user settings by id",
+                "description": "Get user settings by id",
+                "operationId": "getUserSettingsById",
+                "parameters": [
+                    {
+                        "parameter": "id",
+                        "name": "id",
+                        "in": "path",
+                        "description": "The ID specific to a user settings",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User Settings data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/user-settings": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Get user settings for current user",
+                "description": "Get user settings for current user",
+                "operationId": "getUserSettings",
+                "responses": {
+                    "200": {
+                        "description": "User settings data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Update user settings",
+                "description": "Update user settings",
+                "operationId": "updateUserSettings",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "properties": {
+                                    "test_timer": {
+                                        "description": "Test timer",
+                                        "type": "test_timer"
+                                    },
+                                    "unit": {
+                                        "description": "Default unit",
+                                        "type": "unit"
+                                    },
+                                    "theme": {
+                                        "description": "Favourite theme",
+                                        "type": "theme"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "User settings updated"
+                    },
+                    "400": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/user-profile": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Get user profile for current user",
+                "description": "Get user profile for current user",
+                "operationId": "getUserProfile",
+                "responses": {
+                    "200": {
+                        "description": "User profile data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Update user profile",
+                "description": "Update user profile",
+                "operationId": "updateUserProfile",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "properties": {
+                                    "title": {
+                                        "description": "Title",
+                                        "type": "title"
+                                    },
+                                    "first_name": {
+                                        "description": "First name",
+                                        "type": "first_name"
+                                    },
+                                    "last_name": {
+                                        "description": "Last name",
+                                        "type": "last_name"
+                                    },
+                                    "dob": {
+                                        "description": "Date of birth",
+                                        "type": "dob"
+                                    },
+                                    "gender": {
+                                        "description": "Gender",
+                                        "type": "gender"
+                                    },
+                                    "phone": {
+                                        "description": "Phone",
+                                        "type": "phone"
+                                    },
+                                    "country": {
+                                        "description": "Country",
+                                        "type": "country"
+                                    },
+                                    "profile_img": {
+                                        "description": "Profile image",
+                                        "type": "profile_img"
+                                    },
+                                    "medical_condition": {
+                                        "description": "Medical condition",
+                                        "type": "medical_condition"
+                                    },
+                                    "language": {
+                                        "description": "Language",
+                                        "type": "language"
+                                    },
+                                    "accept_terms": {
+                                        "description": "Accept terms and conditions",
+                                        "type": "accept_terms"
+                                    },
+                                    "accept_privacy": {
+                                        "description": "Accept privacy",
+                                        "type": "accept_privacy"
+                                    },
+                                    "accept_marketing": {
+                                        "description": "Accept marketing",
+                                        "type": "accept_marketing"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "User updated"
+                    },
+                    "400": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Delete user profile",
+                "description": "Delete user profile",
+                "operationId": "deleteUserProfile",
+                "responses": {
+                    "200": {
+                        "description": "User deleted"
+                    },
+                    "400": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/download-data": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Download user data",
+                "description": "Download user data from database",
+                "operationId": "downloadData",
+                "responses": {
+                    "200": {
+                        "description": "User data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/contact-us": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Contact us action",
+                "description": "Contact us action",
+                "operationId": "contactUs",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "content"
+                                ],
+                                "properties": {
+                                    "content": {
+                                        "description": "Content",
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "description": "Password",
+                                        "type": "password"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "User data"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/register": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Register a new account",
+                "description": "Register a new account",
+                "operationId": "register",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email",
+                                        "type": "email"
+                                    },
+                                    "password": {
+                                        "description": "Password",
+                                        "type": "password"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Email is available."
+                    },
+                    "422": {
+                        "description": "Email is not available."
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/resend-email-verification": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Resend email verification",
+                "description": "Resend email verification if invitation expired",
+                "operationId": "resendEmailVerification",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email",
+                                        "type": "email"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Verification email sent. Please validate your email."
+                    },
+                    "500": {
+                        "description": "Internal error occurred. Please contact administrator."
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/email-verify": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Verify email",
+                "description": "Verify email by verify_token session variable",
+                "operationId": "emailVerify",
+                "responses": {
+                    "200": {
+                        "description": "Your email has been successfully verified."
+                    },
+                    "422": {
+                        "description": "Invalid or expire token."
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Login into an existing account",
+                "description": "Login into an existing account",
+                "operationId": "login",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password",
+                                    "device_type"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email",
+                                        "type": "email"
+                                    },
+                                    "password": {
+                                        "description": "Password",
+                                        "type": "password"
+                                    },
+                                    "device_type": {
+                                        "description": "Device Type (eg. iOS, Android)",
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Sign in successfully."
+                    },
+                    "422": {
+                        "description": "Incorrect details. Please try again."
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/login-sso": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Login into an existing account via SSO",
+                "description": "Login into an existing account via SSO",
+                "operationId": "loginSSO",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "username",
+                                    "device_type",
+                                    "provider",
+                                    "token"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email",
+                                        "type": "email"
+                                    },
+                                    "username": {
+                                        "description": "Username",
+                                        "type": "string"
+                                    },
+                                    "provider": {
+                                        "description": "Provider (eg. Google, Facebook, Apple)",
+                                        "type": "string"
+                                    },
+                                    "token": {
+                                        "description": "Unique auth token",
+                                        "type": "string"
+                                    },
+                                    "device_type": {
+                                        "description": "Device Type (eg. iOS, Android)",
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "SSO Sign in successfully."
+                    },
+                    "422": {
+                        "description": "User SSO registration failed."
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/check-email": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Check if email exists",
+                "description": "Check if email exists in database",
+                "operationId": "checkEmail",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email",
+                                        "type": "email"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Email is available."
+                    },
+                    "422": {
+                        "description": "Email is not available."
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/logout": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Logout an existing account",
+                "description": "Logout an existing account",
+                "operationId": "logout",
+                "responses": {
+                    "200": {
+                        "description": "User have successfully logged out"
+                    },
+                    "422": {
+                        "description": "User already logged out"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/forget-password": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Forget password",
+                "description": "Forget password",
+                "operationId": "forgetPassword",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "email"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "description": "Email",
+                                        "type": "email"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Reset password link sent successfully on your email address"
+                    },
+                    "422": {
+                        "description": "Email does not exist"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/change-password": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Change user password",
+                "description": "Change user password",
+                "operationId": "changePassword",
+                "requestBody": {
+                    "description": "Input data format",
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "old_password",
+                                    "new_password"
+                                ],
+                                "properties": {
+                                    "old_password": {
+                                        "description": "Old password",
+                                        "type": "old_password"
+                                    },
+                                    "new_password": {
+                                        "description": "New password",
+                                        "type": "new_password"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Favourite product set as favourite / not favourite"
+                    },
+                    "422": {
+                        "description": "No data found"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/auth/{provider}/": {
+            "get": {
+                "tags": [
+                    "Socialite"
+                ],
+                "summary": "Redirect to socialite",
+                "description": "Redirect to socialite",
+                "operationId": "redirectToSocialite",
+                "responses": {
+                    "200": {
+                        "description": "Redirect to socialite"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/auth/{provider}/callback": {
+            "get": {
+                "tags": [
+                    "Socialite"
+                ],
+                "summary": "Handle socialite callback",
+                "description": "Handle socialite callback",
+                "operationId": "handleSocialiteCallback",
+                "responses": {
+                    "200": {
+                        "description": "Handle socialite callback"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        }
+    }
+}
