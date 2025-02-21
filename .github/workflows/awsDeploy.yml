@@ -33,45 +33,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # Step 1: Check out the code from the repo
     - name: Checkout code
       uses: actions/checkout@v3
-
-    # Step 2: Set up SSH for deployment
-    - name: Set up SSH
-      uses: webfactory/ssh-agent@v0.7.0
-      with:
-        ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
-
-    # Step 3: Sync the Laravel project to the EC2 instance
-    - name: Deploy to EC2
+    - name: Decode and Set Up SSH Key
       run: |
-        ssh -o StrictHostKeyChecking=no ec2-user@<EC2_PUBLIC_IP> << 'EOF'
-          # Pull latest code or sync from GitHub
-          cd /var/www/html
-          git pull origin dev-ec2-test-noDocumentations
+          echo "${{ secrets.AWS_SSH_PRIVATE_KEY }}" | base64 --decode >  boat-backen-key.pem
+          chmod 600 boat-backen-key.pem
 
-          # Install dependencies
-          composer install --no-dev --optimize-autoloader
+    - name: Deploy via SCP
+      run: |
+          scp -i  boat-backen-key.pem -o StrictHostKeyChecking=no -r ./* ${{ secrets.AWS_USER }}@${{ secrets.AWS_HOST }}:${{ secrets.AWS_APP_DIR }}
 
-          # Set permissions
-          sudo chown -R nginx:nginx /var/www/html/boat-backend
-          sudo chmod -R 775 /var/www/html/boat-backend/storage /var/www/html/boat-backend/bootstrap/cache
+    - name: Run Deployment Commands on EC2
+      run: |
+          ssh -i  boat-backen-key.pem -o StrictHostKeyChecking=no ${{ secrets.AWS_USER }}@${{ secrets.AWS_HOST }} << 'EOF'
+            cd ${{ secrets.AWS_APP_DIR }}
+            composer install --no-dev --optimize-autoloader
+            php artisan migrate --force
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+            sudo systemctl restart php-fpm
+            sudo systemctl restart nginx
+            exit
+          EOF
 
-          # Set up environment variables
-          cp .env.example .env
-          php artisan key:generate
-
-          # Run database migrations
-          php artisan migrate --force
-
-          # Clear caches and optimize
-          php artisan cache:clear
-          php artisan config:clear
-          php artisan route:clear
-          php artisan config:cache
-
-          # Restart PHP-FPM and Nginx
-          sudo systemctl restart php-fpm
-          sudo systemctl restart nginx
-        EOF
+    - name: Cleanup SSH Key
+      run: rm -f private_key.pem
