@@ -7,22 +7,24 @@ use Illuminate\Support\Facades\Schema;
 use App\Models\Documentation;
 use Illuminate\Support\Facades\View;
 
-class AppServiceProvider extends ServiceProvider {
-  /**
-   * Register any application services.
-   *
-   * @return void
-   */
-  public function register() {
-    $this->app->register(\L5Swagger\L5SwaggerServiceProvider::class);
-  }
-
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        $this->app->register(\L5Swagger\L5SwaggerServiceProvider::class);
+    }
+}
   /**
    * Bootstrap any application services.
    *
    * @return void
    */
-  public function boot() {
+/*  public function boot() {
     $branches = array('dev', 'release', 'master');
     $folders = array();
     $folderwithfiles = array();
@@ -42,3 +44,4 @@ class AppServiceProvider extends ServiceProvider {
     Schema::defaultStringLength(191);
   }
 }
+*/

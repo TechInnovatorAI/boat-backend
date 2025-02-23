@@ -1,0 +1,82 @@
+services:
+  # PHP Service Container
+  cat0:
+    build:
+      args:
+        user: laravel_app_user
+        uid: 1000
+      context: ./
+      dockerfile: Dockerfile
+    image: laravel-app_image
+    container_name: cat0_app
+    restart: unless-stopped
+    depends_on:
+      - cat0_db
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    networks:
+      - cat0_network
+  #nginx service
+  cat0_webserver:
+    image: nginx:alpine
+    container_name: cat0_webserver_container
+    restart: unless-stopped
+    ports:
+      - "6162:80"
+    depends_on:
+      - cat0
+    volumes:
+      - ./:/var/www
+      - ./docker-compose/nginx/:/etc/nginx/conf.d
+    networks:
+      - cat0_network
+  # redis service
+  redis:
+    image: redis:alpine
+    restart: always
+    container_name: redis_container
+    ports:
+      - "6379:6379"
+    #platform: linux/amd64
+    command: redis-server --save 20 1 --loglevel warning
+    networks:
+      - cat0_network
+  #mysql service
+  cat0_db:
+    image: mysql:5.7
+    container_name: cat0_db_container
+    restart: unless-stopped
+    ports:
+      - "3337:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - cat0_db_data:/var/lib/mysql
+    networks:
+      - cat0_network
+  # phpmyadmin
+  cat0_phpmyadmin:
+    image: phpmyadmin:5.2.1-apache
+    container_name: cato0_phpmyadmin_container
+    restart: unless-stopped
+    ports:
+      - "8383:80"
+    environment:
+      PMA_HOST: cat0_db
+      PMA_PORT: 3306
+      PMA_USER: ${DB_USERNAME}
+      PMA_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - cat0_db
+    networks:
+      - cat0_network
+volumes:
+  cat0_db_data:
+    driver: local
+networks:
+  cat0_network:
+    driver: bridge
