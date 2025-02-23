@@ -47,6 +47,8 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/yachts', function () { return view('public.yachts'); });
+Route::get('/home', function () { return view('public.home'); });
 
 Route::redirect('/', '/dashboard');
 Route::get('/app/reset-password', [AuthController::class, 'appResetPassword']);

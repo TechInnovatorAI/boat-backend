@@ -10,20 +10,20 @@
         "google/apiclient": "^2.12.1",
         "google/cloud-pubsub": "^1.39",
         "guzzlehttp/guzzle": "^7.2",
-        "laravel/framework": "^v10.0",
-        "laravel/passport": "^11",
-        "laravel/sanctum": "^3.2",
+        "laravel/framework": "^v11",
+        "laravel/passport": "^12.0",
+        "laravel/sanctum": "^4.0",
         "laravel/socialite": "^5.5",
         "laravel/tinker": "^2.8",
         "laravel/ui": "^4.0",
-        "laravelcollective/html": "~6.0",
-        "predis/predis": "^2.3"
+        "predis/predis": "^2.3",
+        "spatie/laravel-html": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",
         "laravel/sail": "^1.0.1",
         "mockery/mockery": "^1.4.4",
-        "nunomaduro/collision": "^7",
+        "nunomaduro/collision": "^8.1",
         "phpunit/phpunit": "^10",
         "spatie/laravel-ignition": "^2.0"
     },

@@ -2,14 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* need PostCSS Language Support to remove warnings */
-
 a {
     @apply text-blue-500 underline;
 }
 
 body {
-    @apply bg-gray-100 text-gray-700;
+    @apply bg-red-950 text-gray-700;
     font-family: "Arial";
 }
 .blue {
@@ -17,7 +15,8 @@ body {
 }
 h1 {
     @apply text-2xl font-bold mr-auto;
-    font-family: "Arial Black";
+    font-family: "arial-black";
+    color: #0b2e13;
 }
 
 h2 {

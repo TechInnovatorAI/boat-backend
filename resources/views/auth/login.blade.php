@@ -10,7 +10,7 @@
       </div>
 
       <div class="panel-heading">
-        <h3 class="panel-title" style="font-size: 22px; margin-bottom: 10px; text-align: center;">{{ __('Sign in') }}</h3>
+        <h3 class="panel-title" style="font-size: 22px; margin-bottom: 10px; text-align: center;">{{ __('Sign in to CAT0') }}</h3>
       </div>
 
       <x-auth-session-status class="mb-4" :status="session('status')" />
@@ -23,7 +23,7 @@
           <fieldset>
             <div class="form-group">
               <input type="hidden" name="_token" value="{{ csrf_token() }}">
-              <input class="form-control" placeholder="Email" required="true" name="email" type="text" autofocus>
+              <input class="form-control" placeholder="Enter email" required="true" name="email" type="text" autofocus>
               <div class="help-block with-errors "></div>
             </div>
             <div class="form-group">
@@ -32,15 +32,14 @@
               <div class="help-block with-errors "></div>
             </div>
             <!-- Change this to a button or input when using this as a form -->
-            <button type="submit" class="btn btn-lg btn-success btn-block">Login</button>
+            <button type="submit" class="btn mt4">Login</button>
             <div class="text-right">
               <a id="showForgot" style="cursor: pointer; padding: 15px 0; display: block;">{{ __('Forgot password?') }} </a>
             </div>
 
           </fieldset>
         </form>
-        {{ Form::open(array('url' => route('password.email'),'method' =>
-        'post',"class"=>"form-horizontal",'role'=>"form",'id'=>'form')) }}
+        <form> action="{{ route('password.email') }}" 'method'="POST"
         <div class="forget_template" style="display: none;">
           <fieldset style="padding: 0 !important">
             <div class="form-group" style="margin: 0">
@@ -56,7 +55,7 @@
             @enderror -->
           </fieldset>
         </div>
-        {{ Form::close() }}
+          </form>
       </div>
     </div>
   </div>
