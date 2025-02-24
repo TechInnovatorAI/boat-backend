@@ -8,8 +8,10 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
-            <body class="text-center px-8 py-12">
+            <body>
             <h1 class="font-extrabold">Hi there yacht owners+++</h1>
+            <h1 class="font-extrabold">Hi there yacht owners+++ AND BOATSSS</h1>
+            <h1 class="font-extrabold">Hi there yacht owners+++ AND BOATSSS</h1>
             </body>
     </body>
 </html>

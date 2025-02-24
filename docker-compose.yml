@@ -14,10 +14,10 @@ services:
       - cat0_db
     working_dir: /var/www
     volumes:
-      - type: bind
-        source: ./
-        target: /var/www/html
-      #- ./:/var/www
+      #- type: bind
+      #  source: ./
+      #  target: /var/www/html
+      - ./:/var/www
     networks:
       - cat0_network
   #nginx service
@@ -28,7 +28,7 @@ services:
     ports:
       - "6162:80"
       #vite ports
-      - "5173:5173"
+      # - "5173:5173"
     depends_on:
       - cat0
     volumes:
