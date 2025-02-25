@@ -7,12 +7,13 @@ a {
 }
 
 body {
-    @apply bg-red-950 text-gray-700;
+    @apply bg-white text-gray-700;
     font-family: "Arial";
 }
-.blue {
-    color: blue;
+button {
+    @apply rounded px-3 py-2 bg-gray-200 hover:bg-red-500 hover:text-white;
 }
+
 h1 {
     @apply text-2xl font-bold mr-auto;
     font-family: "arial-black";
@@ -43,11 +44,9 @@ nav {
 form {
     @apply max-w-screen-sm;
 }
-
 input, select, textarea {
     @apply block w-full mt-2 mb-4 p-2;
 }
-
 
 
 /* custom classes */
@@ -70,6 +69,9 @@ input, select, textarea {
 
 .divTest {
     @apply rounded px-3 py-2 bg-pink-300 hover:bg-red-500 hover:text-white;
+}
+.divPanelLogo{
+    @apply place-content-center p-20;
 }
 
 

@@ -48,10 +48,10 @@ return [
             'url' => env('DATABASE_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
+            'database' => env('DB_DATABASE', 'laravel'),
+            'username' => env('DB_USERNAME', 'root'),
             'password' => env('DB_PASSWORD', ''),
-            'unix_socket' => env('DB_SOCKET', ''),
+            //'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8',
             'collation' => 'utf8_unicode_ci',
             'prefix' => '',
@@ -121,34 +121,29 @@ return [
 
     'redis' => [
 
-        'client' => env('REDIS_CLIENT'),
-#        'client' => env('REDIS_CLIENT', 'predis'),
+        'client' => env('REDIS_CLIENT', 'predis'),
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
-            # 'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'cat0'), '_') . '_database_'),
+            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'cat0'), '_') . '_database_'),
             'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME'), '_') . '_database_'),
         ],
 
         'default' => [
             'url' => env('REDIS_URL'),
-#            'host' => env('REDIS_HOST', '127.0.0.1'),
-            'host' => env('REDIS_HOST'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
             'username' => env('REDIS_USERNAME'),
             'password' => env('REDIS_PASSWORD'),
-#            'port' => env('REDIS_PORT', '6379'),
-            'port' => env('REDIS_PORT'),
+            'port' => env('REDIS_PORT', '6379'),
             'database' => env('REDIS_DB', '0'),
         ],
 
         'cache' => [
             'url' => env('REDIS_URL'),
-#            'host' => env('REDIS_HOST', '127.0.0.1'),
-            'host' => env('REDIS_HOST'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
             'username' => env('REDIS_USERNAME'),
             'password' => env('REDIS_PASSWORD'),
-            'port' => env('REDIS_PORT'),
-#            'port' => env('REDIS_PORT', '6379'),
+            'port' => env('REDIS_PORT', '6379'),
             'database' => env('REDIS_CACHE_DB', '1'),
         ],
 
