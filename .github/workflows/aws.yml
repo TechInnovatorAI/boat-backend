@@ -56,4 +56,4 @@ jobs:
           EOF
 
     - name: Cleanup SSH Key
-      run: rm -f private_key.pem
+      run: rm -f boat-backen-key.pem
