@@ -162,6 +162,8 @@ return [
         /*
          * Laravel Framework Service Providers...
          */
+        # Collective\Html\HtmlServiceProvider::class,
+        Spatie\Html\HtmlServiceProvider::class,
         Illuminate\Auth\AuthServiceProvider::class,
         Illuminate\Broadcasting\BroadcastServiceProvider::class,
         Illuminate\Bus\BusServiceProvider::class,
@@ -211,8 +213,17 @@ return [
     |
     */
 
-    'aliases' => Facade::defaultAliases()->merge([
+//    'aliases' => Facade::defaultAliases()->merge([
         // 'ExampleClass' => App\Example\ExampleClass::class,
+//    ])->toArray('Form' => Collective\Html\FormFacade::class, 'Html' => Collective\Html\HtmlFacade::class),
+
+
+    'aliases' => Facade::defaultAliases()->merge([
+        #'Form' => Spatie\Html\Facades\Form::class,
+        'Html' => Spatie\Html\Facades\Html::class,
+        # deprecate laravelcollective/html and replace with spatie/html
+        #'Form' => Collective\Html\FormFacade::class,
+        #'Html' => Collective\Html\HtmlFacade::class,
     ])->toArray(),
 
 ];

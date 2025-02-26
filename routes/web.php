@@ -37,18 +37,25 @@ use App\Http\Controllers\ProductAffiliateController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+// Public Routes
+Route::get('/', function () { return view('public.home'); });
+Route::get('/regulations', function () {
+    $regulations = [
+        ['name' => "Swiss Ocean Going Yachts", "Clauses" => 100, "id" => 1],
+        ['name' => "SOLAS", "Clauses" => 50, "id" => 2],
+    ];
+    return view('regulations.index', ["regulations" => $regulations]); });
 
-Route::redirect('/', '/dashboard');
+Route::get('/regulations/create', function () {return view('regulations.create'); });
+Route::get('/regulations/{id}', function ($id) {return view('regulations.show', ["id" => $id]); });
+
+
+
+Route::get('/yachts', function () { return view('public.yachts'); });
+
+
+// SignIn
+Route::redirect('/login', '/dashboard');
 Route::get('/app/reset-password', [AuthController::class, 'appResetPassword']);
 Route::post('/app/store-password/', [AuthController::class, 'appStorePassword']);
 Route::get('/app/verify', [AuthController::class, 'verify']);
