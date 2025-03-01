@@ -1,58 +1,60 @@
 <?php
 
-use App\Http\Controllers\AppController;
-use App\Http\Controllers\ActionLogController;
-use App\Http\Controllers\AppVersionController;
-use App\Http\Controllers\BrandController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\DocumentationController;
-use App\Http\Controllers\CompanyController;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\DiagnosesIllnessController;
-use App\Http\Controllers\DocumentController;
-use App\Http\Controllers\AssayTemplateController;
-use App\Http\Controllers\ProductCategoryController;
-use App\Http\Controllers\UnitController;
-use App\Http\Controllers\UnitConversionController;
-use App\Http\Controllers\ConsentController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CountryController;
-use App\Http\Controllers\SubregionController;
-use App\Http\Controllers\RegionController;
-use App\Http\Controllers\LanguageController;
-use App\Http\Controllers\MasterAssayController;
-use App\Http\Controllers\LanguageTextController;
-use App\Http\Controllers\AdminController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\ResultController;
-use App\Http\Controllers\ResultMasterAssayController;
-use App\Http\Controllers\ReportsController;
-use App\Http\Controllers\DatabaseController;
-use App\Http\Controllers\SubscriptionsHistoryController;
-use App\Http\Controllers\UserSubscriptionsController;
-use App\Http\Controllers\ThemeController;
-use App\Http\Controllers\ImageController;
-use App\Http\Controllers\AffiliateController;
-use App\Http\Controllers\ProductAffiliateController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ActionLogController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AffiliateController;
+use App\Http\Controllers\AppController;
+use App\Http\Controllers\AppVersionController;
+use App\Http\Controllers\AssayTemplateController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BrandController;
+use App\Http\Controllers\ClauseController;
+use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\ConsentController;
+use App\Http\Controllers\CountryController;
+use App\Http\Controllers\DatabaseController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\DocumentationController;
+use App\Http\Controllers\DiagnosesIllnessController;
+use App\Http\Controllers\ImageController;
+use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\LanguageTextController;
+use App\Http\Controllers\MasterAssayController;
+use App\Http\Controllers\ProductCategoryController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductAffiliateController;
+use App\Http\Controllers\RegionController;
+use App\Http\Controllers\RegulationController;
+use App\Http\Controllers\ReportsController;
+use App\Http\Controllers\ResultController;
+use App\Http\Controllers\ResultMasterAssayController;
+use App\Http\Controllers\SubregionController;
+use App\Http\Controllers\SubscriptionsHistoryController;
+use App\Http\Controllers\ThemeController;
+use App\Http\Controllers\UnitController;
+use App\Http\Controllers\UnitConversionController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserSubscriptionsController;
+
 
 // Public Routes
-Route::get('/', function () { return view('public.home'); });
-Route::get('/regulations', function () {
-    $regulations = [
-        ['name' => "Swiss Ocean Going Yachts", "Clauses" => 100, "id" => 1],
-        ['name' => "SOLAS", "Clauses" => 50, "id" => 2],
-    ];
-    return view('regulations.index', ["regulations" => $regulations]); });
+Route::get('/', function () {
+    return view('public.home');
+});
 
-Route::get('/regulations/create', function () {return view('regulations.create'); });
-Route::get('/regulations/{id}', function ($id) {return view('regulations.show', ["id" => $id]); });
+// Regulations
+Route::get('/regulations', [RegulationController::class, 'index'])->name('regulations.index');
+Route::get('/regulations/create', [RegulationController::class, 'create'])->name('regulations.create');
+Route::get('/regulations/{id}', [RegulationController::class, 'show'])->name('regulations.show');
+Route::post('/regulations', [RegulationController::class, 'store'])->name('regulation.store');
 
-
-
-Route::get('/yachts', function () { return view('public.yachts'); });
-
+// Clauses
+Route::get('regulations/{id}/clause/create', [ClauseController::class, 'create'])->name('clauses.create');
+Route::get('regulations/{id}/clauses/{id}', [RegulationController::class, 'show'])->name('clauses.show');
+Route::post('regulations/{id}', [ClauseController::class, 'store'])->name('clause.store');
 
 // SignIn
 Route::redirect('/login', '/dashboard');

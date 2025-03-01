@@ -1,6 +1,5 @@
-@extends('layouts.main')
-@section('page')
-<div id="page-wrapper">
+<x-layout-admin>
+	<div id="page-wrapper">
 	<div>
 		<div class="row">
 			<div class="col-lg-12">
@@ -49,6 +48,5 @@
 @include('company.modal-add-company')
 <input type="hidden" name="_token" id="csrf_id" value="{{ csrf_token() }}">
 <script src="{{asset('js/company/list.js')}}"></script>
-@endsection
-@section('foot')
-@endsection
+
+</x-layout-admin>

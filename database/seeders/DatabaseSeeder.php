@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Regulation;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Database\Seeders\AppConfigurationTableSeeder;
@@ -24,15 +25,20 @@ class DatabaseSeeder extends Seeder {
 	 * @return void
 	 */
 	public function run() {
-		$this->call(AppConfigurationTableSeeder::class);
-        $this->call(AppConfigurationTableSeeder::class);
-        $this->call(AdminsTableSeeder::class);
-        $this->call(ConsentTextTableSeeder::class);
-		$this->call(CountryTableSeeder::class);
-		$this->call(LanguageTableSeeder::class);
-		$this->call(UnitTableSeeder::class);
-		$this->call(MasterProductTableSeeder::class);
-		$this->call(UserTableSeeder::class);
+		$this->call([
+            AppConfigurationTableSeeder::class,
+            AppConfigurationTableSeeder::class,
+            AdminsTableSeeder::class,
+            ConsentTextTableSeeder::class,
+            CountryTableSeeder::class,
+            LanguageTableSeeder::class,
+            RegulationsTableSeeder::class, // b4 clauses
+            RegulationStructureSeeder::class,
+            ClauseTableSeeder::class, // has foreign key dependency on Regulations
+            UnitTableSeeder::class,
+            MasterProductTableSeeder::class,
+            UserTableSeeder::class
+            ]);
 //		$this->call(ResultTableSeeder::class);
 //		$this->call(ResultImageTableSeeder::class);
 //		$this->call(ImageTableSeeder::class);

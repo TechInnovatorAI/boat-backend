@@ -10,7 +10,7 @@
 				<button type="button" class="close" data-dismiss="modal">&times;</button>
 				<h4 class="modal-title">Add Company</h4>
 			</div>
-			{{ Form::open(array('method' => 'post','role'=>"form",'id'=>'form')) }}
+			<form action="{{ route('CompanyStore') }}" method="POST">
 			<div class="modal-body">
 				<div class="alert alert-danger error-msg hidden"></div>
 				<div class="form-group">
@@ -32,11 +32,12 @@
 				</div>
 
 			</div>
+
 			<div class="modal-footer">
-				<button type="button" class="btn btn-md btn-default" data-dismiss="modal">Close</button>
-				<button type="submit" class="btn btn-md btn-primary">Submit</button>
+				<button type="button" class="btn mt-4" data-dismiss="modal">Close</button>
+				<button type="submit" class="btn mt-4">Submit</button>
 			</div>
-			{{ Form::close() }}
+			</form>
 		</div>
 	</div>
 </div>
