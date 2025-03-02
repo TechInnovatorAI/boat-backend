@@ -5,8 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Language extends Model {
-	use HasFactory;
+class Language extends Model
+{
+    use HasFactory;
 
-	protected $table = 'languages';
+    protected $table = 'languages';
+
+    public function clausesText()
+    {
+        return $this->hasMany(ClausesText::class, 'language_id', 'id');
+    }
 }

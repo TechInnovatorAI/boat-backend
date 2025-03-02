@@ -7,13 +7,23 @@
 
     @vite(['resources/css/app.css'])
 </head>
+<header>
+    @php $url = request()->route()->getAction('as'); @endphp
+    <x-main-topnav :url="$url"></x-main-topnav>
 </header>
 
-<x-admin-topnav></x-admin-topnav>
-<main class=container>
-    {{ $slot }}
-</main>
+<body>
+<div class="flex" id="wrapper">
 
+    <x-main-sidebar-admin :url="$url"></x-main-sidebar-admin>
+
+    <div id="body" class="w-full h-screen overflow-y-auto bg-red-400">
+        <main class=container>
+            {{ $slot }}
+        </main>
+        <div>
+
+</body>
 <footer>
     @yield('footer')
 </footer>

@@ -28,6 +28,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductAffiliateController;
 use App\Http\Controllers\RegionController;
 use App\Http\Controllers\RegulationController;
+use App\Http\Controllers\RegulationStructureController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\ResultMasterAssayController;
@@ -45,16 +46,23 @@ Route::get('/', function () {
     return view('public.home');
 });
 
-// Regulations
-Route::get('/regulations', [RegulationController::class, 'index'])->name('regulations.index');
-Route::get('/regulations/create', [RegulationController::class, 'create'])->name('regulations.create');
-Route::get('/regulations/{id}', [RegulationController::class, 'show'])->name('regulations.show');
-Route::post('/regulations', [RegulationController::class, 'store'])->name('regulation.store');
+Route::group(['middleware' => 'auth', 'prefix' => 'regulations'], function () {
+    // Regulations
+    Route::get('/', [RegulationController::class, 'index'])->name('regulations.index');
+    Route::get('/create', [RegulationController::class, 'create'])->name('regulations.create');
+    Route::get('/{id}', [RegulationController::class, 'show'])->name('regulations.show');
+    Route::post('', [RegulationController::class, 'store'])->name('regulation.store');
+    // Clauses
+    Route::post('/{id}', [ClauseController::class, 'store'])->name('clause.store');
+    Route::get('/{id}/clause/create', [ClauseController::class, 'create'])->name('clauses.create');
+    Route::get('/clauses/{id}', [ClauseController::class, 'show'])->name('clauses.show');
 
-// Clauses
-Route::get('regulations/{id}/clause/create', [ClauseController::class, 'create'])->name('clauses.create');
-Route::get('regulations/{id}/clauses/{id}', [RegulationController::class, 'show'])->name('clauses.show');
-Route::post('regulations/{id}', [ClauseController::class, 'store'])->name('clause.store');
+    // Regulation Sections
+//    Route::get('/{id}/section/create', [RegulationStructureController::class, 'create'])->name('clauses.create');
+});
+
+// Route::resource('regulations', RegulationController::class);
+
 
 // SignIn
 Route::redirect('/login', '/dashboard');

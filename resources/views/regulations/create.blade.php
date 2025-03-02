@@ -1,112 +1,137 @@
 <x-layout-public>
-    <form action="{{ route('regulation.store') }}" method="POST">
-        @csrf
 
-        <h2>Create New Regulation</h2>
+    <h2 class="flex items-center justify-center">Create New Regulation</h2>
+    <section class="flex items-center justify-center">
+        <form class="w-full max-w-xl" action="{{ route('regulation.store') }}" method="POST">
+            @csrf
 
-        <!-- Regulation Title -->
-        <div class="container">
-            <label for="title">Regulation Title:</label>
-            <span><input
-                        type="text"
-                        id="title"
-                        name="title"
-                        value="{{ old('title') }}"
-                        required
-                /></span>
-        </div>
-        <!-- Reg Reference -->
-        <label for="reference">Reference:</label>
-        <input
-                type="text"
-                id="reference"
-                name="reference"
-                value="{{ old('reference') }}"
-                required
-        >
+            <!-- Regulation Title -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="title">Title:</label>
+                </div>
+                <div class="flex-grow">
+                    <input type="text" id="title" name="title" value="{{ old('title') }}" required/>
+                </div>
+            </div>
 
-        <!-- Regulator -->
-        <label for="regulator">Regulatory Body:</label>
-        <input
-                type="text"
-                id="regulator"
-                name="regulator"
-                value="{{ old('regulator') }}"
-                required
-        >
+            <!-- Reg Reference -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="reference">Reference:</label>
+                </div>
+                <div class="flex-grow">
+                    <input class="input-gray" type="text" id="reference" name="reference" value="{{ old('reference') }}"
+                           placeholder="Enter the regulation's official reference." required>
+                </div>
+            </div>
 
-        <!-- Country -->
-        <label for="country">Country:</label>
-        <input
-                type="text"
-                id="country"
-                name="country"
-                value="{{ old('country') }}"
-                required
-        >
+            <!-- select a language -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="regulation_structure_id">Language:</label>
+                </div>
+                <div class="flex-grow">
+                    <select type="integer" id="language_id" name="language_id"
+                            value="{{ old('language_id') }}" required>
+                        <option>Select a language</option>
 
-        <!-- Version -->
-        <label for="version">Version:</label>
-        <input
-                type="text"
-                id="version"
-                name="version"
-                value="{{ old('version') }}"
-                required
-        >
+                        @foreach($languages as $language)
+                            <option value={{ "$language->id" }}>{{ $language->name }} ( {{ $language->short_name }})
+                            </option>
+                        @endforeach
 
-        <!-- Issue Date -->
-        <label for="issue_date">Issue Date:</label>
-        <input
-                type="text"
-                id="issue_date"
-                name="issue_date"
-                value="{{ old('issue_date') }}"
-                required
-        >
+                    </select>
+                </div>
+            </div>
 
-        <!-- Deprecate Date -->
-        <label for="deprecate_date">Issue Date:</label>
-        <input
-                type="text"
-                id="deprecate_date"
-                name="deprecate_date"
-                value="{{ old('deprecate_date') }}"
-                required
-        >
+            <!-- select a country -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="country_id">Country:</label>
+                </div>
+                <div class="flex-grow">
+                    <select type="integer" id="country_id" name="country_id" value="{{ old('country_id') }}" required>
+                        <option>Select a Country</option>
+                        @foreach($countries as $country)
+                            <option value={{ "$country->id" }}>{{ $country->name }} ( {{ $country->alpha_2 }})</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
 
-        <!-- Current -->
-        <label for="current">Current:</label>
-        <input
-                type="boolean"
-                id="current"
-                name="current"
-                value="{{ old('current') }}"
-                required
-        >
+            <!-- Regulator -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="regulator">Regulator:</label>
+                </div>
+                <div class="flex-grow">
+                    <input type="text" id="regulator" name="regulator" value="{{ old('regulator') }}" required>
+                </div>
+            </div>
 
-        <!-- URL -->
-        <label for="url">URL: </label>
-        <input
-                type="text"
-                id="url"
-                name="url"
-                value="{{ old('url') }}"
-                required
-        >
+            <!-- Version -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="version">Version:</label>
+                </div>
+                <div class="flex-grow">
+                    <input type="text" id="version" name="version" value="{{ old('version') }}" required>
+                </div>
+            </div>
 
-        <!-- validation errors -->
-        @if($errors->any())
-            <ul class="px-4 py-2 bg-red-100">
-                @foreach($errors->all() as $error)
-                    <li class="my-2.text-red-500">{{ $error }}</li>
-                @endforeach
-            </ul>
-        @endif
+            <!-- Issue Date -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="issue_date">Issue Date:</label>
+                </div>
+                <div class="flex-grow">
+                    <input type="text" id="issue_date" name="issue_date" value="{{ old('issue_date') }}" required>
+                </div>
+            </div>
 
-        <button type="submit" class="btn mt-4">Create Regulation</button>
+            <!-- Deprecate Date -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="deprecate_date">Deprecate Date:</label>
+                </div>
+                <div class="flex-grow">
+                    <input type="text" id="deprecate_date" name="deprecate_date" value="{{ old('deprecate_date') }}"
+                           required>
+                </div>
+            </div>
+            <!-- Current -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="current">Current:</label>
+                </div>
+                <div class="flex-grow">
+                    <input type="boolean" id="current" name="current" value="{{ old('current') }}" required>
+                </div>
+            </div>
 
-    </form>
+            <!-- URL -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="url">URL: </label>
+                </div>
+                <div class="flex-grow">
+                    <input type="text" id="url" name="url" value="{{ old('url') }}" required>
+                </div>
+            </div>
+            <!-- validation errors -->
+            @if($errors->any())
+                <ul class="px-4 py-2 bg-red-100">
+                    @foreach($errors->all() as $error)
+                        <li class="my-2.text-red-500">{{ $error }}</li>
+                    @endforeach
+                </ul>
+            @endif
 
+            <button type="submit" class="btn mt-4">Create Regulation</button>
+
+        </form>
+
+    </section>
 </x-layout-public>
 

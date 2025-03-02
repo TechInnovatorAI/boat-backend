@@ -17,8 +17,8 @@ class ClauseController extends Controller
 
     public function show($id)
     {
-        $regulation = Clause::findOrFail($id);
-        return view('Clauses.show', ["regulation" => $regulation]);
+        $clause = Clause::findOrFail($id);
+        return view('clauses.show', ["clause" => $clause]);
     }
 
     public function create($id)
@@ -39,7 +39,6 @@ class ClauseController extends Controller
         Clause::create($validated);
 
         $request->get('regulation_id');
-
         return redirect()->route('regulations.show', ['id' => $request->get('regulation_id')]);
     }
 }

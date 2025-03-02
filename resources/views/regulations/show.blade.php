@@ -28,6 +28,8 @@
 
                 @foreach($regulation->clauses as $clause)
                     <tr>
+                        <a class="td-center"
+                           href="{{ route('clauses.show', $clause->id) }}">{{ $clause->clause_ref }}</a>
                         <td class="td-center">{{ $clause->clause_ref }}</td>
                         <td class="td-left">{{ $clause->clause_text }}</td>
                     </tr>
