@@ -209,13 +209,15 @@ Route::any('/language-text/update/{lgId}', [LanguageTextController::class, 'upda
 Route::get('/language-text/delete/{lgId}', [LanguageTextController::class, 'destroy']);
 
 // MasterAssay Routes
-Route::get('/master-assay/list', [MasterAssayController::class, 'index'])->name('MasterAssayList');
-Route::get('/master-assay/add', [MasterAssayController::class, 'store'])->name('MasterAssayAdd');
-Route::post('/master-assay/store', [MasterAssayController::class, 'store'])->name('MasterAssayStore');
-Route::get('/master-assay/manage/{id}', [MasterAssayController::class, 'manage'])->name('MasterAssayManage');
-Route::any('/master-assay/update/{id}', [MasterAssayController::class, 'update'])->name('MasterAssayUpdate');
-Route::get('/master-assay/approve/{id}', [MasterAssayController::class, 'approve'])->name('MasterAssayApprove');
-Route::get('/master-assay/unapprove/{id}', [MasterAssayController::class, 'unapprove'])->name('MasterAssayUnpprove');
+Route::group(['middleware' => 'auth', 'prefix' => 'master-assay'], function () {
+    Route::get('/list', [MasterAssayController::class, 'index'])->name('MasterAssayList');
+    Route::get('/add', [MasterAssayController::class, 'store'])->name('MasterAssayAdd');
+    Route::post('/store', [MasterAssayController::class, 'store'])->name('MasterAssayStore');
+    Route::get('/manage/{id}', [MasterAssayController::class, 'manage'])->name('MasterAssayManage');
+    Route::any('/update/{id}', [MasterAssayController::class, 'update'])->name('MasterAssayUpdate');
+    Route::get('/approve/{id}', [MasterAssayController::class, 'approve'])->name('MasterAssayApprove');
+    Route::get('/unapprove/{id}', [MasterAssayController::class, 'unapprove'])->name('MasterAssayUnpprove');
+});
 
 // Customer Routes
 Route::any('/customers/list', [UserController::class, 'index'])->name('UserList');

@@ -17,7 +17,7 @@
 
     <x-main-sidebar-admin :url="$url"></x-main-sidebar-admin>
 
-    <div id="body" class="w-full h-screen overflow-y-auto bg-red-400">
+    <div id="body" class="w-full h-screen overflow-y-auto bg-white">
         <main class=container>
             {{ $slot }}
         </main>

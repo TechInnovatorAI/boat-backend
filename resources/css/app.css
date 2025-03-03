@@ -16,9 +16,8 @@ button {
 }
 
 h1 {
-    @apply text-2xl font-bold mr-auto;
-    font-family: "arial-black";
-    color: #0b2e13;
+    @apply text-2xl font-bold;
+    font-family: "Arial-Bold";
 }
 
 h2 {
