@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Regulation;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Database\Seeders\AppConfigurationTableSeeder;
@@ -17,33 +18,41 @@ use Database\Seeders\ImageTableSeeder;
 use Database\Seeders\ResultMasterAssayTableSeeder1;
 use Database\Seeders\ResultMasterAssayTableSeeder2;
 
-class DatabaseSeeder extends Seeder {
-	/**
-	 * Seed the application's database.
-	 *
-	 * @return void
-	 */
-	public function run() {
-		$this->call(AppConfigurationTableSeeder::class);
-        $this->call(AppConfigurationTableSeeder::class);
-        $this->call(AdminsTableSeeder::class);
-        $this->call(ConsentTextTableSeeder::class);
-		$this->call(CountryTableSeeder::class);
-		$this->call(LanguageTableSeeder::class);
-		$this->call(UnitTableSeeder::class);
-		$this->call(MasterProductTableSeeder::class);
-		$this->call(UserTableSeeder::class);
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        $this->call([
+            AppConfigurationTableSeeder::class,
+            AppConfigurationTableSeeder::class,
+            AdminsTableSeeder::class,
+            ConsentTextTableSeeder::class,
+            CountryTableSeeder::class,
+            LanguageTableSeeder::class,
+            RegulationsTableSeeder::class, // has foreign key dependency on Language
+            RegulationStructureSeeder::class,
+            ClauseTableSeeder::class, // has foreign key dependency on Regulations
+            ClauseTextSeeder::class, // has foreign key dependency on Language & Clause
+            UnitTableSeeder::class,
+            MasterProductTableSeeder::class,
+            UserTableSeeder::class
+        ]);
 //		$this->call(ResultTableSeeder::class);
 //		$this->call(ResultImageTableSeeder::class);
 //		$this->call(ImageTableSeeder::class);
 //		$this->call(ResultMasterAssayTableSeeder1::class);
 //		$this->call(ResultMasterAssayTableSeeder2::class);
 
-		// \App\Models\User::factory(10)->create();
+        // \App\Models\User::factory(10)->create();
 
-		// \App\Models\User::factory()->create([
-		//     'name' => 'Test User',
-		//     'email' => 'test@example.com',
-		// ]);
-	}
+        // \App\Models\User::factory()->create([
+        //     'name' => 'Test User',
+        //     'email' => 'test@example.com',
+        // ]);
+    }
 }
