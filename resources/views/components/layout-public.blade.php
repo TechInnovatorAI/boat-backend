@@ -6,24 +6,18 @@
     <title>CAT0</title>
     @vite(['resources/css/app.css'])
 </head>
-<body>
-<header>
-    <nav>
-        <h1><a href="/">CAT0</a></h1>
-        <a href="{{ route('regulations.index') }}">Regulations</a>
-        <a href="{{ route('regulations.create') }}">Create Regulation</a>
-        <a href="{{ route('dashboard') }}">Admin</a>
-    </nav>
-    @yield('header')
-</header>
+
+<x-main-header-public>
+
+</x-main-header-public>
+
 
 <main class=container-home>
     {{ $slot }}
 </main>
 
-<footer>
-    @yield('footer')
-</footer>
-</body>
+
+<x-main-footer-public>
+</x-main-footer-public>
 
 </html>

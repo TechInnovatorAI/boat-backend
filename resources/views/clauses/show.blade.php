@@ -1,4 +1,4 @@
-<x-layout-public>
+<x-layout-admin>
     <div class="nav-1">
         <h2 class="grow">Regulation: {{ $clause->regulation->title }}</h2>
     </div>
@@ -174,4 +174,4 @@
         </tbody>
     </table>
 
-</x-layout-public>
+    </x-layout-public>

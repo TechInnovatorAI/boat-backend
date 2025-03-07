@@ -1,5 +1,11 @@
 @vite(['resources/css/app.css'])
 <nav class="nav-admin">
+    <div class="shrink-0 flex items-center">
+        <a href="{{ route('dashboard') }}">
+            <x-cat0-logo class="block h-10 w-auto fill-current text-gray-600"/>
+        </a>
+    </div>
+
     <span class="left-full">
 			<b class="left-full">Admin Panel</b>
 			<br>

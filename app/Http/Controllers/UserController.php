@@ -36,7 +36,7 @@ class UserController extends Controller
                     $query->where('title', 'like', "%{$value}%")
                         ->orWhere('first_name', 'like', "%{$value}%")
                         ->orWhere('last_name', 'like', "%{$value}%")
-                        ->orWhere('user_email', 'like', "%{$value}%")
+                        ->orWhere('email', 'like', "%{$value}%")
                         ->orWhereHas('get_country', function ($q) use ($value) {
                             $q->where('name', 'like', "%{$value}%");
                         });
@@ -48,7 +48,7 @@ class UserController extends Controller
                     $query->where('title', 'like', "%{$value}%")
                         ->orWhere('first_name', 'like', "%{$value}%")
                         ->orWhere('last_name', 'like', "%{$value}%")
-                        ->orWhere('user_email', 'like', "%{$value}%")
+                        ->orWhere('email', 'like', "%{$value}%")
                         ->orWhereHas('get_country', function ($q) use ($value) {
                             $q->where('name', 'like', "%{$value}%");
                         });

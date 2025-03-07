@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ActionLogController;
-use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\AppVersionController;
@@ -13,6 +12,7 @@ use App\Http\Controllers\BrandController;
 use App\Http\Controllers\ClauseController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\ConsentController;
+use App\Http\Controllers\ConsentNoAuthController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\DatabaseController;
 use App\Http\Controllers\DashboardController;
@@ -39,39 +39,42 @@ use App\Http\Controllers\UnitController;
 use App\Http\Controllers\UnitConversionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserSubscriptionsController;
-
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\User\UserDashboardController;
 
 // Public Routes
 Route::get('/', function () {
     return view('public.home');
 });
 
-Route::group(['middleware' => 'auth', 'prefix' => 'regulations'], function () {
-    // Regulations
-    Route::get('/', [RegulationController::class, 'index'])->name('regulations.index');
-    Route::get('/create', [RegulationController::class, 'create'])->name('regulations.create');
-    Route::get('/{id}', [RegulationController::class, 'show'])->name('regulations.show');
-    Route::post('', [RegulationController::class, 'store'])->name('regulation.store');
-    // Clauses
-    Route::post('/{id}', [ClauseController::class, 'store'])->name('clause.store');
-    Route::get('/{id}/clause/create', [ClauseController::class, 'create'])->name('clauses.create');
-    Route::get('/clauses/{id}', [ClauseController::class, 'show'])->name('clauses.show');
-
-    // Regulation Sections
-//    Route::get('/{id}/section/create', [RegulationStructureController::class, 'create'])->name('clauses.create');
+// Public Terms
+Route::controller(ConsentNoAuthController::class)->group(function () {
+    Route::get('/terms', 'index')->name('public.terms');
 });
 
-// Route::resource('regulations', RegulationController::class);
+// User Signin
+Route::middleware(['guest'])->controller(LoginController::class)->prefix('user')->group(function () {
+    Route::get('signin', 'showUserSignin')->name('authUser.signin');
+    Route::post('signin', 'Login')->name('authUser.login');
+});
 
-
-// SignIn
+// Admin SignIn
 Route::redirect('/login', '/dashboard');
+Route::get('/login/forgotPassword', function () {
+    return view('/auth/forgotPassword');
+});
+
 Route::get('/app/reset-password', [AuthController::class, 'appResetPassword']);
 Route::post('/app/store-password/', [AuthController::class, 'appStorePassword']);
 Route::get('/app/verify', [AuthController::class, 'verify']);
 
+// User Dashboard
+Route::middleware(['auth'])->controller(UserDashboardController::class)->group(function () {
+    Route::get('/user/dashboard', 'index')->name("user.dashboard.index");
+});
+
 // Dashboard Routes
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('admin')->name('dashboard');
 
 // App Status Routes
 Route::get('/app-status', [AppController::class, 'getAppConfiguration'])->name('AppStatus');
@@ -132,6 +135,25 @@ Route::post('/product-category/store', [ProductCategoryController::class, 'store
 Route::any('/product-category/manage/{productCategoryId}', [ProductCategoryController::class, 'manage'])->name('ProductCategoryManage');
 Route::get('/product-category/approve/{productCategoryId}', [ProductCategoryController::class, 'approve'])->name('ProductCategoryApprove');
 Route::get('/product-category/unapprove/{productCategoryId}', [ProductCategoryController::class, 'unapprove'])->name('ProductCategoryUnapprove');
+
+// Regulations
+Route::group(['middleware' => 'auth', 'prefix' => 'regulations'], function () {
+    // Regulations
+    Route::get('/', [RegulationController::class, 'index'])->name('regulations.index');
+    Route::get('/create', [RegulationController::class, 'create'])->name('regulations.create');
+    Route::get('/{id}', [RegulationController::class, 'show'])->name('regulations.show');
+    Route::post('', [RegulationController::class, 'store'])->name('regulation.store');
+    // Clauses
+    Route::post('/{id}', [ClauseController::class, 'store'])->name('clause.store');
+    Route::get('/{id}/clause/create', [ClauseController::class, 'create'])->name('clauses.create');
+    Route::get('/clauses/{id}', [ClauseController::class, 'show'])->name('clauses.show');
+
+    // Regulation Sections
+//    Route::get('/{id}/section/create', [RegulationStructureController::class, 'create'])->name('clauses.create');
+});
+
+// Route::resource('regulations', RegulationController::class);
+
 
 // Document Routes
 Route::get('/documents/list/{productId}', [DocumentController::class, 'index'])->name('DocumentList');
@@ -209,14 +231,14 @@ Route::any('/language-text/update/{lgId}', [LanguageTextController::class, 'upda
 Route::get('/language-text/delete/{lgId}', [LanguageTextController::class, 'destroy']);
 
 // MasterAssay Routes
-Route::group(['middleware' => 'auth', 'prefix' => 'master-assay'], function () {
-    Route::get('/list', [MasterAssayController::class, 'index'])->name('MasterAssayList');
-    Route::get('/add', [MasterAssayController::class, 'store'])->name('MasterAssayAdd');
-    Route::post('/store', [MasterAssayController::class, 'store'])->name('MasterAssayStore');
-    Route::get('/manage/{id}', [MasterAssayController::class, 'manage'])->name('MasterAssayManage');
-    Route::any('/update/{id}', [MasterAssayController::class, 'update'])->name('MasterAssayUpdate');
-    Route::get('/approve/{id}', [MasterAssayController::class, 'approve'])->name('MasterAssayApprove');
-    Route::get('/unapprove/{id}', [MasterAssayController::class, 'unapprove'])->name('MasterAssayUnpprove');
+Route::middleware(['auth'])->controller(MasterAssayController::class)->prefix('master-assay')->group(function () {
+    Route::get('/list', 'index')->name('MasterAssayList');
+    Route::get('/add', 'store')->name('MasterAssayAdd');
+    Route::post('/store', 'store')->name('MasterAssayStore');
+    Route::get('/manage/{id}', 'manage')->name('MasterAssayManage');
+    Route::any('/update/{id}', 'update')->name('MasterAssayUpdate');
+    Route::get('/approve/{id}', 'approve')->name('MasterAssayApprove');
+    Route::get('/unapprove/{id}', 'unapprove')->name('MasterAssayUnpprove');
 });
 
 // Customer Routes
