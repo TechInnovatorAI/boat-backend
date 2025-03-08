@@ -16,8 +16,8 @@ button {
 }
 
 h1 {
-    @apply text-2xl font-bold;
-    font-family: "Arial-Bold";
+    @apply text-2xl font-bold grow;
+    font-family: "Arial";
 }
 
 h2 {
@@ -44,25 +44,6 @@ span {
     padding: 0 4px 0 6px;
 }
 
-table {
-    @apply border-spacing-12;
-}
-
-td {
-    @apply p-2
-}
-
-.td-center {
-    @apply p-2 text-center;
-}
-
-.td-left {
-    @apply p-2 text-left;
-}
-
-tr {
-    @apply align-top;
-}
 
 ul {
     @apply my-10;
@@ -95,7 +76,6 @@ input, select, textarea {
 }
 
 
-/* custom classes */
 .btn {
     @apply rounded px-3 py-2 bg-gray-200 hover:bg-red-500 hover:text-white;
 }
@@ -159,6 +139,26 @@ input, select, textarea {
 
 .row-1 {
     display: flex;
+}
+
+table {
+    @apply border-spacing-12;
+}
+
+td {
+    @apply p-2
+}
+
+.td-center {
+    @apply p-2 text-center;
+}
+
+.td-left {
+    @apply p-2 text-left;
+}
+
+tr {
+    @apply align-top;
 }
 
 .tableStyle {

@@ -30,7 +30,6 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AppConfigurationTableSeeder::class,
             AppConfigurationTableSeeder::class,
-            AdminsTableSeeder::class,
             ConsentTextTableSeeder::class,
             CountryTableSeeder::class,
             LanguageTableSeeder::class,

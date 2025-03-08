@@ -1,5 +1,4 @@
-<x-layout-public>
-
+<x-layout-admin>
     <h2 class="flex items-center justify-center">Create New Regulation</h2>
     <section class="flex items-center justify-center">
         <form class="w-full max-w-xl" action="{{ route('regulation.store') }}" method="POST">
@@ -133,5 +132,5 @@
         </form>
 
     </section>
-</x-layout-public>
+</x-layout-admin>
 

@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Models\User;
+use App\Models\Brand;
+use App\Models\Product;
+use App\Models\Result;
+use App\Models\ResultMasterAssay;
+use App\Models\DiagnosesIllness;
+use App\Models\MasterAssay;
+use App\Models\Unit;
+use App\Models\Company;
+use App\Models\LanguageText;
+use App\Models\ProductCategory;
+use App\Models\SubscriptionsHistory;
+use App\Models\UnitConversion;
+use App\Models\UserSubscriptions;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+
+class UserDashboardController extends Controller
+{
+
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    public function index(Request $request)
+    {
+
+        return view('authUser.dashboard.index');
+    }
+}

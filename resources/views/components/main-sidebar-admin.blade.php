@@ -1,177 +1,62 @@
-@vite(['resources/css/app.css'])
-
 <!-- /.navbar-top-links -->
 <div id="sidebar" class="w-48 h-screen overflow-y-auto bg-gray-500" role="navigation">
+
+
     <div>
-        <ul class="nav" id="side-menu">
-            <li><a href="/dashboard">Dashboard</a></li>
-            <li
-                    class="{{ (in_array($url,['ProductManage','ProductList','CompanyList','CompanyManage','BrandList','BrandManage','ProductCategoryManage'])) ? 'active' : '' }}">
-                <a href="#">Products</a>
-                <ul class="nav nav-second-level">
-                    <li>
-                        <a href="/companies/list"
-                           class="{{ ($url == 'CompanyList' || $url == 'CompanyManage') ? 'active' : '' }}">Companies</a>
-                    </li>
-                    <li>
-                        <a href="/brands/list"
-                           class="{{ ($url == 'BrandList' || $url == 'BrandManage') ? 'active' : '' }}">Brands</a>
-                    </li>
-                    <li>
-                        <a href="/products/list"
-                           class="{{ ($url == 'ProductList' OR $url == 'ProductManage') ? 'active' : '' }}">Products</a>
-                    </li>
-                    <li>
-                        <a href="/products-progress" class="{{ ($url == 'ProductProgress') ? 'active' : '' }}">Products
-                            Progress</a>
-                    </li>
-                    <li>
-                        <a href="/products-version-assay" class="{{ ($url == 'ProductVersionAssay') ? 'active' : '' }}">Products
-                            Version Assay</a>
-                    </li>
-                    <li>
-                        <a href="/product-categories/list"
-                           class="{{ ($url == 'ProductCategoryList' || $url=='ProductCategoryManage') ? 'active' : '' }}">
-                            <span>Product Categories</span> </a>
-                    </li>
-                </ul>
-            </li>
-            <li class="{{ (in_array($url,['CustomerList','ResultList'])) ? 'active' : '' }}">
-                <a href="#"><span class="fa arrow"></span> Customers</a>
-                <ul class="nav nav-second-level">
-                    <li>
-                        <a href="/results/list" class="{{ ($url == 'ResultList') ? 'active' : '' }}">
-                            <span>Results</span> </a>
-                    </li>
-                    <li>
-                        <a href="/results-master-assay/list"
-                           class="{{ ($url == 'ResultMasterAssayList') ? 'active' : '' }}">
-                            <span>Master Assays Results</span> </a>
-                    </li>
-                    <li>
-                        <a href="/customers/list" class="{{ ($url == 'CustomerList') ? 'active' : '' }}">Customers </a>
-                    </li>
-                </ul>
-            </li>
-            <li
-                    class="{{ (in_array($url,['LanguageTextAdd','MasterAssayList','MasterAssayUpdate','MasterAssayManage','MasterAssayAdd','LanguageTextList','LanguageTextManage','LanguageTextUpdate'])) ? 'active' : '' }}">
-                <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i><span class="fa arrow"></span> Master Data</a>
-                <ul class="nav nav-second-level">
-                    <li>
-                        <a href="/database-tables" class="{{ $url == 'DatabaseTables' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Database</span>
-                        </a>
-                    </li>
+        <ul class="nav nav-second-level">
+            <li><a href="/dashboard" class="text-white">Dashboard</a></li>
+        </ul>
 
-                    <li>
-                        <a href="/units/list"
-                           class="{{ $url == 'UnitList' || $url == 'UnitManage' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Unit of Measure</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/unit-conversions/list" class="{{ $url == 'UnitConversionList' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Unit of Measure Conversions</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/language-text/list"
-                           class="{{ $url == 'LanguageTextList' || $url == 'LanguageTextAdd' || $url == 'LanguageTextManage' || $url == 'LanguageTextUpdate' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Result Descriptions</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/master-assay/list"
-                           class="{{ $url == 'MasterAssayList' || $url == 'MasterAssayAdd' || $url =='MasterAssayManage' || $url == 'MasterAssayUpdate' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Master Assay</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/diagnoses-illness/list"
-                           class="{{ $url == 'DiagnosesIllnessList' || $url == 'DiagnosesIllnessAdd' || $url =='DiagnosesIllnessManage' || $url == 'DiagnosesIllnessUpdate' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Diagnoses Illness</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/consent/list"
-                           class="{{ $url == 'ConsentList' || $url == 'ConsentStore' || $url == 'ConsentUpdate' || $url == 'ConsentView' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Consents</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/affiliate/list"
-                           class="{{ $url == 'AffiliateList' || $url == 'AffiliateStore' || $url == 'AffiliateUpdate' || $url == 'AffiliateView' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Affiliates</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/images/list" class="{{ $url == 'ImagesList' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Images</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/themes/list" class="{{ $url == 'ThemesList' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Themes</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/country/list" class="{{ $url == 'CountryList' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Countries</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/subregion/list" class="{{ $url == 'SubregionList' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Subregions</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/region/list" class="{{ $url == 'RegionList' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Regions</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/language/list" class="{{ $url == 'LanguageList' ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i>
-                            <span>Languages</span>
-                        </a>
-                    </li>
-                </ul>
-            </li>
+        <ul class="nav nav-second-level">
+            <li><a href="/products/list" class="text-white">Products</a></li>
+            <li><a href="/companies/list" class="text-white">- Companies</a></li>
+            <li><a href="/brands/list" class="text-white">- Brands</a></li>
+            <li><a href="/products-progress" class="text-white">- Progress</a></li>
+            <li><a href="/products-version-assay" class="text-white">- Assay Version</a></li>
+            <li><a href="/product-categories/list" class="text-white">- Categories</a></li>
+        </ul>
+        </li>
+        <ul class="nav nav-second-level">
+            <li><a href="/customers/list" class="text-white">Customers</a></li>
+            <li><a href="/results/list" class="text-white">-Results</a></li>
+            <li><a href="/results-master-assay/list" class="text-white">-Results x Assay</a></li>
+            <li><a href="/user-subscriptions/list" class="text-white">User Subscriptions</a></li>
+            <li><a href="/subscriptions-history/list" class="text-white">Subscriptions Events</a></li>
+        </ul>
 
-            <li class="{{ ($url == 'UserSubscriptions' || $url == 'SubscriptionsHistory') ? 'active' : '' }}">
-                <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i><span class="fa arrow"></span> Subscriptions</a>
-                <ul class="nav nav-second-level">
-                    <li>
-                        <a href="/user-subscriptions/list"
-                           class="{{ ($url == 'UserSubscriptions') ? 'active' : '' }}"><i
-                                    class="fa fa-file-image-o "></i> <span>User Subscriptions</span> </a>
-                    </li>
-                    <li>
-                        <a href="/subscriptions-history/list"
-                           class="{{ ($url == 'SubscriptionsHistory') ? 'active' : '' }}"><i
-                                    class="fa fa-image" aria-hidden="true"></i> <span>Subscriptions Events</span> </a>
-                    </li>
-                </ul>
-            </li>
-            <li><a href="/reports">Reports</a></li>
-            <li><a href="/app-status">App Status</a></li>
-            <li><a href="/app-version/list" class="{{ $url == 'AppVersionList' ? 'active' : '' }}">App Versions</a></li>
-            <li><a href="/action-log/list" class="{{ $url == 'ActionLogList' ? 'active' : '' }}">Action Log</a></li>
+        </li>
+        <ul class="nav nav-second-level">
+            <li><a href={{ route('regulations.index') }} class="text-white">Regulations</a></li>
+
+        </ul>
+
+        </li>
+        <ul class="nav nav-second-level">
+            <li><a href="/database-tables" class="text-white">Database</a></li>
+            <li><a href="/units/list" class="text-white">Unit of Measure</a></li>
+            <li><a href="/unit-conversions/list" class="text-white">Unit of Measure Conversions</a></li>
+            <li><a href="/language-text/list" class="text-white">Result Descriptions</a></li>
+            <li><a href="/master-assay/list" class="text-white">Master Assay</a></li>
+            <li><a href="/diagnoses-illness/list" class="text-white">Diagnoses Illness</a></li>
+            <li><a href="/consent/list" class="text-white">Consents</a></li>
+            <li><a href="/affiliate/list" class="text-white">Affiliates</a></li>
+            <li><a href="/images/list" class="text-white">Images</a></li>
+            <li><a href="/themes/list" class="text-white">Themes</a></li>
+            <li><a href="/country/list" class="text-white">Countries</a></li>
+            <li><a href="/subregion/list" class="text-white">Subregions</a></li>
+            <li><a href="/region/list" class="text-white">Regions</a></li>
+            <li><a href="/language/list" class="text-white">Languages</a></li>
+        </ul>
+        </li>
+
+
+        <li><a href="/reports" class="text-white">Reports</a></li>
+        <li><a href="/app-status" class="text-white">App Status</a></li>
+        <li><a href="/app-version/list" class="text-white">App Versions</a></li>
+        <li><a href="/action-log/list" class="text-white">Action Log</a></li>
         </ul>
     </div>
+
     <div class="sidebar-collapse" id="sidebar-collapse">
         <span class="fa collapse-arrow"></span>
     </div>

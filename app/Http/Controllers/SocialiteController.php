@@ -13,129 +13,134 @@ use Illuminate\Routing\Controller;
 use \Firebase\JWT\JWT;
 use \Firebase\JWT\JWK;
 
-class SocialiteController extends Controller {
-	/**
-	 * @OA\Get(
-	 *     path="/api/auth/{provider}/",
-	 *     tags={"Socialite"},
-	 *     summary="Redirect to socialite",
-	 *     description="Redirect to socialite",
-	 *     operationId="redirectToSocialite",
-	 * 		 security={{"token": {}}},
-	 *     @OA\Response(
-	 *       response=200,
-	 *       description="Redirect to socialite",
-	 *     )
-	 * )
-	 */
-	public function redirectToSocialite($provider) {
-		return Socialite::driver($provider)->redirect();
-	}
+class SocialiteController extends Controller
+{
+    /**
+     * @OA\Get(
+     *     path="/api/auth/{provider}/",
+     *     tags={"Socialite"},
+     *     summary="Redirect to socialite",
+     *     description="Redirect to socialite",
+     *     operationId="redirectToSocialite",
+     *         security={{"token": {}}},
+     *     @OA\Response(
+     *       response=200,
+     *       description="Redirect to socialite",
+     *     )
+     * )
+     */
+    public function redirectToSocialite($provider)
+    {
+        return Socialite::driver($provider)->redirect();
+    }
 
-	/**
-	 * @OA\Get(
-	 *     path="/api/auth/{provider}/callback",
-	 *     tags={"Socialite"},
-	 *     summary="Handle socialite callback",
-	 *     description="Handle socialite callback",
-	 *     operationId="handleSocialiteCallback",
-	 * 		 security={{"token": {}}},
-	 *     @OA\Response(
-	 *       response=200,
-	 *       description="Handle socialite callback",
-	 *     )
-	 * )
-	 */
-	public function handleSocialiteCallback($provider) {
-		try {
-			$user = Socialite::driver($provider)->stateless()->user();
+    /**
+     * @OA\Get(
+     *     path="/api/auth/{provider}/callback",
+     *     tags={"Socialite"},
+     *     summary="Handle socialite callback",
+     *     description="Handle socialite callback",
+     *     operationId="handleSocialiteCallback",
+     *         security={{"token": {}}},
+     *     @OA\Response(
+     *       response=200,
+     *       description="Handle socialite callback",
+     *     )
+     * )
+     */
+    public function handleSocialiteCallback($provider)
+    {
+        try {
+            $user = Socialite::driver($provider)->stateless()->user();
 
-			// $user = Socialite::driver($provider)->user();
+            // $user = Socialite::driver($provider)->user();
 
-			$findUser = User::where($provider . '_id', $user->id)->first();
+            $findUser = User::where($provider . '_id', $user->id)->first();
 
-			if ($findUser) {
+            if ($findUser) {
 
-				Auth::login($findUser);
+                Auth::login($findUser);
 
-				return $findUser;
-				// return redirect('/home');
-			} else {
-				$newUser = User::create([
-					'first_name' => $user->name,
-					'last_name' => $user->name,
-					// 'profile_img' => $user->avatar,
-					'user_email' => $user->email,
-					$provider . '_id' => $user->id,
-					'password' => encrypt('123456dummy')
-				]);
+                return $findUser;
+                // return redirect('/home');
+            } else {
+                $newUser = User::create([
+                    'first_name' => $user->name,
+                    'last_name' => $user->name,
+                    // 'profile_img' => $user->avatar,
+                    'email' => $user->email,
+                    $provider . '_id' => $user->id,
+                    'password' => encrypt('123456dummy')
+                ]);
 
-				Auth::login($newUser);
+                Auth::login($newUser);
 
-				return $newUser;
-				// return redirect('/dashboard');
-			}
-		} catch (Exception $e) {
-			dd($e->getMessage());
-		}
-	}
+                return $newUser;
+                // return redirect('/dashboard');
+            }
+        } catch (Exception $e) {
+            dd($e->getMessage());
+        }
+    }
 
-	public function handleApple(Request $request) {
-		$data = $request->all();
+    public function handleApple(Request $request)
+    {
+        $data = $request->all();
 
-		$client_id = 'com.android.puriapp';
-		
-		if ($data['device_type'] === 'iOS') {
-			$client_id = 'com.puriapp';
-		}
+        $client_id = 'com.android.puriapp';
 
-		if ($data['device_type'] === 'Web') {
-			$client_id = 'app.web.purihealthapp';
-			config(['services.apple.redirect' => 'https://purihealthapp.web.app']);
-		}
+        if ($data['device_type'] === 'iOS') {
+            $client_id = 'com.puriapp';
+        }
 
-		config(['services.apple.client_id' => $client_id]);
+        if ($data['device_type'] === 'Web') {
+            $client_id = 'app.web.purihealthapp';
+            config(['services.apple.redirect' => 'https://purihealthapp.web.app']);
+        }
 
-		$private_key = File::get(storage_path('app/AuthKey_734FLVTYHX.p8'));
+        config(['services.apple.client_id' => $client_id]);
 
-		// $keyfile="app/AuthKey_734FLVTYHX.p8";
-		// $private_key = openssl_pkey_get_private($keyfile);
+        $private_key = File::get(storage_path('app/AuthKey_734FLVTYHX.p8'));
 
-		$teamId = 'N97ZBF5Z28';
-		$kid = '734FLVTYHX';
+        // $keyfile="app/AuthKey_734FLVTYHX.p8";
+        // $private_key = openssl_pkey_get_private($keyfile);
 
-		$payload = [
-			"iss" => $teamId,
-			"iat" => strtotime('now'),
-			"exp" => strtotime('+60days'),
-			"aud" => 'https://appleid.apple.com',
-			"sub" => $client_id
-		];
+        $teamId = 'N97ZBF5Z28';
+        $kid = '734FLVTYHX';
 
-		$client_secret = JWT::encode($payload, $private_key, 'ES256', $kid);
+        $payload = [
+            "iss" => $teamId,
+            "iat" => strtotime('now'),
+            "exp" => strtotime('+60days'),
+            "aud" => 'https://appleid.apple.com',
+            "sub" => $client_id
+        ];
 
-		config(['services.apple.client_secret' => $client_secret]);
-		
-		$socialiteApple = Socialite::driver('apple')->getAccessTokenResponse($data['token']);
+        $client_secret = JWT::encode($payload, $private_key, 'ES256', $kid);
 
-		$idToken = $socialiteApple['id_token'];
+        config(['services.apple.client_secret' => $client_secret]);
 
-		$header_base_64 = explode('.', $idToken)[0];
-		$kid = (JWT::jsonDecode(JWT::urlsafeB64Decode($header_base_64)))->kid;
+        $socialiteApple = Socialite::driver('apple')->getAccessTokenResponse($data['token']);
 
-		$apple_jwk_keys = json_decode(file_get_contents("https://appleid.apple.com/auth/keys"), null, 512, JSON_OBJECT_AS_ARRAY) ;
-		
-		$public_key = (JWK::parseKeySet($apple_jwk_keys))[$kid]; 
-		$parsed_id_token = JWT::decode($idToken, $public_key, ['RS256']);
+        $idToken = $socialiteApple['id_token'];
 
-		return $parsed_id_token;
-	}
+        $header_base_64 = explode('.', $idToken)[0];
+        $kid = (JWT::jsonDecode(JWT::urlsafeB64Decode($header_base_64)))->kid;
 
-	public function callbackApple(Request $request) {
-		$code = $request->code;
-		$token = $request->id_token;
+        $apple_jwk_keys = json_decode(file_get_contents("https://appleid.apple.com/auth/keys"), null, 512, JSON_OBJECT_AS_ARRAY);
 
-		return Redirect::to("intent://callback?code=". $code . "&id_token=" . $token . "#Intent;package=com.puriapp;scheme=signinwithapple;end", 307);
-	}
+        $public_key = (JWK::parseKeySet($apple_jwk_keys))[$kid];
+        $parsed_id_token = JWT::decode($idToken, $public_key, ['RS256']);
+
+        return $parsed_id_token;
+    }
+
+    public function callbackApple(Request $request)
+    {
+        $code = $request->code;
+        $token = $request->id_token;
+
+        return Redirect::to("intent://callback?code=" . $code . "&id_token=" . $token . "#Intent;package=com.puriapp;scheme=signinwithapple;end", 307);
+    }
 
 }

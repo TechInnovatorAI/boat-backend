@@ -1,4 +1,4 @@
-<x-layout-public>
+<x-layout-admin>
     <div class="nav-1">
         <h2 class="grow">Regulation: {{ $regulation->title }}</h2>
         <a href="{{ route('clauses.create', $regulation->id) }}">Add Clause</a>
@@ -39,4 +39,4 @@
             </tbody>
         </table>
     </div>
-</x-layout-public>
+    </x-layout-public>
