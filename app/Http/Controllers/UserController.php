@@ -59,7 +59,9 @@ class UserController extends Controller
         }
         $users = User::orderBy('last_name', 'asc')->paginate(100);
 
-        return view('user.index', ["users" => $users]);
+        return view('user.index', [
+            'users' => $users
+        ]);
     }
 
     /**

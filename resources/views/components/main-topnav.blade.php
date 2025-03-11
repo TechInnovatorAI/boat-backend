@@ -13,20 +13,26 @@
 		</span>
     <span id=" appName">{{ config('app.app_environment')}}</span>
 
-
     <a class="dropdown-toggle" data-toggle="dropdown" href="#">@if (session('username'))
             {{ session('username') }}
         @endif
     </a>
 
-    <a href="/admins/list" class="topnav-flex">
-        <span class="topnav-fs-10"> User Management </span>
-    </a>
-
-    <form action="{{ route('logout') }}" method="POST">
-        @csrf
-        <button class="btn" type="submit">Logout</button>
-    </form>
-
-
+    <div class="container mt-3">
+        <div class="">
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button class="btn float-right" type="submit">Logout</button>
+            </form>
+            <div class="float-end px-6">
+                <a href="" class="">User Management</a>
+                |
+                <a href="{{ url('roles') }}" class="">Roles</a>
+                |
+                <a href="{{ url('permissions') }}" class="">Permissions</a>
+                |
+                <a href="" class="">Teams</a>
+            </div>
+        </div>
+    </div>
 </nav>

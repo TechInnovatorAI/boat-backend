@@ -15,7 +15,7 @@ class JiraController extends Controller
 
     public function __construct(Request $request)
     {
-        $method = \Route::current()->getActionMethod();
+        $method = \Route::current()->getActionMethod($request);
         if ($method == 'createIssueUnauthorised')
             return true;
         $this->middleware(function ($request, $next) {

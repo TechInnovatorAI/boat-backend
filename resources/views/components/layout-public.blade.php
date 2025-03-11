@@ -8,14 +8,15 @@
 </head>
 
 <x-main-header-public>
-
 </x-main-header-public>
 
+<div class="min-h-screen">
 
-<main class=container-home>
-    {{ $slot }}
-</main>
+    <main class="container-home">
+        {{ $slot }}
+    </main>
 
+</div>
 
 <x-main-footer-public>
 </x-main-footer-public>

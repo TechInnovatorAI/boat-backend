@@ -23,6 +23,8 @@ use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LanguageTextController;
 use App\Http\Controllers\MasterAssayController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductAffiliateController;
@@ -64,6 +66,19 @@ Route::get('/login/forgotPassword', function () {
     return view('/auth/forgotPassword');
 });
 
+// Permissions
+Route::resource('permissions', PermissionController::class);
+Route::get('permissions/{permissionId}/delete', [PermissionController::class, 'destroy']);
+Route::get('permissions/{permissionId}', [PermissionController::class, 'show']);
+
+// Roles
+Route::resource('roles', RoleController::class);
+Route::get('roles/{roleId}/delete', [RoleController::class, 'destroy']);
+Route::get('roles/{rolesId}', [RoleController::class, 'show']);
+Route::get('roles/{roleId}/give-permissions', [RoleController::class, 'addPermissionToRole']);
+Route::put('roles/{roleId}/give-permissions', [RoleController::class, 'givePermissionToRole']);
+
+// Reset Password
 Route::get('/app/reset-password', [AuthController::class, 'appResetPassword']);
 Route::post('/app/store-password/', [AuthController::class, 'appStorePassword']);
 Route::get('/app/verify', [AuthController::class, 'verify']);
@@ -242,6 +257,7 @@ Route::middleware(['auth'])->controller(MasterAssayController::class)->prefix('m
 });
 
 // Customer Routes
+Route::resource('users', UserController::class);
 Route::any('/customers/list', [UserController::class, 'index'])->name('UserList');
 Route::any('/customers/view/{userId}', [UserController::class, 'view'])->name('UserView');
 

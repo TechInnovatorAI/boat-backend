@@ -23,7 +23,7 @@
                         <div>
                             {{ $users->links() }}            <!-- /.col-lg-12 -->
 
-                            <table class="table table-striped table-bordered table-hover" id="adminTable">
+                            <table class="" id="adminTable">
                                 <thead>
                                 <tr>
                                     <th>ID</th>
@@ -32,9 +32,9 @@
                                     <th>Signin Method</th>
                                     <th>DOB</th>
                                     <th>Email</th>
-                                    <th>Social Temp Email</th>
                                     <th>Social Id</th>
                                     <th>Country</th>
+                                    <th>Language</th>
                                     <th>Status</th>
                                     <th>Registration Date</th>
                                     <th>Actions</th>
@@ -42,10 +42,19 @@
                                 </thead>
                                 <tbody>
                                 @foreach($users as $user)
-                                    <tr class="bg-gray-800">
-                                        <td class="td-left text-white">{{ $user->ID }}</td>
-                                        <td class="td-left text-white">{{ $user->first_name }}</td>
-                                        <td class="grow td-left text-white">{{ $user->last_name }}</td>
+                                    <tr class="">
+                                        <td class="td-left">{{ $user->ID }}</td>
+                                        <td class="td-left">{{ $user->first_name }}</td>
+                                        <td class="grow td-left">{{ $user->last_name }}</td>
+                                        <td class="grow td-left">{{ $user->signin_method }}</td>
+                                        <td class="grow td-left">{{ $user->dob }}</td>
+                                        <td class="grow td-left">{{ $user->email }}</td>
+                                        <td class="grow td-left">{{ $user->social_id }}</td>
+                                        <td class="grow td-left">{{ $user->country->name }}</td>
+                                        <td class="grow td-left">{{ $user->language->name }}</td>
+                                        <td class="grow td-left">{{ $user->user_status }}</td>
+                                        <td class="grow td-left">{{ $user->user_registered }}</td>
+                                        <td class="grow td-left">{{ $user->language->name }}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>

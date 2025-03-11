@@ -1,12 +1,11 @@
 <!-- /.navbar-top-links -->
 <div id="sidebar" class="w-48 h-screen overflow-y-auto bg-gray-500" role="navigation">
 
-
     <div>
         <ul class="nav nav-second-level">
             <li><a href="/dashboard" class="text-white">Dashboard</a></li>
         </ul>
-
+        <!-- Product Group -->
         <ul class="nav nav-second-level">
             <li><a href="/products/list" class="text-white">Products</a></li>
             <li><a href="/companies/list" class="text-white">- Companies</a></li>
@@ -15,7 +14,8 @@
             <li><a href="/products-version-assay" class="text-white">- Assay Version</a></li>
             <li><a href="/product-categories/list" class="text-white">- Categories</a></li>
         </ul>
-        </li>
+
+        <!-- Customer Group -->
         <ul class="nav nav-second-level">
             <li><a href="/customers/list" class="text-white">Customers</a></li>
             <li><a href="/results/list" class="text-white">-Results</a></li>
@@ -24,9 +24,10 @@
             <li><a href="/subscriptions-history/list" class="text-white">Subscriptions Events</a></li>
         </ul>
 
-        </li>
+        <!-- Requirements Group -->
         <ul class="nav nav-second-level">
-            <li><a href={{ route('regulations.index') }} class="text-white">Regulations</a></li>
+            <li><a href="" class="text-white">Requirements</a></li>
+            <li><a href={{ route('regulations.index') }} class="text-white">- Regulations</a></li>
 
         </ul>
 

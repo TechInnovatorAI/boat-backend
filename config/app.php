@@ -44,7 +44,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => (bool)env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -163,6 +163,7 @@ return [
          * Laravel Framework Service Providers...
          */
         # Collective\Html\HtmlServiceProvider::class,
+        Spatie\Permission\PermissionServiceProvider::class,
         Spatie\Html\HtmlServiceProvider::class,
         Illuminate\Auth\AuthServiceProvider::class,
         Illuminate\Broadcasting\BroadcastServiceProvider::class,
@@ -214,7 +215,7 @@ return [
     */
 
 //    'aliases' => Facade::defaultAliases()->merge([
-        // 'ExampleClass' => App\Example\ExampleClass::class,
+    // 'ExampleClass' => App\Example\ExampleClass::class,
 //    ])->toArray('Form' => Collective\Html\FormFacade::class, 'Html' => Collective\Html\HtmlFacade::class),
 
 

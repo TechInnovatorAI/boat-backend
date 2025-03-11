@@ -5,7 +5,7 @@
     </div>
     <div class="bg-gray-200 p-4 rounded">
         <p><strong>Regulator: </strong>{{ $regulation->regulator }}</p>
-        <p><strong>Country: </strong>{{ $regulation->country }}</p>
+        <p><strong>Country: </strong>{{ $regulation->country->name }}</p>
         <p><strong>Version: </strong>{{ $regulation->version }}</p>
         <p><strong>Issue Date: </strong>{{ $regulation->issue_date }}</p>
     </div>
