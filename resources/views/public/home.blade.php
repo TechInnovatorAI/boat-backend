@@ -1,8 +1,8 @@
-<x-layout-public>
-
+<x-public-layout>
+    <body>
     <x-hero2></x-hero2>
 
-    <a>
+    <div>
         <h2>CAT0 Yacht App</h2>
         <h3>Inshore-Nearshore-Offshore Preparedness</h3>
         <p>Click the button below to find CAT0 Yachts</p>
@@ -14,10 +14,10 @@
         <a href="/regulations" class="">
             <button class="btn-yt" type="button">SUBSCRIBE</button>
         </a>
+    </div>
+    </body>
 
-        </body>
-
-</x-layout-public>
+</x-public-layout>
 
 
 

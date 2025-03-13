@@ -7,8 +7,8 @@
     @vite(['resources/css/app.css'])
 </head>
 
-<x-main-header-public>
-</x-main-header-public>
+<x-public-topnav>
+</x-public-topnav>
 
 <div class="min-h-screen">
 
@@ -18,7 +18,7 @@
 
 </div>
 
-<x-main-footer-public>
-</x-main-footer-public>
+<x-public-footer>
+</x-public-footer>
 
 </html>

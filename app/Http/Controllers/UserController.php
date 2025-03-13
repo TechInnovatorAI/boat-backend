@@ -7,6 +7,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
@@ -67,14 +70,41 @@ class UserController extends Controller
     /**
      *  User View Page.
      */
-    public function view(Request $request, $userId)
+    public function show($id)
     {
-        $data['user'] = User::with('get_country', 'favouriteLanguageData')->where('ID', $userId)->get()->first();
-        $data['tokens'] = DB::table('oauth_access_tokens')
-            ->where('user_id', $userId)
-            ->orderBy('created_at', 'DESC')
-            ->get();
-
-        return view('user.view', $data);
+        $user = User::findorFail($id);
+        return view('user.show', ['user' => $user]);
     }
+
+    public function create()
+    {
+        $roles = Role::pluck('name', 'name')->all();
+        return view('user.create', [
+            'roles' => $roles
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:6|max:20',
+            'roles' => 'required'
+        ]);
+
+        $user = User::create([
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'email' => $request->email,
+            'password' => md5($request->password),
+        ]);
+
+        $user->syncRoles($request->roles);
+        $user->syncRoles($request->roles);
+
+        return redirect('users.index')->with('success', 'User created successfully.');
+    }
+
 }

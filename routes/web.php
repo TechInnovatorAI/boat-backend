@@ -71,6 +71,12 @@ Route::resource('permissions', PermissionController::class);
 Route::get('permissions/{permissionId}/delete', [PermissionController::class, 'destroy']);
 Route::get('permissions/{permissionId}', [PermissionController::class, 'show']);
 
+// Teams
+Route::resource('teams', TeamController::class);
+Route::get('teams/{teamId}/delete', [TeamController::class, 'destroy']);
+Route::get('teams/{teamId}', [TeamController::class, 'show']);
+
+
 // Roles
 Route::resource('roles', RoleController::class);
 Route::get('roles/{roleId}/delete', [RoleController::class, 'destroy']);
@@ -256,15 +262,15 @@ Route::middleware(['auth'])->controller(MasterAssayController::class)->prefix('m
     Route::get('/unapprove/{id}', 'unapprove')->name('MasterAssayUnpprove');
 });
 
-// Customer Routes
-Route::resource('users', UserController::class);
-Route::any('/customers/list', [UserController::class, 'index'])->name('UserList');
-Route::any('/customers/view/{userId}', [UserController::class, 'view'])->name('UserView');
+// Admin - User Routes
+// Route::resource('users', UserController::class);
 
-// Admin Routes
-Route::any('/admins/list', [AdminController::class, 'index'])->name('AdminList');
-Route::post('/admins/store', [AdminController::class, 'store'])->name('AdminStore');
-Route::any('/admins/manage/{id}', [AdminController::class, 'manage'])->name('AdminManage');
+
+Route::get('/users', [UserController::class, 'index'])->name('users.index');
+Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+Route::post('/users', [UserController::class, 'store'])->name('users.store');
+Route::get('/users/{id}', [UserController::class, 'show'])->name('user.show');
+Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('user.edit');
 
 // Results Routes
 Route::get('/results/list', [ResultController::class, 'index'])->name('ResultList');

@@ -22,6 +22,7 @@ return new class extends Migration {
             $table->string('password', 255)->nullable();
             $table->string('user_nicename', 50)->nullable();
             $table->string('email', 255)->unique()->nullable();
+            $table->string('current_team_id', 6)->nullable();
             $table->string('user_url', 100)->nullable();
             $table->datetime('user_registered')->nullable();
             $table->string('user_activation_key', 255)->nullable();

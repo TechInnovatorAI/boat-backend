@@ -1,4 +1,4 @@
-<x-layout-public>
+<x-public-layout>
     <div class="">
         <div class="grid place-items-center">
             <h2 class="inline-block">SignIn</h2>
@@ -13,7 +13,7 @@
                 <label for="email" class="block text-center">Email</label>
                 <input
                         type="email"
-                        class="py-2"
+                        class="py-2 p-3"
                         name="email"
                         required
                         value={{ old('email') }}
@@ -21,7 +21,7 @@
                 <label for="password:" class="block text-center">Password</label>
                 <input
                         type="password"
-                        class="py-2"
+                        class="py-2 px-3"
                         name="password"
                         required
                 >
@@ -39,4 +39,4 @@
         </div>
     </div>
 
-</x-layout-public>
+</x-public-layout>

@@ -1,10 +1,10 @@
-<x-layout-admin>
+<x-admin-layout>
 
     <!-- header row -->
     <section class="mt-5 px-6">
         <div class="">
-            <a href="{{ url('permissions/'.$permission->id) }}" class="">< Back</a>
-            <h2 class="">Edit Permission</h2>
+            <a href="{{ url('user') }}" class="">< Back</a>
+            <h2 class="">Create Role</h2>
 
         </div>
     </section>
@@ -14,15 +14,12 @@
             <div class=" ">
                 <div class="px-6">
                     <div class=" border border-gray-200 p-2">
-                        <form class="" action="{{ url('permissions/'.$permission->id) }}" method="POST">
+                        <form class="" action="{{ route('roles.index') }}" method="POST">
                             @csrf
-                            @method('PUT')
-
                             <div class="">
                                 <label class="" for="">Permission name: </label>
-                                <input type="text" name="name" value="{{ $permission->name }}"
-                                       class="flex-grow  rounded-s"/>
-                                <button type="submit" class="btn">Update</button>
+                                <input type="text" name="name" class="flex-grow  rounded-s"/>
+                                <button type="submit" class="btn">Save</button>
                             </div>
                         </form>
                     </div>
@@ -31,5 +28,5 @@
         </div>
     </section>
 
-</x-layout-admin>
+    </x-layout-admin>
 

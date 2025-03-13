@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout>
     <div class="px-6">
         <div class="mt-5">
 
@@ -8,8 +8,8 @@
 
             <div class="mt-3">
                 <div class="flex rounded border border-gray-200 p-2">
-                    <h4 class="flex-1">Roles
-                        <a href="{{ url('roles/create') }}" class="btn float-end">Add Role</a>
+                    <h4 class="flex-1">Permissions
+                        <a href="{{ route('permissions.create') }}" class="btn float-end">Add Permissions</a>
                     </h4>
                 </div>
             </div>
@@ -26,22 +26,18 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach ($roles as $role)
+                    @foreach ($permissions as $permission)
                         <tr>
-                            <td>{{ $role->id }}</td>
-                            <td>{{ $role->name }}</td>
+                            <td>{{ $permission->id }}</td>
+                            <td>{{ $permission->name }}</td>
                             <td>
-                                <a href="{{ url('roles/'.$role->id.'/give-permissions') }}" class="btn">Add / Edit Role
-                                    Permission</a>
+                                <a href="{{ url('permissions/'.$permission->id.'/edit') }}" class="btn">Edit</a>
                             </td>
                             <td>
-                                <a href="{{ url('roles/'.$role->id.'/edit') }}" class="btn">Edit</a>
+                                <a href="{{ url('permissions/'.$permission->id.'/delete') }}" class="btn">Delete</a>
                             </td>
                             <td>
-                                <a href="{{ url('roles/'.$role->id.'/delete') }}" class="btn">Delete</a>
-                            </td>
-                            <td>
-                                <a href="{{ url('roles/'.$role->id) }}" class="btn">View</a>
+                                <a href="{{ url('permissions/'.$permission->id) }}" class="btn">View</a>
                             </td>
 
                         </tr>
@@ -55,4 +51,4 @@
 
     </div>
 
-</x-layout-admin>
+</x-admin-layout>

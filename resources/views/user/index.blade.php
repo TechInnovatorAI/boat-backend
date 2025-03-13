@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout>
     <div id="page-wrapper">
         <div class="row">
             <div class="col-lg-12">
@@ -13,8 +13,13 @@
                 <!-- Validation Errors -->
                 <x-auth-validation-errors class="mb-4" :errors="$errors"/>
                 <div class="panel panel-default">
-                    <div class="panel-heading">
-                        <b>Customers</b>
+                    <div class="flex">
+                        <b class="flex-1">Users</b>
+                        <a class="btn" href="/users/create">Create</a>
+                        <a class="btn" href="{{ route('users.create') }}">Create</a>
+
+                    </div>
+                    <div>
                     </div>
                     <input type="hidden" name="_token" value="{{ csrf_token() }}" id="csrf_id">
                     <!-- /.panel-heading -->
@@ -43,8 +48,8 @@
                                 <tbody>
                                 @foreach($users as $user)
                                     <tr class="">
-                                        <td class="td-left">{{ $user->ID }}</td>
-                                        <td class="td-left">{{ $user->first_name }}</td>
+                                        <td class="grow td-left">{{ $user->ID }}</td>
+                                        <td class="grow td-left">{{ $user->first_name }}</td>
                                         <td class="grow td-left">{{ $user->last_name }}</td>
                                         <td class="grow td-left">{{ $user->signin_method }}</td>
                                         <td class="grow td-left">{{ $user->dob }}</td>
@@ -55,6 +60,10 @@
                                         <td class="grow td-left">{{ $user->user_status }}</td>
                                         <td class="grow td-left">{{ $user->user_registered }}</td>
                                         <td class="grow td-left">{{ $user->language->name }}</td>
+                                        <td><a class="btn" href="{{ route('user.show', $user->ID) }}">View</a></td>
+                                        <td><a class="btn" href="{{ url('user/'.$user->ID.'/edit/') }}">Edit</a></td>
+                                        <td><a class="btn" href="{{ url('user/'.$user->ID.'/delete/') }}">Delete</a>
+                                        </td>
                                     </tr>
                                 @endforeach
                                 </tbody>
@@ -71,4 +80,4 @@
 
 
     <input type="hidden" name="_token" id="csrf_id" value="{{ csrf_token() }}">
-</x-layout-admin>
+</x-admin-layout>

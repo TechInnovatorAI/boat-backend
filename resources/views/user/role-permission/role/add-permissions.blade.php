@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout>
 
     <!-- header row -->
     <section class="mt-5 px-6">
@@ -52,5 +52,5 @@
         </div>
     </section>
 
-</x-layout-admin>
+</x-admin-layout>
 
