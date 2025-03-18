@@ -2,8 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+/* CSS Elements */
+
 a {
-    @apply text-blue-500 underline;
+    @apply text-blue-500;
 }
 
 body {
@@ -13,6 +15,14 @@ body {
 
 button {
     @apply rounded px-3 py-2 bg-gray-200 hover:bg-red-500 hover:text-white;
+}
+
+form {
+    @apply max-w-screen-sm;
+}
+
+header {
+    @apply bg-white;
 }
 
 h1 {
@@ -26,58 +36,70 @@ h2 {
 }
 
 h3 {
-    @apply text-lg font-bold my-4;
+    @apply text-lg font-bold;
+}
+
+h4 {
+    @apply text-base align-middle my-4;
 }
 
 input {
     @apply bg-gray-200;
 }
 
-label {
-    display: table-cell;
-    width: 1px;
-    white-space: nowrap;
-}
-
-span {
-    display: table-cell;
-    padding: 0 4px 0 6px;
-}
-
-
-ul {
-    @apply my-10;
-}
-
-p {
-    @apply my-2;
-}
-
-/* header */
-header {
-    @apply bg-white;
-}
-
-nav {
-    @apply flex items-center gap-5 max-w-screen-xl px-12 py-4 mx-auto bg-gray-800;
-}
-
-.nav-admin {
-    @apply flex items-center gap-5 max-w-full px-12 py-4 mx-auto bg-gray-800;
-}
-
-/* form elements */
-form {
-    @apply max-w-screen-sm;
-}
-
-input, select, textarea {
+select, textarea {
     @apply block w-full mt-2 mb-4 p-2 border-solid border-gray-100;
 }
 
 
+th {
+    @apply font-semibold text-center;
+}
+
+thead {
+    @apply font-light;
+}
+
+td {
+    @apply text-center;
+}
+
+tr {
+    @apply align-top;
+}
+
+ul {
+    @apply my-4;
+}
+
+
+/* CSS Classes */
+.a-white {
+    @apply text-white;
+}
+
+.a-blue {
+    @apply text-blue-800;
+}
+
+.a-black {
+    @apply text-black;
+}
+
 .btn {
-    @apply rounded px-3 py-2 bg-gray-200 hover:bg-red-500 hover:text-white;
+    @apply rounded px-6 py-3 bg-[#1f2937] align-text-bottom text-white hover:bg-red-500 hover:text-white;
+}
+
+.btn-a {
+    @apply rounded ml-2 mr-2 px-3 py-2 bg-gray-200 hover:bg-red-500 align-text-bottom text-white hover:text-white;
+}
+
+.btn-yt {
+    @apply rounded px-2 py-1 bg-red-800 hover:bg-red-500 align-text-bottom text-white hover:text-white;
+}
+
+.btn-yt1 {
+    @apply rounded px-2 py-1 bg-red-800 hover:bg-red-500 text-white hover:text-white;
 }
 
 .btn-pink {
@@ -88,32 +110,24 @@ input, select, textarea {
     @apply w-1/2 content-center;
 }
 
-.card {
+.card-0r {
+    @apply bg-white rounded border border-gray-200 px-3 py-3 my-2 flex content-center bg-red-800;
+}
+
+.card-1 {
     @apply bg-white rounded border border-gray-200 px-3 py-3 my-2 flex justify-between items-center;
 }
 
-.column {
-    flex: 50%;
+.column-1r {
+    @apply columns-1 p-2 border-solid border-gray-100 bg-red-200;
 }
 
 .container-home {
-    @apply max-w-screen-xl mx-auto  border-solid border-gray-100;
+    @apply max-w-screen-xl mx-auto border-solid border-gray-100;
 }
 
-.container {
-    @apply max-w-screen-xl mx-auto px-12 py-8 m-3 border-solid border-gray-100;
-}
-
-.form-row {
-    @apply flex items-center;
-}
-
-.form-label {
-    @apply w-24  flex-none;
-}
-
-.highlight {
-    @apply border-l-4 border-l-red-500;
+.container-x {
+    @apply max-w-screen-xl mx-auto px-12 py-8 mt-6 m-3 border-solid border-gray-100;
 }
 
 .divTest {
@@ -124,41 +138,45 @@ input, select, textarea {
     @apply place-content-center p-20;
 }
 
+.form-1 {
+    @apply max-w-sm mx-auto;
+}
+
+.form-row {
+    @apply flex items-center;
+}
+
+.form-label {
+    @apply w-24  flex-none;
+}
+
+.input-1 {
+    @apply bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500;
+}
+
+.label-1 {
+    @apply block mb-2 text-sm font-medium text-gray-900 dark:text-white
+}
+
+.highlight {
+    @apply border-l-4 border-l-red-500;
+}
+
 .hangingindent {
     padding-left: 22px;
     text-indent: -22px;
-}
-
-.nav-admin {
-    @apply bg-gray-800;
 }
 
 .nav-1 {
     @apply flex items-center gap-5 max-w-screen-xl px-4 py-1 mx-auto bg-white;
 }
 
-.row-1 {
-    display: flex;
+.nav-admin {
+    @apply flex items-center gap-5 max-w-full px-12 py-4 mx-auto bg-gray-800;
 }
 
-table {
-    @apply border-spacing-12;
-}
-
-td {
-    @apply p-2
-}
-
-.td-center {
-    @apply p-2 text-center;
-}
-
-.td-left {
-    @apply p-2 text-left;
-}
-
-tr {
-    @apply align-top;
+.row-1b {
+    @apply flex items-center border-solid border-gray-100 bg-blue-200;
 }
 
 .tableStyle {
@@ -167,18 +185,30 @@ tr {
     width: 960px;
 }
 
-.td {
-    @apply table-auto;
-    text-align: left;
+.td-center {
+    @apply p-2 text-center;
 }
 
-.thead {
-    font-family: "Arial Black";
-    text-align: left;
-    column-width: 20vw;
+.tdl {
+    @apply p-2 border-b text-left;
 }
 
-.th1 {
-
+.tdr {
+    @apply p-2 border-b text-right;
 }
 
+.tdc {
+    @apply p-2 border-b text-center;
+}
+
+.thc {
+    @apply font-bold p-2 border-b text-center bg-gray-500 text-white;
+}
+
+.thl {
+    @apply font-bold p-2 border-b text-left bg-gray-500 text-white;
+}
+
+.thr {
+    @apply font-bold p-2 border-b text-right bg-gray-500 text-white;
+}

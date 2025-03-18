@@ -140,7 +140,10 @@ class AuthController extends Controller
 
             try {
                 $verify_token = base64_encode(Str::random(40));
+
+                /* Deprecated - no longer supported by firebase
                 $shortLink = ResponseHelper::generateVerificationDeepLink($verify_token);
+                */
 
                 $user = new User;
                 $user->email = $request->email;
@@ -149,10 +152,12 @@ class AuthController extends Controller
                 $user->device_token = $request->device_token;
                 $user->signin_method = 'basic';
 
+                /* deprecated - user_login field is replaced with email
                 $explode = explode("@", $request->email);
                 if (isset($explode[0])) {
                     $user->user_login = $explode[0];
                 }
+                 */
 
                 $saveUser = $user->save();
 
@@ -162,6 +167,7 @@ class AuthController extends Controller
                 $userSettings->user_id = $user->ID;
                 $saveUserSettings = $userSettings->save();
 
+                /* deprecated - mailwizz server not implemented / mailing solution to be evaluated
                 $subscriber = MailwizzHelper::addSubscriber($user->ID);
                 if (!empty($subscriber)) {
                     $subscriber = json_decode($subscriber, true);
@@ -171,6 +177,8 @@ class AuthController extends Controller
                     }
                 }
                 Mail::to(trim($request->email))->send(new Verification($shortLink));
+                */
+
             } catch (\Throwable $e) {
                 Log::error($e->getMessage() . " Line no:" . $e->getLine() . " File:" . $e->getFile());
                 return $this->api_response([], false, 'Internal error occurred. Please contact administrator.', 500);
@@ -594,6 +602,7 @@ class AuthController extends Controller
                 //   ]
                 // );
 
+                /* deprecated - mailwizz server not running
                 $subscriber = MailwizzHelper::addSubscriber($user->ID);
 
                 if (!empty($subscriber)) {
@@ -603,7 +612,7 @@ class AuthController extends Controller
                         $user->subscriber_id = $subscriber['data']['record']['subscriber_uid'];
                         $user->save();
                     }
-                }
+                } */
 
                 $userSettings = new UserSettings;
                 $userSettings->user_id = $user->ID;

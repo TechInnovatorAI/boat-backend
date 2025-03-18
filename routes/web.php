@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\TeamController;
+use App\Http\Middleware\Admin;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ActionLogController;
@@ -23,6 +25,8 @@ use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LanguageTextController;
 use App\Http\Controllers\MasterAssayController;
+use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductAffiliateController;
@@ -47,6 +51,11 @@ Route::get('/', function () {
     return view('public.home');
 });
 
+// Test Admin Middleware
+Route::get('/1', function () {
+    return view('teamAdmin.index');
+})->middleware(Admin::Class . ':1');
+
 // Public Terms
 Route::controller(ConsentNoAuthController::class)->group(function () {
     Route::get('/terms', 'index')->name('public.terms');
@@ -64,17 +73,39 @@ Route::get('/login/forgotPassword', function () {
     return view('/auth/forgotPassword');
 });
 
+// Permissions
+Route::resource('permissions', PermissionController::class);
+Route::get('permissions/{permissionId}/delete', [PermissionController::class, 'destroy']);
+Route::get('permissions/{permissionId}', [PermissionController::class, 'show']);
+
+// Teams
+
+Route::resource('teams', TeamController::class);
+
+Route::get('teams/{teamId}/delete', [TeamController::class, 'destroy']);
+Route::get('teams/{teamId}', [TeamController::class, 'show']);
+
+
+// Roles
+Route::resource('roles', RoleController::class);
+Route::get('roles/{roleId}/delete', [RoleController::class, 'destroy']);
+Route::get('roles/{rolesId}', [RoleController::class, 'show']);
+Route::get('roles/{roleId}/give-permissions', [RoleController::class, 'addPermissionToRole']);
+Route::put('roles/{roleId}/give-permissions', [RoleController::class, 'givePermissionToRole']);
+
+// Reset Password
 Route::get('/app/reset-password', [AuthController::class, 'appResetPassword']);
 Route::post('/app/store-password/', [AuthController::class, 'appStorePassword']);
 Route::get('/app/verify', [AuthController::class, 'verify']);
 
 // User Dashboard
-Route::middleware(['auth'])->controller(UserDashboardController::class)->group(function () {
+
+Route::middleware(['admin' . ':2'])->controller(UserDashboardController::class)->group(function () {
     Route::get('/user/dashboard', 'index')->name("user.dashboard.index");
 });
 
 // Dashboard Routes
-Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('admin')->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('admin' . ':1')->name('dashboard');
 
 // App Status Routes
 Route::get('/app-status', [AppController::class, 'getAppConfiguration'])->name('AppStatus');
@@ -241,14 +272,19 @@ Route::middleware(['auth'])->controller(MasterAssayController::class)->prefix('m
     Route::get('/unapprove/{id}', 'unapprove')->name('MasterAssayUnpprove');
 });
 
-// Customer Routes
-Route::any('/customers/list', [UserController::class, 'index'])->name('UserList');
-Route::any('/customers/view/{userId}', [UserController::class, 'view'])->name('UserView');
+// Admin - User Routes
+// Route::resource('users', UserController::class);
 
-// Admin Routes
-Route::any('/admins/list', [AdminController::class, 'index'])->name('AdminList');
-Route::post('/admins/store', [AdminController::class, 'store'])->name('AdminStore');
-Route::any('/admins/manage/{id}', [AdminController::class, 'manage'])->name('AdminManage');
+
+Route::get('/users', [UserController::class, 'index'])->name('users.index');
+Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+Route::post('/users', [UserController::class, 'store'])->name('users.store');
+Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
+Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+Route::put('/users', [UserController::class, 'update'])->name('users.update');
+Route::get('/users/{id}/add-roles', [UserController::class, 'addRolesToUser']);
+Route::put('/users/{id}/add-roles', [TeamController::class, 'giveRoleToUser']);
+
 
 // Results Routes
 Route::get('/results/list', [ResultController::class, 'index'])->name('ResultList');

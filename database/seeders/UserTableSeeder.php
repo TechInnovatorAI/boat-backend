@@ -21,15 +21,16 @@ class UserTableSeeder extends Seeder
             [
                 'id' => 1,
                 'email' => 'user1@gmail.com',
-                'password' => '$2y$10$t47H.zGHxZA18JBZoZrWhOy9hz2ElVUikZrZDdW.2MLuV.VBA8O8.',
+                'password' => md5('admin'),
                 'first_name' => 'Sergii',
                 'last_name' => 'Kalinchuk',
-                'role' => '2',
                 'dob' => '1994/08/30',
+                'country_id' => 233,
                 'signin_method' => 'basic',
                 'verify_token' => base64_encode(Str::random(40)),
                 'created_at' => '2018-03-28 18:30:00',
-                'updated_at' => '2020-04-08 09:12:42'
+                'updated_at' => '2020-04-08 09:12:42',
+                'language_id' => 3
             ],
             [
                 'id' => 2,
@@ -37,27 +38,28 @@ class UserTableSeeder extends Seeder
                 'password' => '$2y$10$t47H.zGHxZA18JBZoZrWhOy9hz2ElVUikZrZDdW.2MLuV.VBA8O8.',
                 'first_name' => 'Ashish',
                 'last_name' => 'Choudhary',
-                'role' => '2',
                 'dob' => '1994/08/30',
-                'country' => 103,
+                'country_id' => 103,
                 'signin_method' => 'basic',
                 'verify_token' => base64_encode(Str::random(40)),
                 'created_at' => '2018-08-08 06:36:43',
-                'updated_at' => '2019-01-14 05:40:44'
+                'updated_at' => '2019-01-14 05:40:44',
+                'language_id' => 2
             ],
             [
                 'id' => 3,
                 'email' => 'admin@gmail.com',
                 'password' => '$2y$10$t47H.zGHxZA18JBZoZrWhOy9hz2ElVUikZrZDdW.2MLuV.VBA8O8.',
-                'first_name' => '',
+                'first_name' => 'Johnny',
                 'last_name' => 'Vaibhav',
-                'role' => '1',
                 'dob' => '1994/08/30',
-                'country' => 103,
+                'country_id' => 103,
                 'signin_method' => 'basic',
                 'verify_token' => base64_encode(Str::random(40)),
                 'created_at' => '2018-10-04 10:13:35',
-                'updated_at' => '2018-12-21 09:13:37'],
+                'updated_at' => '2018-12-21 09:13:37',
+                'language_id' => 1
+            ],
         ];
 
         foreach ($users as $key => $unit) {

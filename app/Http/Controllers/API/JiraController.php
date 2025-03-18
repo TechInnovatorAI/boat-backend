@@ -15,55 +15,55 @@ class JiraController extends Controller
 
     public function __construct(Request $request)
     {
-        $method = \Route::current()->getActionMethod();
-        if ($method == 'createIssueUnauthorised')
-            return true;
-        $this->middleware(function ($request, $next) {
-            $currentUser = auth('api')->user();
+//        $method = \Route::current()->getActionMethod($request);
+//        if ($method == 'createIssueUnauthorised')
+//            return true;
+//        $this->middleware(function ($request, $next) {
+//            $currentUser = auth('api')->user();
 
-            if ($currentUser && $currentUser->user_status === 0) {
-                $apiMessage = 'User is deleted';
+//            if ($currentUser && $currentUser->user_status === 0) {
+//                $apiMessage = 'User is deleted';
+//
+//                $payload = [
+//                    'status' => false,
+//                    'message' => $apiMessage,
+//                    'data' => [],
+//                    'type' => 'userDeleted'
+//                ];
 
-                $payload = [
-                    'status' => false,
-                    'message' => $apiMessage,
-                    'data' => [],
-                    'type' => 'userDeleted'
-                ];
+//                return response()->json($payload, 403);
+//            }
 
-                return response()->json($payload, 403);
-            }
+//            if (!auth('api')->check()) {
+//                $apiMessage = 'User is not logged in';
+//
+//                $payload = [
+//                    'status' => false,
+//                    'message' => $apiMessage,
+//                    'data' => [],
+//                    'type' => 'invalidCredential'
+//                ];
 
-            if (!auth('api')->check()) {
-                $apiMessage = 'User is not logged in';
+//                return response()->json($payload, 401);
+//            }
 
-                $payload = [
-                    'status' => false,
-                    'message' => $apiMessage,
-                    'data' => [],
-                    'type' => 'invalidCredential'
-                ];
+//            $appStatus = AppConfiguration::where('key', 'app_status')->get()->first();
 
-                return response()->json($payload, 401);
-            }
+//            if (!$appStatus['value']) {
+//                $apiMessage = 'App in maintenance mode';
 
-            $appStatus = AppConfiguration::where('key', 'app_status')->get()->first();
+//                $payload = [
+//                    'status' => false,
+//                    'message' => $apiMessage,
+//                    'data' => [],
+//                    'type' => 'maintenanceMode'
+//                ];
 
-            if (!$appStatus['value']) {
-                $apiMessage = 'App in maintenance mode';
+//                return response()->json($payload, 503);
+//            }
 
-                $payload = [
-                    'status' => false,
-                    'message' => $apiMessage,
-                    'data' => [],
-                    'type' => 'maintenanceMode'
-                ];
-
-                return response()->json($payload, 503);
-            }
-
-            return $next($request);
-        });
+//            return $next($request);
+//        });
     }
 
     public function getIssue($key)

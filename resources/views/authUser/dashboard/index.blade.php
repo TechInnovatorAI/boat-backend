@@ -1,5 +1,5 @@
-<x-layout-user>
+<x-user-layout>
 
-    <h2>welcome</h2>
+    <h2>welcome to the User Dashboard component authUser/dashboard/index.blade</h2>
 
-</x-layout-user>
+</x-user-layout>

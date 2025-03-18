@@ -13,7 +13,7 @@
         <x-main-topnav :url="$url"/>
 </header>
 <body>
-<x-main-sidebar-admin :url="$url"/>
+<x-admin-sidebar :url="$url"/>
 
 @yield('page')
 </body>

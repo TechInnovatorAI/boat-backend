@@ -7,11 +7,25 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
+    protected function getDefaultGuardName(): string
+    {
+        return 'web';
+    }
+
+    protected $guard_name = ['web', 'api'];
+
+    public function guardName()
+    {
+        return ['web', 'admin'];
+    }
+//    protected $guard_name = 'web';
+//    public $guard_name = 'api';
     protected $table = 'users';
     protected $primaryKey = 'ID';
     protected $dates = ['created_at', 'updated_at', 'reset_hash_expiry'];
@@ -26,8 +40,11 @@ class User extends Authenticatable
         'last_name',
         'email',
         'password',
-        'role',
-        'subscriber_id'
+        'subscriber_id',
+        'country_id',
+        'language_id',
+        'current_team_id'
+
     ];
 
     /**
@@ -50,18 +67,23 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function get_country()
+    public function country()
     {
-        return $this->belongsTo(Country::class, 'country');
+        return $this->belongsTo(Country::class);
     }
 
-    public function favouriteLanguageData()
+    public function language()
     {
-        return $this->belongsTo(Language::class, 'favourite_language');
+        return $this->belongsTo(Language::class);
     }
 
     public function userImage()
     {
         return $this->hasOne('App\Models\Image', 'profile_img');
     }
+
+//    public function guardName()
+//    {
+    //       return 'web';
+    //}
 }

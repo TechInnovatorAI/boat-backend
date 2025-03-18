@@ -3,10 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\DataTableHelper;
+use App\Models\Country;
+use App\Models\Language;
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
@@ -59,20 +65,122 @@ class UserController extends Controller
         }
         $users = User::orderBy('last_name', 'asc')->paginate(100);
 
-        return view('user.index', ["users" => $users]);
+        return view('user.index', [
+            'users' => $users
+        ]);
     }
 
     /**
      *  User View Page.
      */
-    public function view(Request $request, $userId)
+    public function show($id)
     {
-        $data['user'] = User::with('get_country', 'favouriteLanguageData')->where('ID', $userId)->get()->first();
-        $data['tokens'] = DB::table('oauth_access_tokens')
-            ->where('user_id', $userId)
-            ->orderBy('created_at', 'DESC')
-            ->get();
-
-        return view('user.view', $data);
+        $user = User::findorFail($id);
+        return view('user.show', ['user' => $user]);
     }
+
+    public function create()
+    {
+        $countries = Country::all();
+        $languages = Language::all();
+        $roles = Role::pluck('name', 'name')->all();
+
+//        $roles = Role::pluck('name', 'name')->all();
+        $teams = Team::all();
+
+        return view('user.create', [
+            'roles' => $roles,
+            'countries' => $countries,
+            'languages' => $languages,
+            'teams' => $teams
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:6|max:20',
+            'country_id' => 'required|integer|exists:countries,id',
+            'language_id' => 'required|integer|exists:languages,id',
+            'roles' => 'required',
+            'current_team_id' => 'required|integer|exists:teams,id',
+        ]);
+
+        $user = User::create(
+            [
+                'first_name' => $request->first_name,
+                'last_name' => $request->last_name,
+                'email' => $request->email,
+                'password' => md5($request->password),
+                'country_id' => $request->country_id,
+                'language_id' => $request->language_id
+            ]);
+
+        $roles = $request->roles;
+        // $role = Role::findByName('$request');
+        // $user->assignRole(['name' => 'Captain', 'guard_name' => "web"]);
+        $user->syncRoles($request->roles);
+
+        return redirect('/users/' . $user->id)->with('success', 'User created successfully.')->with($validated);
+    }
+
+    public function addRolesToUser($id)
+    {
+        $roles = Role::get();
+        $user = User::findorFail($id);
+        $userRoles = DB::table('model_has_roles')
+            ->where('model_has_roles.user_id', $id)
+            ->pluck('model_has_roles.role_id', 'model_has_roles.role_id')
+            ->all();
+
+        return view('user.add-roles', [
+            'user' => $user,
+            'roles' => $roles,
+            'userRoles' => $userRoles
+
+        ]);
+    }
+
+    public function edit($id)
+    {
+        $countries = Country::all();
+        $user = User::findOrFail($id);
+        $languages = Language::all();
+        return view('user.edit', [
+            'user' => $user,
+            'countries' => $countries,
+            'languages' => $languages
+        ]);
+    }
+
+    public function update($request)
+    {
+        $request->validate([
+            'title' => 'string|max:255',
+            'first_name' => 'string|max:255',
+            'last_name' => 'string|max:255',
+            'display_name' => 'string|max:255',
+            'dob' => 'date',
+            'country_id' => 'required|integer|exists:countries,id',
+            'gender' => 'string|in:male,female',
+            'language_id' => 'required|integer|exists:languages,id',
+        ]);
+
+        $id->update([
+            'title' => $request->title,
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'display_name' => $request->display_name,
+            'dob' => $request->dob,
+            'country_id' => $request->country_id,
+            'gender' => $request->gender,
+            'language_id' => $request->language_id,
+        ]);
+
+        return view('users.index')->with('status', 'User updated successfully');
+    }
+
 }

@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout>
 
     <form action="{{ route('clause.store', $regulation->id) }}" method="POST">
         <h2>Create New Clause</h2>
@@ -69,5 +69,5 @@
 
     </form>
 
-    </x-layout-public>
+</x-admin-layout>
 

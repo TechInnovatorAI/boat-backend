@@ -1,4 +1,4 @@
-<x-layout-public>
+<x-public-layout>
 
     <body>
     <h2>CAT0 Yacht App</h2>
@@ -22,5 +22,5 @@
         @endforeach
         </tbody>
 
-</x-layout-public>
+        </x-layout-public>
 

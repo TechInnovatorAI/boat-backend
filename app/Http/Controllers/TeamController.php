@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Team;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
+class TeamController extends Controller
+{
+    public function index()
+    {
+        $teams = Team::get();
+        return view('user.team.index', [
+                'teams' => $teams]
+        );
+    }
+
+    public function create()
+    {
+        return view('user.team.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|unique:teams,name',
+            'description' => 'required|string'
+        ]);
+
+        Team::create([
+            'name' => $request->name,
+            'description' => $request->description,
+        ]);
+
+        return redirect('teams')->with('status', 'Team created successfully');
+    }
+
+    public function show(Team $team)
+    {
+        //       $roles = Role::get()
+        $roles = DB::table('roles')
+            ->where('roles.team_id', $team->id)
+            ->pluck('roles.name', 'roles.id')
+            ->all();
+
+        return view('user.team.show', [
+                'team' => $team,
+                'roles' => $roles
+            ]
+        );
+    }
+
+    public function edit(Team $team)
+    {
+        return view('user.team.edit', [
+            'team' => $team
+        ]);
+    }
+
+    public function update(Request $request, Team $team)
+    {
+        $request->validate([
+            'name' => [
+                'required',
+                'string',
+                'unique:teams,name,' . $team->id,
+            ],
+            'description' => 'required|string'
+        ]);
+
+        $team->update([
+            'name' => $request->name,
+            'description' => $request->description
+        ]);
+
+        return redirect('teams')->with('status', 'Team updated successfully');
+    }
+
+    public function destroy($teamId)
+    {
+        $team = Team::find($teamId);
+        $team->delete();
+        return redirect('teams')->with('status', 'Team successfully deleted');
+    }
+
+    public function addRolesToTeam($teamId)
+    {
+        $roles = Role::get();
+        $team = Team::findOrFail($teamId);
+        $teamRoles = DB::table('team_has_roles')
+            ->where('team_has_roles.team_id', $team->id)
+            ->pluck('team_has_roles.role_id', 'team_has_roles.role_id')
+            ->all();
+
+        return view('user.team.add-roles', [
+            'team' => $team,
+            'roles' => $roles,
+            'teamRoles' => $teamRoles,
+        ]);
+    }
+
+    public function giveRoleToTeam(Request $request, $teamId)
+    {
+        $request->validate([
+            'role' => 'required',
+        ]);
+
+        $team = Team::findOrFail($teamId);
+        $team->syncChanges($request->role);
+
+        return redirect()->back()->with('status', 'Role added successfully');
+    }
+
+}
+
+

@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout>
     <div id="page-wrapper">
         <div class="row">
             <div class="col-lg-12">
@@ -52,4 +52,4 @@
         <script src="{{asset('js/result/list.js')}}"></script>
 
     @endsection
-</x-layout-admin>
+</x-admin-layout>
