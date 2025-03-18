@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout>
     <div class="nav-1">
         <h2 class="grow">Regulation: {{ $regulation->title }}</h2>
         <a href="{{ route('clauses.create', $regulation->id) }}">Add Clause</a>

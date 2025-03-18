@@ -13,8 +13,6 @@
                 {{ session('username') }}
             @endif
         </a>
-        <a href="" class="">User Management</a>
-        <a>|</a>
         <a href="{{ url('roles') }}" class="">Roles</a>
         <a>|</a>
         <a href="{{ url('permissions') }}" class="">Permissions</a>

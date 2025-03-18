@@ -36,7 +36,7 @@ h2 {
 }
 
 h3 {
-    @apply text-lg font-bold my-4;
+    @apply text-lg font-bold;
 }
 
 h4 {
@@ -51,21 +51,17 @@ select, textarea {
     @apply block w-full mt-2 mb-4 p-2 border-solid border-gray-100;
 }
 
-span {
-    display: table-cell;
-    padding: 0 4px 0 6px;
-}
 
-table {
-    @apply border-spacing-12;
+th {
+    @apply font-semibold text-center;
 }
 
 thead {
-    @apply font-sans
+    @apply font-light;
 }
 
 td {
-    @apply p-2
+    @apply text-center;
 }
 
 tr {
@@ -100,6 +96,10 @@ ul {
 
 .btn-yt {
     @apply rounded px-2 py-1 bg-red-800 hover:bg-red-500 align-text-bottom text-white hover:text-white;
+}
+
+.btn-yt1 {
+    @apply rounded px-2 py-1 bg-red-800 hover:bg-red-500 text-white hover:text-white;
 }
 
 .btn-pink {
@@ -189,16 +189,26 @@ ul {
     @apply p-2 text-center;
 }
 
-.td-left {
-    @apply p-2 text-left;
+.tdl {
+    @apply p-2 border-b text-left;
 }
 
-.td {
-    @apply table-auto;
-    text-align: left;
+.tdr {
+    @apply p-2 border-b text-right;
 }
 
-.th1 {
-
+.tdc {
+    @apply p-2 border-b text-center;
 }
 
+.thc {
+    @apply font-bold p-2 border-b text-center bg-gray-500 text-white;
+}
+
+.thl {
+    @apply font-bold p-2 border-b text-left bg-gray-500 text-white;
+}
+
+.thr {
+    @apply font-bold p-2 border-b text-right bg-gray-500 text-white;
+}

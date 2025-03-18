@@ -1,8 +1,8 @@
-<x-layout-admin>
+<x-admin-layout>
 
     <div>
         <!-- Customer Count -->
-        <x-card href="{{ route('UserList')}}">
+        <x-card href="{{ route('users.index')}}">
             <h4 class="grow">Customers</h4>
             <span>
                 <div class="huge pr-6">{{$user_count}}</div>
@@ -120,4 +120,4 @@
             </span>
         </x-card>
 
-</x-layout-admin>
+</x-admin-layout>

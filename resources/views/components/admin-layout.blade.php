@@ -16,7 +16,7 @@
 <body>
 <div class="flex" id="wrapper">
     <x-admin-sidebar :url="$url"/>
-    <div id="body" class="w-full h-screen overflow-y-auto bg-white">
+    <div id="body" class="w-full overflow-y-auto bg-white">
         {{ $slot }}
     </div>
 </div>

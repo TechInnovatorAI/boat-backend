@@ -13,6 +13,19 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
+    protected function getDefaultGuardName(): string
+    {
+        return 'web';
+    }
+
+    protected $guard_name = ['web', 'api'];
+
+    public function guardName()
+    {
+        return ['web', 'admin'];
+    }
+//    protected $guard_name = 'web';
+//    public $guard_name = 'api';
     protected $table = 'users';
     protected $primaryKey = 'ID';
     protected $dates = ['created_at', 'updated_at', 'reset_hash_expiry'];
@@ -27,7 +40,11 @@ class User extends Authenticatable
         'last_name',
         'email',
         'password',
-        'subscriber_id'
+        'subscriber_id',
+        'country_id',
+        'language_id',
+        'current_team_id'
+
     ];
 
     /**
@@ -64,4 +81,9 @@ class User extends Authenticatable
     {
         return $this->hasOne('App\Models\Image', 'profile_img');
     }
+
+//    public function guardName()
+//    {
+    //       return 'web';
+    //}
 }

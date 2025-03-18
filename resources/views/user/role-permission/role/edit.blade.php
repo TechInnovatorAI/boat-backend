@@ -20,8 +20,29 @@
 
                             <div class="">
                                 <label class="" for="">Role name: </label>
-                                <input type="text" name="name" value="{{ $role->name }}"
-                                       class="flex-grow  rounded-s"/>
+                                <input
+                                        type="text"
+                                        name="name" value="{{ $role->name }}"
+                                        class="flex-grow  rounded-s"/>
+
+                                <!-- Team Selector -->
+                                <label class="" for="">Teams</label>
+                                <div class="mb-3">
+                                    @foreach($teams as $team)
+                                        <div class="col-md-2 p-5">
+                                            <label for="">
+                                                <input
+                                                        type="checkbox"
+                                                        name="team_id"
+                                                        value="{{ $team->id }}"
+                                                        {{ in_array($team->id, $roleTeams) ? 'checked':'' }}
+                                                />
+                                                {{ $team->name }}
+                                            </label>
+                                        </div>
+                                    @endforeach
+                                </div>
+
                                 <button type="submit" class="btn">Update</button>
                             </div>
                         </form>

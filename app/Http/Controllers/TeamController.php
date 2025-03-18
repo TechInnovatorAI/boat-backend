@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -13,93 +14,105 @@ class TeamController extends Controller
     public function index()
     {
         $teams = Team::get();
-        return view('user.role-permission.role.index', [
-                'roles' => $roles]
+        return view('user.team.index', [
+                'teams' => $teams]
         );
     }
 
     public function create()
     {
-        return view('user.role-permission.role.create');
+        return view('user.team.create');
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|unique:roles,name'
+            'name' => 'required|string|unique:teams,name',
+            'description' => 'required|string'
         ]);
 
-        Role::create([
+        Team::create([
             'name' => $request->name,
-            'team_id' => 1,
+            'description' => $request->description,
         ]);
 
-        return redirect('roles')->with('status', 'Role created successfully');
+        return redirect('teams')->with('status', 'Team created successfully');
     }
 
-    public function show(Role $role)
+    public function show(Team $team)
     {
-        return view('user.role-permission.role.show', ['role' => $role
-        ]);
+        //       $roles = Role::get()
+        $roles = DB::table('roles')
+            ->where('roles.team_id', $team->id)
+            ->pluck('roles.name', 'roles.id')
+            ->all();
+
+        return view('user.team.show', [
+                'team' => $team,
+                'roles' => $roles
+            ]
+        );
     }
 
-    public function edit(Role $role)
+    public function edit(Team $team)
     {
-        return view('user.role-permission.role.edit', [
-            'role' => $role
+        return view('user.team.edit', [
+            'team' => $team
         ]);
     }
 
-    public function update(Request $request, Role $role)
+    public function update(Request $request, Team $team)
     {
         $request->validate([
             'name' => [
                 'required',
                 'string',
-                'unique:roles,name,' . $role->id
-            ]
+                'unique:teams,name,' . $team->id,
+            ],
+            'description' => 'required|string'
         ]);
 
-        $role->update([
-            'name' => $request->name
+        $team->update([
+            'name' => $request->name,
+            'description' => $request->description
         ]);
 
-        return redirect('roles')->with('status', 'Role updated successfully');
+        return redirect('teams')->with('status', 'Team updated successfully');
     }
 
-    public function destroy($roleId)
+    public function destroy($teamId)
     {
-        $role = Role::find($roleId);
-        $role->delete();
-        return redirect('roles')->with('status', 'Role successfully deleted');
+        $team = Team::find($teamId);
+        $team->delete();
+        return redirect('teams')->with('status', 'Team successfully deleted');
     }
 
-    public function addPermissionToRole($roleId)
+    public function addRolesToTeam($teamId)
     {
-        $permissions = Permission::get();
-        $role = Role::findOrFail($roleId);
-        $rolePermissions = DB::table('role_has_permissions')
-            ->where('role_has_permissions.role_id', $role->id)
-            ->pluck('role_has_permissions.permission_id', 'role_has_permissions.permission_id')
+        $roles = Role::get();
+        $team = Team::findOrFail($teamId);
+        $teamRoles = DB::table('team_has_roles')
+            ->where('team_has_roles.team_id', $team->id)
+            ->pluck('team_has_roles.role_id', 'team_has_roles.role_id')
             ->all();
 
-        return view('user.role-permission.role.add-permissions', [
-            'role' => $role,
-            'permissions' => $permissions,
-            'rolePermissions' => $rolePermissions
+        return view('user.team.add-roles', [
+            'team' => $team,
+            'roles' => $roles,
+            'teamRoles' => $teamRoles,
         ]);
     }
 
-    public function givePermissionToRole(Request $request, $roleId)
+    public function giveRoleToTeam(Request $request, $teamId)
     {
         $request->validate([
-            'permission' => 'required',
+            'role' => 'required',
         ]);
 
-        $role = Role::findOrFail($roleId);
-        $role->syncPermissions($request->permission);
+        $team = Team::findOrFail($teamId);
+        $team->syncChanges($request->role);
 
-        return redirect()->back()->with('status', 'Permissions given successfully');
+        return redirect()->back()->with('status', 'Role added successfully');
     }
 
 }

@@ -11,8 +11,8 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::create('team_has_users', function (Blueprint $table) {
-            $table->team_id();
-            $table->user_id();
+            $table->foreignId('team_id');
+            $table->foreignId('user_id');
         });
     }
 

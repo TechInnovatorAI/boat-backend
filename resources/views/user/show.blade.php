@@ -22,7 +22,7 @@
     <div id="container-home ">
         <div class="py-3 px-4">
             <div class="py-1">
-                <a href="/dashboard">Home</a> &#62; <a href="/users/list">Users</a> &#62; <a href="#">{{$userName}}</a>
+                <a href="/dashboard">Home</a> &#62; <a href="/users">Users</a> &#62; <a href="#">{{$userName}}</a>
             </div>
             <!-- /.row -->
             <div class="row">
@@ -91,7 +91,7 @@
                                                 <div class="mr-2">&#58;</div>
                                                 <div class="user-value">{{isset($user->email) ? $user->email : ''}}</div>
                                             </div>
-                                            
+
                                             <div class="flex">
                                                 <div class="mr-2 w-36 font-bold">Social id</div>
                                                 <div class="mr-2">&#58;</div>

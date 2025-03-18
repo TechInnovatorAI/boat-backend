@@ -10,21 +10,37 @@
     </section>
     <section>
         <!-- Form -->
-        <div class="">
-            <div class=" ">
-                <div class="px-6">
-                    <div class=" border border-gray-200 p-2">
-                        <form class="" action="{{ route('roles.index') }}" method="POST">
-                            @csrf
-                            <div class="">
-                                <label class="" for="">Permission name: </label>
-                                <input type="text" name="name" class="flex-grow  rounded-s"/>
-                                <button type="submit" class="btn">Save</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+        <div class="px-6">
+            <div class=" border border-gray-200 p-2">
+                <form class="" action="{{ route('roles.index') }}" method="POST">
+                    @csrf
+                    <select class="">
+                        <!-- Enter Role Name -->
+                        <label class="" for="">Role name: </label>
+                        <input type="text" name="name" class="flex-grow  rounded-s"/>
+
+                        <!-- Select a Team -->
+                        <label class="" for="">Select a Team: </label>
+                        <select
+                                type="integer"
+                                id="team_id"
+                                name="team_id"
+                                value="{{ old('team_id') }}"
+                                required
+                        >
+                            <option>select a team</option>
+
+                            @foreach($teams as $team)
+                                <option value="{{ $team->id }}">{{ $team->name }}</option>
+                            @endforeach
+                        </select>
+
+                        <button type="submit" class="btn">Save</button>
             </div>
+            </form>
+        </div>
+        </div>
+        </div>
         </div>
     </section>
 

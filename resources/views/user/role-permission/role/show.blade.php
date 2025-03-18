@@ -4,7 +4,7 @@
     <section class="mt-5 px-6">
         <div class="">
             <a href="{{ url('roles') }}" class="">< Back</a>
-            <h2 class="">View Permission</h2>
+            <h2 class="">View Role</h2>
         </div>
     </section>
     <section>
@@ -13,25 +13,34 @@
             <table class="table-fixed flex-1">
                 <thead>
                 <tr>
-                    <th>id</th>
-                    <th>Permission Name</th>
-                    <th class=""></th>
-                    <th class=""></th>
-                    <th class=""></th>
+                    <th class="thc">id</th>
+                    <th class="thl">Role Name</th>
+                    <th class="thl">Associated Team</th>
+                    <th class="thl">Associated Permission(s)</th>
+                    <th class="thc">Action</th>
+                    <th class="thc">Action</th>
                 </tr>
                 </thead>
                 <tbody>
-                <tr>
-                    <td>{{ $role->id }}</td>
-                    <td>{{ $role->name }}</td>
-                    <td>
-                        <a href="{{ url('roles/'.$role->id.'/edit') }}" class="btn">Edit</a>
+                <tr class="hover:bg-stone-100">
+                    <td class="tdc">{{ $role->id }}</td>
+                    <td class="tdl">{{ $role->name }}</td>
+                    <td class="tdl">
+                        @foreach($teams as $team)
+                            <p class="flex">{{ $team->name }}</p>
+                        @endforeach
                     </td>
-                    <td>
-                        <a href="{{ url('roles/'.$role->id.'/delete') }}" class="btn">Delete</a>
+
+                    <td class="tdl">
+                        @foreach($permissions as $permission)
+                            <p class="flex">{{ $permission->name }}</p>
+                        @endforeach
                     </td>
-                    <td>
-                        <a href="{{ url('roles/'.$role->id) }}" class="btn">View</a>
+                    <td class="tdc">
+                        <a href="{{ url('roles/'.$role->id.'/edit') }}" class="">Edit</a>
+                    </td>
+                    <td class="tdc">
+                        <a href="{{ url('roles/'.$role->id.'/delete') }}" class="">Delete</a>
                     </td>
                 </tr>
                 </tbody>

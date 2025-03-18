@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout>
     <h2>Currently Available Regulations</h2>
 
     <ul>
@@ -14,4 +14,4 @@
         @endforeach
     </ul>
 
-    </x-layout-public>
+</x-admin-layout>
