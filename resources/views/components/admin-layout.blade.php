@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CAT0</title>
 
-    @vite('resources/css/app.css')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <header>
@@ -14,8 +14,8 @@
 </header>
 
 <body>
-<div class="flex" id="wrapper">
-    <x-admin-sidebar :url="$url"/>
+<div class="flex" id="app">
+    <x-admin-sidebar :url="$url" />
     <div id="body" class="w-full overflow-y-auto bg-white">
         {{ $slot }}
     </div>

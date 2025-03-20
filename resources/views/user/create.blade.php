@@ -5,6 +5,9 @@
         <a href="{{ route('users.index') }}" class="">< Back</a>
         <h2 class="">Create User</h2>
     </div>
+
+    <role-filter></role-filter>
+
     <!-- Form -->
     <div class="">
         <div class=" ">
@@ -94,7 +97,6 @@
                             </select>
                         </div>
                         <!-- Select Role -->
-                        <role-filter></role-filter>
                         <div class="mb-3">
                             <label class="" for="">Team role: </label>
                             <select
