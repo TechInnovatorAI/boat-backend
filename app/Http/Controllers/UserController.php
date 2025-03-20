@@ -120,23 +120,12 @@ class UserController extends Controller
                 'language_id' => $request->language_id
             ]);
 
-//        $x = $request->roles;
-        //      dd($x);
-        // $role = Role::where(['name' => $request->roles])->first();
-
-//        $role = Role::where(['name' => 'role'])->first();
-        // dd($role);
-        /*
-        $rolesz = $request->roles;
-        dd($rolesz);
-        */
-        // $role = Role::findByName('$request');
         setPermissionsTeamId($request->get('current_team_id'));
-        
-        $user->assignRole($request->roles);
+
+//        $user->assignRole($request->roles);
 
 
-//        $user->syncRoles($request->roles);
+        $user->syncRoles($request->roles);
 
         return redirect('/users/' . $user->id)->with('success', 'User created successfully.')->with($validated);
     }

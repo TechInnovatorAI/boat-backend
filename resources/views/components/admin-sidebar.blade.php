@@ -66,11 +66,11 @@
     </div>
 </div>
 
-<script type="text/javascript">
-    $(document).on('click', '.navbar-toggle', function () {
-        $(".hamburger").toggleClass("is-active");
-        $('body').toggleClass('side-active')
-        $('#adminTable').css('width', '100%');
-        $(".masterAssayTable").DataTable().ajax.reload();
-    });
-</script>
+{{--<script type="text/javascript">--}}
+{{--    $(document).on('click', '.navbar-toggle', function () {--}}
+{{--        $(".hamburger").toggleClass("is-active");--}}
+{{--        $('body').toggleClass('side-active')--}}
+{{--        $('#adminTable').css('width', '100%');--}}
+{{--        $(".masterAssayTable").DataTable().ajax.reload();--}}
+{{--    });--}}
+{{--</script>--}}
