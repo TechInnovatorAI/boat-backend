@@ -39,7 +39,9 @@ class DatabaseSeeder extends Seeder
             ClauseTextSeeder::class, // has foreign key dependency on Language & Clause
             UnitTableSeeder::class,
             MasterProductTableSeeder::class,
-            UserTableSeeder::class
+            UserTableSeeder::class,
+            TeamsTableSeeder::class,
+            RolesTableSeeder::class
         ]);
 //		$this->call(ResultTableSeeder::class);
 //		$this->call(ResultImageTableSeeder::class);

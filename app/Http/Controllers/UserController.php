@@ -132,6 +132,7 @@ class UserController extends Controller
         */
         // $role = Role::findByName('$request');
         setPermissionsTeamId($request->get('current_team_id'));
+        
         $user->assignRole($request->roles);
 
 

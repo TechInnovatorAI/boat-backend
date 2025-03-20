@@ -22,6 +22,7 @@ class UserTableSeeder extends Seeder
                 'id' => 1,
                 'email' => 'user1@gmail.com',
                 'password' => md5('admin'),
+                'current_team_id' => 1,
                 'first_name' => 'Sergii',
                 'last_name' => 'Kalinchuk',
                 'dob' => '1994/08/30',
@@ -49,6 +50,7 @@ class UserTableSeeder extends Seeder
             [
                 'id' => 3,
                 'email' => 'admin@gmail.com',
+                'current_team_id' => 1,
                 'password' => '$2y$10$t47H.zGHxZA18JBZoZrWhOy9hz2ElVUikZrZDdW.2MLuV.VBA8O8.',
                 'first_name' => 'Johnny',
                 'last_name' => 'Vaibhav',
