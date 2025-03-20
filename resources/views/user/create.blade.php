@@ -44,9 +44,7 @@
                             <input
                                     type="password"
                                     name="password"
-                                    class="flex-grow  rounded-s"/>
-
-
+                                    class="flex-grow rounded-s"/>
                         </div>
                         <!-- Select a Country -->
                         <div class="flex">
@@ -57,7 +55,7 @@
                                     name="country_id"
                                     required
                             >
-                                <option>select a country</option>
+                                <option value="{{ old('country_id') }}">{{ old('country_id') }}select a country</option>
 
                                 @foreach($countries as $country)
                                     <option value="{{ $country->id }}">{{ $country->name }}</option>
@@ -83,23 +81,29 @@
                         </div>
                         <!-- Select Team -->
                         <div class="mb-3">
-                            <label class="h-fit" for="">User role: </label>
-                            <select name="current_team_id" class="h-fit" multiple>
-                                <option class="h-fit">Select Team</option>
+                            <label class="h-fit" for="">Team Membership: </label>
+                            <select
+                                    name="current_team_id"
+                                    class="h-fit" multiple
+                            >
                                 @foreach ($teams as $team)
-                                    <option class="h-fit" value="{{ $team->id }}">{{ $team }}</option>
+                                    <option class="h-fit" value="{{ $team->id }}">{{ $team->name }} ({{ $team->id }})
+                                    </option>
                                 @endforeach
 
                             </select>
                         </div>
                         <!-- Select Role -->
+                        <role-filter></role-filter>
                         <div class="mb-3">
-                            <label class="h-fit" for="">User role: </label>
-                            <select name="roles" class="h-fit" multiple>
-                                <option class="h-fit">Select Role</option>
+                            <label class="" for="">Team role: </label>
+                            <select
+                                    name="roles[]"
+                                    class=""
+                                    multiple
+                            >
                                 @foreach ($roles as $role)
-                                    <option class="h-fit" value="{{ $role }}">{{ $role }}
-                                        {{ $role }}</option>
+                                    <option class="" value="{{ $role->id }}">{{ $role->name }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -121,5 +125,5 @@
         </ul>
     @endif
 
-</x-admin-layout>
 
+</x-admin-layout>

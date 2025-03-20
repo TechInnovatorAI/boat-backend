@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Team;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -13,10 +14,13 @@ class TeamController extends Controller
 {
     public function index()
     {
+        $users = User::get();
         $teams = Team::get();
+
         return view('user.team.index', [
-                'teams' => $teams]
-        );
+            'teams' => $teams,
+            'users' => $users,
+        ]);
     }
 
     public function create()
@@ -41,12 +45,9 @@ class TeamController extends Controller
 
     public function show(Team $team)
     {
-        //       $roles = Role::get()
-        $roles = DB::table('roles')
-            ->where('roles.team_id', $team->id)
-            ->pluck('roles.name', 'roles.id')
-            ->all();
 
+        $roles = Role::where('team_id', $team->id)->get();
+        // dd($roles);
         return view('user.team.show', [
                 'team' => $team,
                 'roles' => $roles

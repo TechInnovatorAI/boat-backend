@@ -6,7 +6,6 @@
 
             @if (session('status'))
                 <div class="text-green-500">{{ session('status') }}</div>
-                <p>{{ dd($validated) }}</p>
             @endif
 
             <div class="px-2 flex justify-between mt-3 h-8">
@@ -25,10 +24,12 @@
                     <th class="thl">Title</th>
                     <th class="thl">First Name</th>
                     <th class="thl">Last Name</th>
+                    <th class="thl">Display Name</th>
                     <th class="thl">Signin Method</th>
                     <th class="thc">DOB</th>
                     <th class="thl">Email</th>
                     <th class="thl">Current Team Id</th>
+                    <th class="thl">Roles</th>
                     <th class="thl">Social Id</th>
                     <th class="thl">Country</th>
                     <th class="thl">Language</th>
@@ -44,10 +45,18 @@
                         <td class="tdl">{{ $user->title }}</td>
                         <td class="tdl">{{ $user->first_name }}</td>
                         <td class="tdl">{{ $user->last_name }}</td>
+                        <td class="tdl">{{ $user->display_name }}</td>
                         <td class="tdc">{{ $user->signin_method }}</td>
                         <td class="tdc">{{ $user->dob }}</td>
                         <td class="tdl">{{ $user->email }}</td>
                         <td class="tdl">{{ $user->current_team_id }}</td>
+                        <td class="tdl">
+                            @if (!empty($user->getRoleNames()))
+                                @foreach ($user->getRolenames() as $rolename)
+                                    <label class="">{{ $rolename }}</label>
+                                @endforeach
+                            @endif
+                        </td>
                         <td class="tdc">{{ $user->social_id }}</td>
                         <td class="tdl">{{ $user->country->name }}</td>
                         <td class="tdl">{{ $user->language->name }}</td>

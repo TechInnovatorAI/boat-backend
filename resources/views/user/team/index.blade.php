@@ -19,8 +19,8 @@
                     <th class="thc">id</th>
                     <th class="thl">Team Name</th>
                     <th class="thl flex-1">Team Description</th>
-                    <th class="thc">Action</th>
-                    <th class="thc">Action</th>
+                    <th class="thc">Users</th>
+                    <th class="thc">Roles</th>
                     <th class="thc">Action</th>
                     <th class="thc">Action</th>
                 </tr>
@@ -31,17 +31,16 @@
                         <td class="tdc">{{ $team->id }}</td>
                         <td class="tdl">{{ $team->name }}</td>
                         <td class="tdl flex-1">{{ $team->description }}</td>
+
+
                         <td class="tdc">
                             <a href="{{ url('teams/'.$team->id.'/add-roles') }}" class="">Add/Edit
                                 Roles </a>
                         </td>
+
                         <td class="tdc">
                             <a href="{{ url('teams/'.$team->id.'/edit') }}" class="">Edit</a>
-                        </td>
-                        <td class="tdc">
                             <a href="{{ url('teams/'.$team->id.'/delete') }}" class="">Delete</a>
-                        </td>
-                        <td class="tdc">
                             <a href="{{ url('teams/'.$team->id) }}" class="">View</a>
                         </td>
                     </tr>

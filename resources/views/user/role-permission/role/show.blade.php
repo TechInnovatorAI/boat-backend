@@ -14,21 +14,22 @@
                 <thead>
                 <tr>
                     <th class="thc">id</th>
-                    <th class="thl">Role Name</th>
-                    <th class="thl">Associated Team</th>
-                    <th class="thl">Associated Permission(s)</th>
-                    <th class="thc">Action</th>
-                    <th class="thc">Action</th>
+                    <th class="thl">Role</th>
+                    <th class="thl">Team</th>
+                    <th class="thl">Permissions</th>
+                    <th class="thc">Actions</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr class="hover:bg-stone-100">
                     <td class="tdc">{{ $role->id }}</td>
                     <td class="tdl">{{ $role->name }}</td>
-                    <td class="tdl">
-                        @foreach($teams as $team)
-                            <p class="flex">{{ $team->name }}</p>
-                        @endforeach
+                    <td class="tdl flex-1">
+                        @if (!empty($role->team_id))
+                            @foreach ($teams as $team)
+                                {{ $team->name }}
+                            @endforeach
+                        @endif
                     </td>
 
                     <td class="tdl">
@@ -38,8 +39,6 @@
                     </td>
                     <td class="tdc">
                         <a href="{{ url('roles/'.$role->id.'/edit') }}" class="">Edit</a>
-                    </td>
-                    <td class="tdc">
                         <a href="{{ url('roles/'.$role->id.'/delete') }}" class="">Delete</a>
                     </td>
                 </tr>

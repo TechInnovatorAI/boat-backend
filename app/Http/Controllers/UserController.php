@@ -76,6 +76,8 @@ class UserController extends Controller
     public function show($id)
     {
         $user = User::findorFail($id);
+        $team = User::setPermissionsTeamId($id->get('current_team_id'));
+        dd($team);
         return view('user.show', ['user' => $user]);
     }
 
@@ -83,9 +85,8 @@ class UserController extends Controller
     {
         $countries = Country::all();
         $languages = Language::all();
-        $roles = Role::pluck('name', 'name')->all();
-
 //        $roles = Role::pluck('name', 'name')->all();
+        $roles = Role::all();
         $teams = Team::all();
 
         return view('user.create', [
@@ -119,10 +120,22 @@ class UserController extends Controller
                 'language_id' => $request->language_id
             ]);
 
-        $roles = $request->roles;
+//        $x = $request->roles;
+        //      dd($x);
+        // $role = Role::where(['name' => $request->roles])->first();
+
+//        $role = Role::where(['name' => 'role'])->first();
+        // dd($role);
+        /*
+        $rolesz = $request->roles;
+        dd($rolesz);
+        */
         // $role = Role::findByName('$request');
-        // $user->assignRole(['name' => 'Captain', 'guard_name' => "web"]);
-        $user->syncRoles($request->roles);
+        setPermissionsTeamId($request->get('current_team_id'));
+        $user->assignRole($request->roles);
+
+
+//        $user->syncRoles($request->roles);
 
         return redirect('/users/' . $user->id)->with('success', 'User created successfully.')->with($validated);
     }
@@ -146,41 +159,61 @@ class UserController extends Controller
 
     public function edit($id)
     {
-        $countries = Country::all();
         $user = User::findOrFail($id);
+        $userRoles = $user->roles->pluck('name', 'name')->all();
+        $countries = Country::all();
         $languages = Language::all();
+
         return view('user.edit', [
             'user' => $user,
+            'userRoles' => $userRoles,
             'countries' => $countries,
             'languages' => $languages
         ]);
     }
 
-    public function update($request)
+    public function update(Request $request, User $user)
     {
         $request->validate([
-            'title' => 'string|max:255',
-            'first_name' => 'string|max:255',
-            'last_name' => 'string|max:255',
-            'display_name' => 'string|max:255',
-            'dob' => 'date',
-            'country_id' => 'required|integer|exists:countries,id',
-            'gender' => 'string|in:male,female',
+            'title' => 'string|nullable|max:255',
+            'first_name' => 'string|nullable|max:255',
+            'last_name' => 'string|nullable|max:255',
+            'display_name' => 'string|nullable|max:255',
+            'dob' => 'nullable|date',
+            'country_id' => 'required|exists:countries,id',
+            'gender' => 'string|nullable|in:male,female',
             'language_id' => 'required|integer|exists:languages,id',
         ]);
 
-        $id->update([
-            'title' => $request->title,
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
-            'display_name' => $request->display_name,
-            'dob' => $request->dob,
-            'country_id' => $request->country_id,
-            'gender' => $request->gender,
-            'language_id' => $request->language_id,
+//        dd($user);
+
+        $validated = $request->all();
+        //     dd($validated);
+        $user->update($validated);
+        /*        $user->update([
+                    'title' => $request->title,
+                    'first_name' => $request->first_name,
+                    'last_name' => $request->last_name,
+                    'display_name' => $request->display_name,
+                    'dob' => $request->dob,
+                    'country_id' => $request->country_id,
+                    'gender' => $request->gender,
+                    'language_id' => $request->language_id,
+                ]);
+        */
+        return redirect('/users' . $user->id)->with([
+            'status' => 'User updated successfully'
         ]);
 
-        return view('users.index')->with('status', 'User updated successfully');
+//        return redirect('/users/' . $user->id)->with('success', 'User created successfully.')->with($validated);
+
+        /*
+         $users = User::orderBy('last_name', 'asc')->paginate(100);
+
+                return redirect('user.index', [
+                    'users' => $users,
+                ])->with('status', 'User updated successfully');
+        */
     }
 
 }

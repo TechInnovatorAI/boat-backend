@@ -68,7 +68,7 @@ Route::middleware(['guest'])->controller(LoginController::class)->prefix('user')
 });
 
 // Admin SignIn
-Route::redirect('/login', '/dashboard');
+Route::redirect('/signin', '/dashboard');
 Route::get('/login/forgotPassword', function () {
     return view('/auth/forgotPassword');
 });
@@ -281,7 +281,7 @@ Route::get('/users/create', [UserController::class, 'create'])->name('users.crea
 Route::post('/users', [UserController::class, 'store'])->name('users.store');
 Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
 Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
-Route::put('/users', [UserController::class, 'update'])->name('users.update');
+Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
 Route::get('/users/{id}/add-roles', [UserController::class, 'addRolesToUser']);
 Route::put('/users/{id}/add-roles', [TeamController::class, 'giveRoleToUser']);
 

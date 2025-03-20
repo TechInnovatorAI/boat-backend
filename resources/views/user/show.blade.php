@@ -39,111 +39,102 @@
                                         <div class="" style="margin-bottom: 8px">
                                             <h2 style="display: inline">User Details for {{$userName}}</h2>
                                         </div>
+                                        <a class="btn-yt" href="{{ url('users/'.$user->ID.'/edit/') }}">Edit</a>
                                     </div>
                                     <hr class="mb-5">
 
                                     <div class="flex-1 ml-2">
                                         <div class="inline-block">
                                             <div class="flex">
-                                                <div class="mr-2 w-36">ID</div>
-                                                <div class="mr-2">&#58;</div>
+                                                <div class="mr-2 w-36">ID &#58;</div>
                                                 <div class="user-value">{{isset($user->ID) ? $user->ID : ''}}</div>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36">Status</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->user_status) ? ($user->user_status ? 'Active' : 'Inactive') : ''}}</div>
+                                                <label class="mr-2 w-36">Status &#58;</label>
+                                                <p class="">{{isset($user->user_status) ? ($user->user_status ? 'Active' : 'Inactive') : ''}}</p>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Title</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->title) ? $user->title : ''}}</div>
+                                                <label class="mr-2 w-36">Name &#58;</label>
+                                                <div class="flex space-x-1">
+                                                    <p class="">{{isset($user->title) ? $user->title : ''}}</p>
+                                                    <p class="">{{isset($user->first_name) ? $user->first_name : ''}}</p>
+                                                    <p class="">{{isset($user->last_name) ? $user->last_name : ''}}</p>
+                                                </div>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">First name</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->first_name) ? $user->first_name : ''}}</div>
+                                                <label class="mr-2 w-36">Display name &#58;</label>
+                                                <p class="">{{isset($user->display_name) ? $user->display_name : ''}}</p>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Last name</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->last_name) ? $user->last_name : ''}}</div>
+                                                <label class="mr-2 w-36">SignIn method &#58;</label>
+                                                <p class="">{{isset($user->signin_method) ? ucfirst($user->signin_method) : ''}}</p>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Display name</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->display_name) ? $user->display_name : ''}}</div>
+                                                <label class="mr-2 w-36">Email &#58;</label>
+                                                <div class="">{{isset($user->email) ? $user->email : ''}}</div>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">SignIn method</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->signin_method) ? ucfirst($user->signin_method) : ''}}</div>
+                                                <div class="mr-2 w-36">Date of Birth &#58;</div>
+                                                <div class="">{{isset($user->dob) ? date_format(date_create($user->dob),"d M Y") : ''}}</div>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Email</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->email) ? $user->email : ''}}</div>
+                                                <label class="mr-2 w-36">Country &#58;</label>
+                                                <p class="">{{isset($user->country) ? $user->country->name : ''}}</p>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Social id</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->social_id) ? $user->social_id : ''}}</div>
+                                                <label class="mr-2 w-36">Gender &#58;</label>
+                                                <p class="">{{isset($user->gender) ? $user->gender : ''}}</p>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Date of Birth</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->dob) ? date_format(date_create($user->dob),"d M Y") : ''}}</div>
+                                                <div class="mr-2 w-36">Phone &#58;</div>
+                                                <div class="">{{isset($user->phone) ? $user->phone : ''}}</div>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Country</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->country) ? $user->country->name : ''}}</div>
+                                                <label class="mr-2 w-36">Language &#58</label>
+                                                <p class="">{{isset($user->language) ? $user->language->name : ''}}</p>
+                                            </div>
+                                            <!-- User Teams -->
+                                            <div class="flex">
+                                                <label class="mr-2 w-36 ">Roles &#58;</label>
+                                                <p>
+                                                    @foreach( $user->getRoleNames() as $rolename )
+                                                        {{ $rolename }}
+                                                    @endforeach
+                                                </p>
+                                            </div>
+                                            <!-- User Roles -->
+                                            <div class="flex">
+                                                <label class="mr-2 w-36 ">Roles &#58;</label>
+                                                <p>
+                                                    @foreach( $user->getRoleNames() as $rolename )
+                                                        {{ $rolename }}
+                                                    @endforeach
+                                                </p>
+                                            </div>
+                                            <!-- User Email Verified at -->
+                                            <div class="flex">
+                                                <label class="mr-2 w-36 ">Email verified at &#58;</label>
+                                                <p class="">{{isset($user->email_verified_at) ? $user->email_verified_at : ''}}</p>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Gender</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->gender) ? $user->gender : ''}}</div>
+                                                <label class="mr-2 w-36">Created at &#58;</label>
+                                                <p class="">{{isset($user->created_at) ? $user->created_at : ''}}</p>
                                             </div>
 
                                             <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Phone</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->phone) ? $user->phone : ''}}</div>
-                                            </div>
-
-                                            <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Language</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->language) ? $user->language->name : ''}}</div>
-                                            </div>
-
-                                            <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Email verified at</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->email_verified_at) ? $user->email_verified_at : ''}}</div>
-                                            </div>
-
-                                            <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Created at</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->created_at) ? $user->created_at : ''}}</div>
-                                            </div>
-
-                                            <div class="flex">
-                                                <div class="mr-2 w-36 font-bold">Updated at</div>
-                                                <div class="mr-2">&#58;</div>
-                                                <div class="user-value">{{isset($user->updated_at) ? $user->updated_at : ''}}</div>
+                                                <label class="mr-2 w-36">Updated at &#58;</label>
+                                                <p class="">{{isset($user->updated_at) ? $user->updated_at : ''}}</p>
                                             </div>
                                         </div>
                                     </div>

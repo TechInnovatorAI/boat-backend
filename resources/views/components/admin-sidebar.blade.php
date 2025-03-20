@@ -15,6 +15,9 @@
         <!-- Users Group -->
         <ul class="nav nav-second-level">
             <li><a href="{{ url('users') }}" class="a-black font-bold">Users</a></li>
+            <li><a href="{{ url('roles') }}" class="">&#8226; Roles</a></li>
+            <li><a href="{{ url('permissions') }}" class="">&#8226; Permissions</a></li>
+            <li><a href="{{ url('teams') }}" class="">&#8226; Teams</a></li>
             <li><a href="{{'ResultList' }}" class="a-black">&#8226; Results broken</a></li>
             <li><a href="/results/list" class="a-black">&#8226; Results</a></li>
             <li><a href="/results-master-assay/list" class="a-black">&#8226; Results x Assay</a></li>

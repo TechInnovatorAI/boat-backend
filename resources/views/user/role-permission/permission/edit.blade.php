@@ -20,8 +20,11 @@
 
                             <div class="">
                                 <label class="" for="">Permission name: </label>
-                                <input type="text" name="name" value="{{ $permission->name }}"
-                                       class="flex-grow  rounded-s"/>
+                                <input
+                                        type="text"
+                                        name="name"
+                                        value="{{ $permission->name }}"
+                                        class="flex-grow rounded-s"/>
                                 <button type="submit" class="btn">Update</button>
                             </div>
                         </form>

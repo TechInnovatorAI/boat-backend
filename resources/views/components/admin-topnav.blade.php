@@ -13,11 +13,6 @@
                 {{ session('username') }}
             @endif
         </a>
-        <a href="{{ url('roles') }}" class="">Roles</a>
-        <a>|</a>
-        <a href="{{ url('permissions') }}" class="">Permissions</a>
-        <a>|</a>
-        <a href="{{ url('teams') }}" class="">Teams</a>
         <form class="" action="{{ route('logout') }}" method="POST">
             @csrf
             <button class="btn-yt" type="submit">Logout</button>

@@ -1,9 +1,9 @@
 import './bootstrap';
-import { createApp } from 'vue/dist/vue.esm-bundler';
-import SampleComponent from "./components/SampleComponent.vue";
+import {createApp} from 'vue/dist/vue.esm-bundler';
+import RoleFilter from "./components/RoleFilter.vue";
 
 createApp({
     components: {
-        SampleComponent,
+        RoleFilter,
     },
-}).mount('#app');
+}).mount('#body');
