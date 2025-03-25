@@ -21,7 +21,7 @@
 
     <div id="container-home ">
         <div class="py-3 px-4">
-            <a href="/dashboard">Home</a> &#62; <a href="/users/list">Users</a> &#62; <a href="#">{{$userName}}</a>
+            <a href="/dashboard">Home</a> &#62; <a href="/users/">Users</a> &#62; <a href="#">{{$userName}}</a>
             <x-auth-session-status class="mb-4" :status="session('status')"/>
             <!-- Validation Errors -->
             <x-auth-validation-errors class="mb-4" :errors="$errors"/>

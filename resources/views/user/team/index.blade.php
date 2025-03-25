@@ -19,26 +19,27 @@
                     <th class="thc">id</th>
                     <th class="thl">Team Name</th>
                     <th class="thl flex-1">Team Description</th>
-                    <th class="thc">Users</th>
-                    <th class="thc">Roles</th>
-                    <th class="thc">Action</th>
+                    <th class="thl">Roles</th>
                     <th class="thc">Action</th>
                 </tr>
                 </thead>
                 <tbody class="">
                 @foreach ($teams as $team)
                     <tr class="hover:bg-stone-100">
-                        <td class="tdc">{{ $team->id }}</td>
+                        <td class="tdc" name="id">{{ $team->id }}</td>
                         <td class="tdl">{{ $team->name }}</td>
                         <td class="tdl flex-1">{{ $team->description }}</td>
-
-
-                        <td class="tdc">
-                            <a href="{{ url('teams/'.$team->id.'/add-roles') }}" class="">Add/Edit
-                                Roles </a>
+                        <td class="tdl">
+                            @if (isset($groupedRoles[$team->id]))
+                                @foreach ($groupedRoles[$team->id] as $rolez)
+                                    <p>{{ $rolez }}</p>
+                                @endforeach
+                            @else
+                                <p>No roles assigned</p>
+                            @endif
                         </td>
-
                         <td class="tdc">
+                            <a href="{{ url('teams/'.$team->id.'/role/create') }}" class="btn-yt">Add Role </a>
                             <a href="{{ url('teams/'.$team->id.'/edit') }}" class="">Edit</a>
                             <a href="{{ url('teams/'.$team->id.'/delete') }}" class="">Delete</a>
                             <a href="{{ url('teams/'.$team->id) }}" class="">View</a>
@@ -49,4 +50,4 @@
             </table>
         </div>
     </section>
-    </x-layout-admin>
+</x-admin-layout>

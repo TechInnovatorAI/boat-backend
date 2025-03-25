@@ -1,13 +1,14 @@
 <x-admin-layout>
-
     <!-- header row -->
     <section class="mt-5 px-6">
-
         @if (session('status'))
             <div class="text-green-500">{{ session('status') }}></div>
         @endif
         <div class="">
-            <a href="{{ url('teams/'.$team->id) }}" class="">< Back</a>
+            <div class="flex space-x-2">
+                <a href="{{ url('teams/') }}" class="">Teams</a>
+                <p>> Add Roles</p>
+            </div>
             <h2 class="">Team: {{ $team->name }}</h2>
         </div>
     </section>
@@ -28,16 +29,16 @@
 
                                 <label class="" for="">Roles</label>
                                 <div class="mb-3">
-                                    @foreach($roles as $role)
+                                    @foreach($teamRoleNames as $name)
                                         <div class="col-md-2 p-5">
                                             <label for="">
                                                 <input
                                                         type="checkbox"
                                                         name="role[]"
-                                                        value="{{ $role->name }}"
-                                                        {{ in_array($role->id, $teamRoles) ? 'checked':'' }}
+                                                        value="{{ $name }}"
+                                                        {{ in_array($teamRole->id, $teamRoles) ? 'checked':'' }}
                                                 />
-                                                {{ $role->name }}
+                                                {{ $teamRole->name }}
                                             </label>
                                         </div>
                                     @endforeach

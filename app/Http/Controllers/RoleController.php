@@ -14,21 +14,38 @@ class RoleController extends Controller
 {
     public function index()
     {
-        $roles = Role::get();
+        $roles = Role::all();
+        $teams = Team::all();
+        $permissions = Permission::all();
+
+//        $role = Role::findOrFail(1);
+//        $rolePermission = $role->permissions;
+//        dd($rolePermission);
+
+        $teamNames = $teams->mapToGroups(function ($item, $key) {
+            return [$item['id'] => $item['name']];
+        })->toArray();
         return view('user.role-permission.role.index', [
-                'roles' => $roles]
+                'roles' => $roles,
+                'teams' => $teams,
+                'teamNames' => $teamNames
+            ]
         );
     }
 
-    public function create()
+    public function create($id)
     {
-        $teams = Team::get();
+
+        $team = Team::findOrFail($id);
+        $id = $team->id;
         return view('user.role-permission.role.create', [
-                'teams' => $teams]
+                'team' => $team,
+                'id' => $id,
+            ]
         );
     }
 
-    public function store(Request $request)
+    public function store(Request $request, Team $id)
     {
         $request->validate([
             'name' => [
@@ -38,13 +55,15 @@ class RoleController extends Controller
             ],
             'team_id' => 'required',
         ]);
+        $team = Team::findOrFail($request->team_id);
+        $teamId = $team->id;
 
         Role::create([
             'name' => $request->name,
-            'team_id' => $request->team_id
+            'team_id' => $teamId
         ]);
 
-        return redirect('roles')->with('status', 'Role created successfully');
+        return redirect('teams')->with('status', 'Role created successfully');
     }
 
     public function show(Role $role)
@@ -63,11 +82,10 @@ class RoleController extends Controller
     public function edit(Role $role)
     {
         $teams = Team::get();
-        $roleTeams = DB::table('team_has_roles')
-            ->where('team_has_roles.role_id', $role->id)
-            ->pluck('team_has_roles.team_id', 'team_has_roles.team_id')
+        $roleTeams = DB::table('roles')
+            ->where('roles.id', $role->id)
+            ->pluck('roles.team_id', 'roles.team_id')
             ->all();
-
         return view('user.role-permission.role.edit', [
             'role' => $role,
             'teams' => $teams,

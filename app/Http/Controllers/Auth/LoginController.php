@@ -49,6 +49,7 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
+
         $validated = $request->validate([
             'email' => 'required|email',
             'password' => 'required'
@@ -56,6 +57,12 @@ class LoginController extends Controller
 
         if (Auth::attempt($validated)) {
             $request->session()->regenerate();
+
+            $currentTeam = Auth()->user()->current_team_id;
+            
+            if ($currentTeam) {
+                session(['team_id' => $currentTeam]);
+            }
 
             return redirect()->route('user.dashboard.index');
         }

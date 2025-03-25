@@ -1,5 +1,4 @@
-@extends('layouts.main')
-@section('page')
+<x-admin-layout>
     <div id="page-wrapper">
 
         <div class="row">
@@ -73,4 +72,4 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.min.js"></script>
     <script src="{{asset('js/reports/list.js')}}"></script>
 
-@endsection
+</x-admin-layout>

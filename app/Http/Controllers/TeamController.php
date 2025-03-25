@@ -4,22 +4,28 @@ namespace App\Http\Controllers;
 
 use App\Models\Team;
 use App\Models\User;
+
+// use Couchbase\Role;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
 
 class TeamController extends Controller
 {
     public function index()
     {
-        $users = User::get();
-        $teams = Team::get();
+        $teams = Team::all();
+        $roles = Role::all();
+        $groupedRoles = $roles->mapToGroups(function ($item, $key) {
+            return [$item['team_id'] => $item['name']];
+        })->toArray();
 
         return view('user.team.index', [
             'teams' => $teams,
-            'users' => $users,
+            'roles' => $roles,
+            'groupedRoles' => $groupedRoles,
         ]);
     }
 
@@ -47,7 +53,6 @@ class TeamController extends Controller
     {
 
         $roles = Role::where('team_id', $team->id)->get();
-        // dd($roles);
         return view('user.team.show', [
                 'team' => $team,
                 'roles' => $roles
@@ -88,19 +93,32 @@ class TeamController extends Controller
         return redirect('teams')->with('status', 'Team successfully deleted');
     }
 
+    // DELETE addROlesToTeam as It makes no sense
+    // roles are createa and assigned to team
+    // Re-use existing create role functionality
+    // and index on team id
     public function addRolesToTeam($teamId)
     {
-        $roles = Role::get();
+//        $teamRoles2 = Role::where('team_id', $teamid)->all();
+//        $roles = Role::get();
         $team = Team::findOrFail($teamId);
-        $teamRoles = DB::table('team_has_roles')
-            ->where('team_has_roles.team_id', $team->id)
-            ->pluck('team_has_roles.role_id', 'team_has_roles.role_id')
+        $teamRolesId = DB::table('roles')
+            ->where('roles.team_id', $team->id)
+            ->pluck('roles.id', 'roles.id')
             ->all();
+        $teamRoleNames = DB::table('roles')
+            ->where('roles.team_id', $team->id)
+            ->pluck('roles.name', 'roles.name')
+            ->all();
+//        dd($teamRolesNames, $teamRolesId);
+        $teamRoles = DB::table('roles')->whereIn('id', $teamRolesId)->get();
 
         return view('user.team.add-roles', [
             'team' => $team,
-            'roles' => $roles,
+            //          'roles' => $roles,
             'teamRoles' => $teamRoles,
+            'teamRoleNames' => $teamRolesName,
+
         ]);
     }
 

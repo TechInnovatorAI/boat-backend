@@ -9,6 +9,8 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
+// use Spatie\Permission\Models\Role;
+
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
@@ -48,8 +50,6 @@ class User extends Authenticatable
         'country_id',
         'language_id',
         'current_team_id'
-
-
     ];
 
     /**
@@ -82,10 +82,28 @@ class User extends Authenticatable
         return $this->belongsTo(Language::class);
     }
 
+    public function currentTeam()
+    {
+        return $this->belongsTo(Team::class, 'current_team_id');
+    }
+
+
     public function userImage()
     {
         return $this->hasOne('App\Models\Image', 'profile_img');
     }
+
+    public function userPermissions()
+    {
+        return $this->hasMany(Permission::class, 'id');
+    }
+
+
+    /*    public function currentRole()
+        {
+            return $this->belongsTo(Role::class, 'current_team_id');
+        }
+    */
 
 //    public function guardName()
 //    {

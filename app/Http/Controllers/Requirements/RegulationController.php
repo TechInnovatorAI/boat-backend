@@ -1,12 +1,14 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Requirements;
 
 use App\Models\Country;
 use App\Models\Language;
 use App\Models\Regulation;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use function App\Http\Controllers\redirect;
+
 
 class RegulationController extends Controller
 {
@@ -17,6 +19,7 @@ class RegulationController extends Controller
     public function index()
     {
         $regulations = Regulation::orderBy('country_id', 'asc')->paginate(10);
+
         return view('regulations.index', ["regulations" => $regulations]);
     }
 

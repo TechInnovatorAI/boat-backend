@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="p-4">
     <!-- Header -->
     <div>
       <a href="/users" class="">< Back</a>
@@ -11,56 +11,56 @@
       <div class="border border-gray-200 p-4">
         <!-- First Name -->
         <div class="flex mb-3">
-          <label class="mr-2 w-36" for="first_name">First name: </label>
+          <label class="mr-2 w-36 py-1" for="first_name">First name: </label>
           <input
               v-model="form.first_name"
               type="text"
               name="first_name"
-              class="flex-grow rounded-s"
+              class="p-1 flex-grow rounded-s"
               required
           />
         </div>
 
         <!-- Last Name -->
         <div class="flex mb-3">
-          <label class="mr-2 w-36" for="last_name">Last name: </label>
+          <label class="mr-2 w-36 py-1" for="last_name">Last name: </label>
           <input
               v-model="form.last_name"
               type="text"
               name="last_name"
-              class="flex-grow rounded-s"
+              class="p-1 flex-grow rounded-s"
               required
           />
         </div>
 
         <!-- Email -->
         <div class="flex mb-3">
-          <label class="mr-2 w-36" for="email">Email: </label>
+          <label class="mr-2 w-36 py-1" for="email">Email: </label>
           <input
               v-model="form.email"
               type="email"
               name="email"
-              class="flex-grow rounded-s"
+              class="p-1 flex-grow rounded-s"
               required
           />
         </div>
 
         <!-- Password -->
         <div class="flex mb-3">
-          <label class="mr-2 w-36" for="password">Password: </label>
+          <label class="mr-2 w-36 py-1" for="password">Password: </label>
           <input
               v-model="form.password"
               type="password"
               name="password"
-              class="flex-grow rounded-s"
+              class="p-1 flex-grow rounded-s"
               required
           />
         </div>
 
         <!-- Select Country -->
-        <div class="flex">
-          <label class="mr-2 w-36" for="country_id">Country: </label>
-          <select v-model="form.country_id" class="flex-grow rounded-s" required>
+        <div class="flex mb-3">
+          <label class="mr-2 w-36 py-2" for="country_id">Country: </label>
+          <select v-model="form.country_id" class="flex-1 rounded-s py-2 border border-gray-200" required>
             <option value="" disabled>Select a country</option>
             <option v-for="country in countries" :key="country.id" :value="country.id">
               {{ country.name }}
@@ -69,9 +69,10 @@
         </div>
 
         <!-- Select Language -->
-        <div class="flex mt-3">
-          <label class="mr-2 w-36" for="language_id">Language: </label>
-          <select v-model="form.language_id" class="flex-grow rounded-s" required>
+        <div class="flex">
+          <label class="mr-2 w-36 py-2" for="language_id">Language: </label>
+          <select v-model="form.language_id" class="flex-1 rounded-s py-2 flex-grow rounded-s border border-gray-200"
+                  required>
             <option value="" disabled>Select a language</option>
             <option v-for="language in languages" :key="language.id" :value="language.id">
               {{ language.name }}
@@ -80,9 +81,9 @@
         </div>
 
         <!-- Select Team -->
-        <div class="mb-3 mt-3">
-          <label class="h-fit" for="team">Team Membership: </label>
-          <select v-model="form.current_team_id" class="h-fit">
+        <div class="flex mt-3">
+          <label class="mr-2 w-36 py-2" for="team">Team: </label>
+          <select v-model="form.current_team_id" class="flex-1 rounded-s py-2 flex-grow  border border-gray-200">
             <option v-for="team in teams" :key="team.id" :value="team.id">
               {{ team.name }} ({{ team.id }})
             </option>
@@ -90,9 +91,9 @@
         </div>
 
         <!-- Select Role (Filtered by Team) -->
-        <div class="mb-3" v-show="filteredRoles.length">
-          <label class="" for="role">Team Role: </label>
-          <select v-model="form.roles" class="" multiple>
+        <div class="flex mt-3" v-show="filteredRoles.length">
+          <label class="mr-2 w-36 py-2" for="role">Roles: </label>
+          <select v-model="form.roles" class="9-0 flex-1 rounded-s py-2 flex-grow border border-gray-200" multiple>
             <option v-for="role in filteredRoles" :key="role.id" :value="role.id">
               {{ role.name }}
             </option>
@@ -100,8 +101,8 @@
         </div>
 
         <!-- Submit Button -->
-        <div class="mb-3">
-          <button type="submit" class="btn" :disabled="this.isSubmitting">Save</button>
+        <div class="flex mb-3 mt-3">
+          <button type="submit" class="flex-1 btn" :disabled="this.isSubmitting">Save</button>
         </div>
 
         <!-- Validation Errors -->
@@ -117,7 +118,7 @@
 
 <script>
 import axios from 'axios'
-import { useToast } from 'vue-toast-notification'
+import {useToast} from 'vue-toast-notification'
 import 'vue-toast-notification/dist/theme-sugar.css'
 
 export default {
@@ -127,7 +128,7 @@ export default {
     countries: Array,
     languages: Array,
   },
-  data () {
+  data() {
     return {
       form: {
         first_name: '',
@@ -143,7 +144,7 @@ export default {
     }
   },
   computed: {
-    filteredRoles () {
+    filteredRoles() {
       if (!this.form.current_team_id) {
         return []
       }
@@ -151,7 +152,7 @@ export default {
     },
   },
   methods: {
-    async submitForm () {
+    async submitForm() {
       this.isSubmitting = true
       this.errors = []
 

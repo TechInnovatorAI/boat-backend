@@ -1,14 +1,11 @@
 <?php
 
-use App\Http\Controllers\TeamController;
-use App\Http\Middleware\Admin;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ActionLogController;
 use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\AppVersionController;
 use App\Http\Controllers\AssayTemplateController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\ClauseController;
@@ -16,82 +13,107 @@ use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\ConsentController;
 use App\Http\Controllers\ConsentNoAuthController;
 use App\Http\Controllers\CountryController;
-use App\Http\Controllers\DatabaseController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\DocumentController;
-use App\Http\Controllers\DocumentationController;
+use App\Http\Controllers\DatabaseController;
 use App\Http\Controllers\DiagnosesIllnessController;
+use App\Http\Controllers\DocumentationController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LanguageTextController;
 use App\Http\Controllers\MasterAssayController;
 use App\Http\Controllers\PermissionController;
-use App\Http\Controllers\RoleController;
+use App\Http\Controllers\ProductAffiliateController;
 use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\ProductAffiliateController;
 use App\Http\Controllers\RegionController;
-use App\Http\Controllers\RegulationController;
-use App\Http\Controllers\RegulationStructureController;
 use App\Http\Controllers\ReportsController;
+use App\Http\Controllers\Requirements\RegulationController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\ResultMasterAssayController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SubregionController;
 use App\Http\Controllers\SubscriptionsHistoryController;
+use App\Http\Controllers\SwitchTeamController;
+use App\Http\Controllers\TeamController;
 use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\UnitConversionController;
+use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserSubscriptionsController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\User\UserDashboardController;
+use App\Http\Middleware\Admin;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
-// Public Routes
 Route::get('/', function () {
     return view('public.home');
 });
-
-// Test Admin Middleware
-Route::get('/1', function () {
-    return view('teamAdmin.index');
-})->middleware(Admin::Class . ':1');
-
-// Public Terms
 Route::controller(ConsentNoAuthController::class)->group(function () {
     Route::get('/terms', 'index')->name('public.terms');
 });
-
-// User Signin
+// Test Admin Middleware
+Route::get('/1', function () {
+    return view('teamAdmin.index');
+});
 Route::middleware(['guest'])->controller(LoginController::class)->prefix('user')->group(function () {
     Route::get('signin', 'showUserSignin')->name('authUser.signin');
     Route::post('signin', 'Login')->name('authUser.login');
 });
 
-// Admin SignIn
 Route::redirect('/signin', '/dashboard');
 Route::get('/login/forgotPassword', function () {
     return view('/auth/forgotPassword');
 });
 
-// Permissions
-Route::resource('permissions', PermissionController::class);
-Route::get('permissions/{permissionId}/delete', [PermissionController::class, 'destroy']);
-Route::get('permissions/{permissionId}', [PermissionController::class, 'show']);
-
-// Teams
-
-Route::resource('teams', TeamController::class);
-
-Route::get('teams/{teamId}/delete', [TeamController::class, 'destroy']);
-Route::get('teams/{teamId}', [TeamController::class, 'show']);
-
-
-// Roles
 Route::resource('roles', RoleController::class);
+Route::get('teams/{id}/role/create/', [RoleController::class, 'create'])->name('teams.roles.create');
+Route::post('teams/{id}/role/create/', [RoleController::class, 'store'])->name('teams.roles.store');
 Route::get('roles/{roleId}/delete', [RoleController::class, 'destroy']);
 Route::get('roles/{rolesId}', [RoleController::class, 'show']);
 Route::get('roles/{roleId}/give-permissions', [RoleController::class, 'addPermissionToRole']);
 Route::put('roles/{roleId}/give-permissions', [RoleController::class, 'givePermissionToRole']);
+#endregion
+#region Permissions
+Route::resource('permissions', PermissionController::class);
+Route::get('permissions/{permissionId}/delete', [PermissionController::class, 'destroy']);
+Route::get('permissions/{permissionId}', [PermissionController::class, 'show']);
+#endregion
+#region Teams
+Route::resource('teams', TeamController::class);
+Route::get('teams/{teamId}/delete', [TeamController::class, 'destroy']);
+Route::get('teams/{teamId}', [TeamController::class, 'show']);
+Route::get('teams/{teamId}/add-roles', [RoleController::class, 'create']);
+#endregion
+#region Users Create
+Route::group(['middleware' => ['role_or_permission:Create user']], function () {
+    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+});
+#endregion
+#region Users Show
+Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
+Route::get('/users', [UserController::class, 'index'])->name('users.index');
+Route::group(['middleware' => ['role_or_permission::View user']], function () {
+
+});
+#endregion
+#region Users Edit
+Route::group(['middleware' => ['can:Edit-user']], function () {
+    Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
+});
+#endregion
+
+#region User Add Roles
+Route::get('/users/{id}/add-roles', [UserController::class, 'addRoleToUser']);
+Route::put('/users/{id}/add-roles', [UserController::class, 'giveRoleToUser']);
+#endregion
+#region User Delete
+Route::group(['middleware' => ['can:Delete user']], function () {
+    Route::get('/users/{id}/delete', [UserController::class, 'destroy'])->name('users.destroy');
+});
+#endregion
 
 // Reset Password
 Route::get('/app/reset-password', [AuthController::class, 'appResetPassword']);
@@ -100,12 +122,17 @@ Route::get('/app/verify', [AuthController::class, 'verify']);
 
 // User Dashboard
 
-Route::middleware(['admin' . ':2'])->controller(UserDashboardController::class)->group(function () {
+Route::controller(UserDashboardController::class)->group(function () {
     Route::get('/user/dashboard', 'index')->name("user.dashboard.index");
 });
 
+// Role Switcher
+Route::middleware(['auth'])->group(function () {
+    Route::get('/switch-team/{team}', SwitchTeamController::class)->name('switch.team');
+});
+
 // Dashboard Routes
-Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('admin' . ':1')->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 // App Status Routes
 Route::get('/app-status', [AppController::class, 'getAppConfiguration'])->name('AppStatus');
@@ -140,14 +167,15 @@ Route::any('/company/manage/{companyId}', [CompanyController::class, 'manage'])-
 Route::get('/company/approve/{companyId}', [CompanyController::class, 'approve']);
 Route::get('/company/unapprove/{companyId}', [CompanyController::class, 'unapprove']);
 
-// Product Routes
+#region Medical Conditions
 Route::get('/diagnoses-illness/list', [DiagnosesIllnessController::class, 'index'])->name('DiagnosesIllnessList');
 Route::any('/diagnoses-illness/manage/{diagnosesIllnessId}', [DiagnosesIllnessController::class, 'manage'])->name('DiagnosesIllnessManage');
 Route::any('/diagnoses-illness/update/{id}', [DiagnosesIllnessController::class, 'update'])->name('DiagnosesIllnessUpdate');
 Route::get('/diagnoses-illness/add', [DiagnosesIllnessController::class, 'store'])->name('DiagnosesIllnessAdd');
 Route::post('/diagnoses-illness/store', [DiagnosesIllnessController::class, 'store'])->name('DiagnosesIllnessStore');
+##endregion
 
-// Product Routes
+##region Product Routes
 Route::get('/products/list', [ProductController::class, 'index'])->name('ProductList');
 Route::get('/product/approve/{id}', [ProductController::class, 'approve']);
 Route::get('/product/unapprove/{id}', [ProductController::class, 'unapprove']);
@@ -159,6 +187,7 @@ Route::get('/product/preview/{productId}', [ProductController::class, 'preview']
 Route::get('/products-progress', [ProductController::class, 'progress'])->name('ProductProgress');
 Route::get('/products-version-assay', [ProductController::class, 'productVersionAssayList'])->name('ProductVersionAssay');
 Route::post('/product/affiliate/{id}', [ProductController::class, 'affiliate']);
+##endregion
 
 // Product Category Routes
 Route::get('/product-categories/list', [ProductCategoryController::class, 'index'])->name('ProductCategoryList');
@@ -272,19 +301,6 @@ Route::middleware(['auth'])->controller(MasterAssayController::class)->prefix('m
     Route::get('/unapprove/{id}', 'unapprove')->name('MasterAssayUnpprove');
 });
 
-// Admin - User Routes
-// Route::resource('users', UserController::class);
-
-
-Route::get('/users', [UserController::class, 'index'])->name('users.index');
-Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
-Route::post('/users', [UserController::class, 'store'])->name('users.store');
-Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
-Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
-Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
-Route::get('/users/{id}/add-roles', [UserController::class, 'addRolesToUser']);
-Route::put('/users/{id}/add-roles', [TeamController::class, 'giveRoleToUser']);
-
 
 // Results Routes
 Route::get('/results/list', [ResultController::class, 'index'])->name('ResultList');
@@ -312,3 +328,4 @@ Route::get('/themes/list', [ThemeController::class, 'index'])->name('ThemesList'
 Route::get('/images/list', [ImageController::class, 'index'])->name('ImagesList');
 
 Auth::routes();
+#endregion

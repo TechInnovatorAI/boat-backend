@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout>
 
     <div id="page-wrapper">
         <div class="container-fluid">
@@ -46,11 +46,11 @@
             </div>
         </div>
     </div>
-    @include('productCategory.modal-add-product-category')
+    {{-- @include('productCategory.modal-add-product-category') --}}
     <input type="hidden" name="_token" id="csrf_id" value="{{ csrf_token() }}">
     <script src="{{asset('js/productCategory/list.js')}}"></script>
-    
+
     @section('foot')
     @endsection
 
-</x-layout-admin>
+</x-admin-layout>

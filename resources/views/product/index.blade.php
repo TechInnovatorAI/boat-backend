@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout->
     <div id="page-wrapper">
         <div class="container-fluid">
             <div class="row">
@@ -12,9 +12,8 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             Products
-                            <a class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addProduct"> <i
-                                        class="fa fa-plus"></i>
-                                &nbsp;Add Product</a>
+                            <a class="btn btn-sm btn-primary" data-toggle="modal" data-target="#addProduct">
+                                Add Product</a>
                         </div>
                         <!-- /.panel-heading -->
                         <div class="panel-body">
@@ -38,7 +37,6 @@
                                     </thead>
                                 </table>
                             </div>
-
                         </div>
                         <!-- /.panel-body -->
                     </div>
@@ -48,7 +46,4 @@
             </div>
         </div>
     </div>
-    @include('product/modal-add-product')
-    <input type="hidden" name="_token" id="csrf_id" value="{{ csrf_token() }}">
-    <script src="{{asset('js/product/list.js')}}"></script>
-</x-layout-admin>
+</x-admin-layout->
