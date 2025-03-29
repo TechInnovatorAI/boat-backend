@@ -17,14 +17,15 @@ return new class extends Migration {
             $table->timestamps();
             $table->string('reference');
             $table->string('title');
-            $table->string('regulator');
+            $table->string('regulator_id');
             $table->string('language_id');
             $table->string('country_id');
+            $table->string('company_id');
             $table->string('version');
             $table->string('issue_date');
             $table->string('deprecate_date')->nullable()->default(null);
             $table->boolean('current')->default(true);
-            $table->string('url');
+            $table->text('url');
 
         });
 

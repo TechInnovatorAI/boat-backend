@@ -13,6 +13,16 @@ class SwitchTeamController extends Controller
 {
     public function __invoke(Team $team)
     {
+
+        /* --- TO IMPLEMENT CLEARING OF CACHE ---
+
+        // Clear cache for a team when permissions are updated
+        Cache::forget('spatie.permission.cache.' . $team->id);
+
+        // Clear cache for a specific user's permissions within a team
+        Cache::forget('spatie.permission.cache.' . $team->id . '.' . $user->id);
+
+        */
         // Current authenticated user
         $user = auth()->user();
 
@@ -30,10 +40,6 @@ class SwitchTeamController extends Controller
 
         // Store permissions in session
         Session::put('permissions', $permissions);
-
-//DELETE
-        // dd($user->getRoleNames());
-//DELETE
 
         return to_route('dashboard');
     }
@@ -54,11 +60,11 @@ class SwitchTeamController extends Controller
         // Retrieve the team details based on the team_ids
         $teams = Team::whereIn('id', $teamIds)->get();
         DB::table('teams')
-            ->where('model_has_roles.model_id', $user->ID)
+            ->where('model_has_roles.model_id', $user->id)
             ->pluck('team_id')
             ->unique();
-
-        view()->share('teams', $teams); // Share the teams with all views
+        dd($teams);
+        view()->share('userTeams', $teams); // Share the teams with all views
 
         // Pass the teams to the view
         // return view('user.team_switcher', compact('teams'));

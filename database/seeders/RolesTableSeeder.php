@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 
 
@@ -14,43 +15,52 @@ class RolesTableSeeder extends Seeder
      */
     public function run(): void
     {
+        // Fetch team IDs dynamically
+        $adminTeam = DB::table('teams')->where('name', 'Administration')->first();
+        $llanreathTeam = DB::table('teams')->where('name', 'Llanreath')->first();
+
+        // Ensure teams exist before proceeding
+        if (!$adminTeam || !$llanreathTeam) {
+            echo "One or more teams not found. Please seed the teams table first.\n";
+            return;
+        }
+
         $roles = [
             [
-                'id' => 1,
-                'team_id' => '3',
+                'name' => 'Master Administrator',
+                'team_id' => $adminTeam->id, // Admin Team
+                'guard_name' => 'web',
+            ],
+            [
+                'name' => 'Customer Service',
+                'team_id' => $adminTeam->id, // Admin Team
+                'guard_name' => 'web',
+            ],
+            [
+                'name' => 'Owner',
+                'team_id' => $llanreathTeam->id, // Llanreath
+                'guard_name' => 'web',
+            ],
+            [
                 'name' => 'Captain',
+                'team_id' => $llanreathTeam->id, // Llanreath
                 'guard_name' => 'web',
-                'created_at' => '2018-03-28 18:30:00',
-                'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 2,
-                'team_id' => '3',
-                'name' => 'Crew',
+                'name' => 'Navigator',
+                'team_id' => $llanreathTeam->id, // Llanreath
                 'guard_name' => 'web',
-                'created_at' => '2018-03-28 18:30:00',
-                'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 3,
-                'team_id' => '4',
-                'name' => 'First Mate',
+                'name' => 'Medic',
+                'team_id' => $llanreathTeam->id, // Llanreath
                 'guard_name' => 'web',
-                'created_at' => '2018-03-28 18:30:00',
-                'updated_at' => '2020-04-08 09:12:42',
-            ],
-            [
-                'id' => 4,
-                'team_id' => '4',
-                'name' => 'Cook',
-                'guard_name' => 'web',
-                'created_at' => '2018-03-28 18:30:00',
-                'updated_at' => '2020-04-08 09:12:42',
             ],
         ];
 
         foreach ($roles as $key => $role) {
-            Role::create($role);
+            Role::firstOrCreate(['name' => $role['name']], $role);
+            // Role::create($role);
         }
     }
 }

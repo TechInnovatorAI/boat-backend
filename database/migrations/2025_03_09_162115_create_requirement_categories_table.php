@@ -10,9 +10,11 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('team_has_users', function (Blueprint $table) {
-            $table->foreignId('team_id');
-            $table->foreignId('user_id');
+        Schema::create('requirement_categories', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+            $table->string('name');
+            $table->string('description');
         });
     }
 

@@ -42,14 +42,14 @@ class AppServiceProvider extends ServiceProvider
 
                 // Get all team IDs from the user's roles
                 $teamIds = DB::table('model_has_roles')
-                    ->where('model_has_roles.model_id', $user->ID)
+                    ->where('model_has_roles.model_id', $user->id)
                     ->pluck('team_id')
                     ->unique();
 
-                // Retrieve the actual team records
-                $teams = Team::whereIn('id', $teamIds)->get();
+                // Retrieve the actual team records for Authenticated user
+                $switchUserTeams = Team::whereIn('id', $teamIds)->get();
 
-                $view->with('teams', $teams); // Share the teams with all views
+                $view->with('switchUserTeams', $switchUserTeams); // Share the teams with all views
             }
         });
     }

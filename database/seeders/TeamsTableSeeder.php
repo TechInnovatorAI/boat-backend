@@ -15,19 +15,19 @@ class TeamsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        Team::truncate();
+        \App\Models\User::query()->delete();
 
         $teams = [
             [
-                'id' => 3,
-                'name' => 'Yacht A',
-                'description' => 'The best team',
+                'id' => 1,
+                'name' => 'Administration',
+                'description' => 'CAT0 Administration Team',
                 'created_at' => '2018-03-28 18:30:00',
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 4,
-                'name' => 'Yacht B',
+                'id' => 2,
+                'name' => 'Llanreath',
                 'description' => 'The second best team',
                 'created_at' => '2018-03-28 18:30:00',
                 'updated_at' => '2020-04-08 09:12:42',

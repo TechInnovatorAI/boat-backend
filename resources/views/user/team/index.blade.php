@@ -24,7 +24,9 @@
                 </tr>
                 </thead>
                 <tbody class="">
+
                 @foreach ($teams as $team)
+                    
                     <tr class="hover:bg-stone-100">
                         <td class="tdc" name="id">{{ $team->id }}</td>
                         <td class="tdl">{{ $team->name }}</td>

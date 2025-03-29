@@ -24,7 +24,10 @@ class Clause extends Model
 
     public function clausesText()
     {
-        return $this->hasMany(ClausesText::class, 'clause_id', 'id');
+        return $this->hasMany(ClauseTexts::class, 'clause_id', 'id');
+
+        return $this->belongsTo(Regulation::class);
+
     }
 }
 

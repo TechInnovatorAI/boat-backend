@@ -65,7 +65,7 @@ Route::redirect('/signin', '/dashboard');
 Route::get('/login/forgotPassword', function () {
     return view('/auth/forgotPassword');
 });
-
+#region Roles
 Route::resource('roles', RoleController::class);
 Route::get('teams/{id}/role/create/', [RoleController::class, 'create'])->name('teams.roles.create');
 Route::post('teams/{id}/role/create/', [RoleController::class, 'store'])->name('teams.roles.store');
@@ -74,42 +74,45 @@ Route::get('roles/{rolesId}', [RoleController::class, 'show']);
 Route::get('roles/{roleId}/give-permissions', [RoleController::class, 'addPermissionToRole']);
 Route::put('roles/{roleId}/give-permissions', [RoleController::class, 'givePermissionToRole']);
 #endregion
+
 #region Permissions
 Route::resource('permissions', PermissionController::class);
 Route::get('permissions/{permissionId}/delete', [PermissionController::class, 'destroy']);
 Route::get('permissions/{permissionId}', [PermissionController::class, 'show']);
 #endregion
 #region Teams
-Route::resource('teams', TeamController::class);
+// Route::resource('teams', TeamController::class);
+Route::get('teams/', [TeamController::class, 'index']);
 Route::get('teams/{teamId}/delete', [TeamController::class, 'destroy']);
 Route::get('teams/{teamId}', [TeamController::class, 'show']);
 Route::get('teams/{teamId}/add-roles', [RoleController::class, 'create']);
 #endregion
-#region Users Create
-Route::group(['middleware' => ['role_or_permission:Create user']], function () {
+
+#region Users
+// Create
+Route::group(['middleware' => ['can:Create user']], function () {
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
 });
-#endregion
-#region Users Show
-Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
-Route::get('/users', [UserController::class, 'index'])->name('users.index');
-Route::group(['middleware' => ['role_or_permission::View user']], function () {
 
+// Users - Show
+Route::middleware(['can:View users '])->group(function () {
+    Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
 });
-#endregion
-#region Users Edit
-Route::group(['middleware' => ['can:Edit-user']], function () {
+// User - Edit
+Route::group(['middleware' => ['can:Edit user']], function () {
     Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
     Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
 });
-#endregion
 
-#region User Add Roles
-Route::get('/users/{id}/add-roles', [UserController::class, 'addRoleToUser']);
-Route::put('/users/{id}/add-roles', [UserController::class, 'giveRoleToUser']);
-#endregion
-#region User Delete
+// Add Roles to User
+Route::group(['middleware' => ['can:Assign permissions to role']], function () {
+    Route::get('/users/{id}/add-roles', [UserController::class, 'addRoleToUser']);
+    Route::put('/users/{id}/add-roles', [UserController::class, 'giveRoleToUser']);
+});
+
+// User Delete
 Route::group(['middleware' => ['can:Delete user']], function () {
     Route::get('/users/{id}/delete', [UserController::class, 'destroy'])->name('users.destroy');
 });

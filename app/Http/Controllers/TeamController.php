@@ -21,9 +21,8 @@ class TeamController extends Controller
         $groupedRoles = $roles->mapToGroups(function ($item, $key) {
             return [$item['team_id'] => $item['name']];
         })->toArray();
-
         return view('user.team.index', [
-            'teams' => $teams,
+            'teams' => $teams,  // debug: name "$teams" was returning no data in array
             'roles' => $roles,
             'groupedRoles' => $groupedRoles,
         ]);

@@ -13,6 +13,6 @@ class Language extends Model
 
     public function clausesText()
     {
-        return $this->hasMany(ClausesText::class, 'language_id', 'id');
+        return $this->hasMany(ClauseTexts::class, 'language_id', 'id');
     }
 }

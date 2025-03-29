@@ -11,7 +11,7 @@ details {
 }
 
 summary {
-    @apply font-bold bg-gray-200 px-4 py-2 rounded-md cursor-pointer;
+    @apply w-44 bg-gray-200 px-4 py-2 rounded-md cursor-pointer;
 }
 
 ul.nav-second-level {
