@@ -8,10 +8,10 @@
 
         <div>
             <!-- Bread Crumb -->
-            <a href="{{ url('users/'.$user->ID) }}" class="text-blue-500">< Back</a>
+            <a href="{{ url('users/'.$user->id) }}" class="text-blue-500">< Back</a>
 
             <!-- User Name -->
-            <h2 class="text-xl font-bold mt-2">User: {{ $user->ID }} {{ $user->first_name }} {{ $user->last_name }}</h2>
+            <h2 class="text-xl font-bold mt-2">User: {{ $user->id }} {{ $user->first_name }} {{ $user->last_name }}</h2>
         </div>
     </section>
 
@@ -21,7 +21,7 @@
             <div class="flex-1 border border-gray-200 p-4 bg-white shadow-lg rounded-md">
 
                 <!-- Form -->
-                <form action="{{ url('users/'.$user->ID.'/add-roles') }}" method="POST">
+                <form action="{{ url('users/'.$user->id.'/add-roles') }}" method="POST">
                     @csrf
                     @method('PUT')
 

@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
@@ -29,7 +31,7 @@ class User extends Authenticatable
 //    protected $guard_name = 'web';
 //    public $guard_name = 'api';
     protected $table = 'users';
-    protected $primaryKey = 'ID';
+    protected $primaryKey = 'id';
     protected $dates = ['created_at', 'updated_at', 'reset_hash_expiry'];
 
     /**
@@ -98,15 +100,9 @@ class User extends Authenticatable
         return $this->hasMany(Permission::class, 'id');
     }
 
+    public function teams()
+    {
+        return $this->belongsToMany(Team::class, 'model_has_teams', 'user_id', 'team_id');
+    }
 
-    /*    public function currentRole()
-        {
-            return $this->belongsTo(Role::class, 'current_team_id');
-        }
-    */
-
-//    public function guardName()
-//    {
-    //       return 'web';
-    //}
 }

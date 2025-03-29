@@ -32,16 +32,16 @@
             <h2 style="display: inline">User Details for {{$userName}}</h2>
         </div>
         <div class="space-x-4 mb-2">
-            <a class="btn-yt" href="{{ url('users/'.$user->ID.'/edit/') }}">Edit</a>
-            <a class="btn-yt" href="{{ url('users/'.$user->ID.'/add-roles/') }}">Assign Roles</a>
-            <a class="btn-yt" href="{{ url('users/'.$user->ID.'/delete/') }}">Delete</a>
+            <a class="btn-yt" href="{{ url('users/'.$user->id.'/edit/') }}">Edit</a>
+            <a class="btn-yt" href="{{ url('users/'.$user->id.'/add-roles/') }}">Assign Roles</a>
+            <a class="btn-yt" href="{{ url('users/'.$user->id.'/delete/') }}">Delete</a>
         </div>
         <hr class="mb-5">
         <div class="ml-2">
             <!-- User ID -->
             <div class="flex">
                 <div class="mr-2 w-36">ID &#58;</div>
-                <div class="user-value">{{isset($user->ID) ? $user->ID : ''}}</div>
+                <div class="user-value">{{isset($user->id) ? $user->id : ''}}</div>
             </div>
             <!-- User Status -->
             <div class="flex">
@@ -122,14 +122,37 @@
 
             <!-- User Permissions -->
             <div class="flex">
-                <label class="flex-col mr-2 w-36 ">Roles &#58;</label>
+                <label class="flex-col mr-2 w-36 ">Permissions &#58;</label>
                 <div class="flex-row">
                     @foreach( $permissions as $permission )
                         <p class="">{{ $permission->name }}</p>
                     @endforeach
                 </div>
             </div>
-
+            <div class="flex">
+                <label class="flex-col mr-2 w-36 ">Edit user &#58;</label>
+                <div class="flex-row">
+                    {{ $user->hasPermissionTo('Edit user')  }}
+                </div>
+            </div>
+            <div class="flex">
+                <label class="flex-col mr-2 w-36 ">View user &#58;</label>
+                <div class="flex-row">
+                    {{ $user->hasPermissionTo('View user')  }}
+                </div>
+            </div>
+            <div class="flex">
+                <label class="flex-col mr-2 w-36 ">Create user &#58;</label>
+                <div class="flex-row">
+                    {{ $user->hasPermissionTo('Create user')  }}
+                </div>
+            </div>
+            <div class="flex">
+                <label class="flex-col mr-2 w-36 ">View user &#58;</label>
+                <div class="flex-row">
+                    {{ $user->hasPermissionTo('View user')  }}
+                </div>
+            </div>
             <div class="flex">
                 <label class="mr-2 w-36">Created at &#58;</label>
                 <p class="">{{isset($user->created_at) ? $user->created_at : ''}}</p>

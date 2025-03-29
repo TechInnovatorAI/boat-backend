@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\ValidationException;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Spatie\Permission\Models\Permission;
 use App\models\User;
 
 class LoginController extends Controller
@@ -49,7 +53,6 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-
         $validated = $request->validate([
             'email' => 'required|email',
             'password' => 'required'
@@ -57,14 +60,34 @@ class LoginController extends Controller
 
         if (Auth::attempt($validated)) {
             $request->session()->regenerate();
-
+            // Retrieve current_team_id from database
             $currentTeam = Auth()->user()->current_team_id;
-            
+
+            // if User has current_team_id then set it in session
             if ($currentTeam) {
                 session(['team_id' => $currentTeam]);
             }
 
-            return redirect()->route('user.dashboard.index');
+            // Current authenticated user
+            $user = auth()->user();
+
+            // Set permissions current team
+            setPermissionsTeamId($currentTeam);
+
+            // retrieve all permissions for user in current team
+            $permissions = $user->permissions->pluck('name');
+
+            // Store permissions in session
+            session(['permissions' => $permissions]);
+
+            // Cache the user's permissions with the team context
+            Cache::store('redis')->put('spatie.permission.cache.' . $currentTeam . '.' . $user->id, $permissions, now()->addMinutes(60));
+
+            // To check the cache for this user's permissions within the team
+            $userPermissionsCache = Cache::store('redis')->get('spatie.permission.cache.' . $currentTeam . '.' . $user->id);
+            //   dd($userPermissionsCache);
+
+            return redirect()->route('dashboard');
         }
 
         throw ValidationException::withMessages([

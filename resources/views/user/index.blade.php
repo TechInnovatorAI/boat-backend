@@ -38,7 +38,7 @@
                 </thead>
                 <tbody>
                 @foreach($users as $user)
-                    <td class="tdc">{{ $user->ID }}</td>
+                    <td class="tdc">{{ $user->id }}</td>
                     <td class="tdl">{{ $user->title }}</td>
                     <td class="tdl">{{ $user->first_name }}</td>
                     <td class="tdl">{{ $user->last_name }}</td>
@@ -64,7 +64,7 @@
                     <td class="tdl">{{ $user->language->name }}</td>
                     <td class="tdc">{{ $user->user_status }}</td>
                     <td class="tdc">
-                        <a class="px-2" href="{{ url('users/'.$user->ID) }}">View</a>
+                        <a class="px-2" href="{{ url('users/'.$user->id) }}">View</a>
 
                     </td>
                     </tr>

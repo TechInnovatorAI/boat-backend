@@ -22,7 +22,7 @@
                 </thead>
                 <tbody>
                 <tr class="hover:bg-stone-100">
-                    <td class="tdc">{{ $team->id }}</td>
+                    <td class="tdc">{{ dd($team->id) }}</td>
                     <td class="tdl">{{ $team->name }}</td>
                     <td class="tdl">{{ $team->description }}</td>
                     <td class="tdl flex-1">

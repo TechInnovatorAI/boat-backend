@@ -10,9 +10,11 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('team_has_roles', function (Blueprint $table) {
-            $table->foreignId('role_id');
-            $table->foreignId('team_id');
+        Schema::create('model_has_teams', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('team_id')->constrained()->onDelete('cascade');
+            $table->timestamps();
         });
     }
 
@@ -21,6 +23,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('team_has_roles');
+        Schema::dropIfExists('model_has_teams');
     }
 };
