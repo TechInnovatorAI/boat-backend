@@ -4,21 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CAT0</title>
-    @vite(['resources/css/app.css'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-<header>
-    <div class="" id="wrapper">
-        @php $url = request()->route()->getAction('as'); @endphp
-        <x-main-topnav :url="$url"/>
-</header>
-<body>
-<x-admin-sidebar :url="$url"/>
+    <div id="app">
+    <header>
+        <div class="" id="wrapper">
+            @php $url = request()->route()->getAction('as'); @endphp
+            <x-main-topnav :url="$url" />
+        </div>
+    </header>
 
-@yield('page')
+    <x-admin-sidebar :url="$url" />
+
+    @yield('page')
+    </div>
+<x-main-footer />
 </body>
-</div>
-</body>
-<x-main-footer/>
 </html>
 @yield('foot')

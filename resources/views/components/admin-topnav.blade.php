@@ -8,19 +8,58 @@
         </div>
     </div>
     <nav class="flex gap-4 items-center">
-        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+        <a class="dropdown-toggle text-white" data-toggle="dropdown" href="#">
             @if (session('username'))
-                {{ session('username') }}
+                {{ dd(session('username')) }}
             @endif
         </a>
-        <a href="{{ url('roles') }}" class="">Roles</a>
-        <a>|</a>
-        <a href="{{ url('permissions') }}" class="">Permissions</a>
-        <a>|</a>
-        <a href="{{ url('teams') }}" class="">Teams</a>
+    </nav>
+
+    {{-- Teams --}}
+    <a href="#">
+        <p>Team</p>
+        <p>{{ __('DB: :team', ['team' => auth()->user()->currentTeam->id]) }}</p>
+        <p>{{ __('Session: :team', ['team' => session('team_id')]) }}</p>
+    </a>
+
+    {{-- User Permissions --}}
+    <div class="">
+        <p class="font-bold text-white">Permissions</p>
+        <p class="text-white">session: {{ session('permissions') }}</p>
+        <p class="text-white">db {{ Auth()->user()->getDirectPermissions()->pluck('name') }}</p>
+    </div>
+
+    <hr/>
+    </li>
+
+    {{-- User Information --}}
+    <nav>
+        <p class="text-white">User: {{ Auth::user()->last_name }} ({{ Auth::user()->id }})</p>
+    </nav>
+
+    {{-- Team Switcher --}}
+    <nav class=>
+        <div class="bg-gray-800">
+            <select class="bg-gray-800 text-white" id="team" name="team_id"
+                    onchange="window.location.href=this.value;">
+
+                @foreach($switchUserTeams as $switchUserTeam)
+                    <option class="bg-gray-800" value="{{ route('switch.team', ['team' => $switchUserTeam->id]) }}"
+                            @if(session('team_id') == $switchUserTeam->id) selected @endif>
+                        {{ $switchUserTeam->name }} ({{ $switchUserTeam->id }})
+                    </option>
+                @endforeach
+            </select>
+        </div>
+    </nav>
+
+    {{-- Logout--}}
+    <nav>
         <form class="" action="{{ route('logout') }}" method="POST">
             @csrf
             <button class="btn-yt" type="submit">Logout</button>
         </form>
     </nav>
+
+
 </div>

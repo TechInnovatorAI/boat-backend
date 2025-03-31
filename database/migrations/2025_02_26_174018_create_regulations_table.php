@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        DB::statement('SET FOREIGN_KEY_CHECKS = 0');
+
+        Schema::create('regulations', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+            $table->string('reference');
+            $table->string('title');
+            $table->string('regulator_id');
+            $table->string('language_id');
+            $table->string('country_id');
+            $table->string('company_id');
+            $table->string('version');
+            $table->string('issue_date');
+            $table->string('deprecate_date')->nullable()->default(null);
+            $table->boolean('current')->default(true);
+            $table->text('url');
+
+        });
+
+        DB::statement('SET FOREIGN_KEY_CHECKS = 1');
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('regulations');
+    }
+};

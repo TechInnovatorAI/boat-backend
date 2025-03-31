@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Requirements;
 
-use App\Models\RegulationStructure;
 use App\Models\Regulation;
+use App\Models\RegulationStructure;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 

@@ -4,6 +4,28 @@
 
 /* CSS Elements */
 
+/* Collapisble menu */
+
+details {
+    cursor: pointer;
+}
+
+summary {
+    @apply w-44 bg-gray-200 px-4 py-2 rounded-md cursor-pointer;
+}
+
+ul.nav-second-level {
+    @apply list-none pl-6 mt-2;
+}
+
+ul.nav-second-level li {
+    @apply py-1;
+}
+
+ul.nav-second-level a {
+    @apply text-gray-700 hover:text-blue-500;
+}
+
 a {
     @apply text-blue-500;
 }
@@ -47,7 +69,7 @@ input {
     @apply bg-gray-200;
 }
 
-select, textarea {
+textarea {
     @apply block w-full mt-2 mb-4 p-2 border-solid border-gray-100;
 }
 

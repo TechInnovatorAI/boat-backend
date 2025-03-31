@@ -1,4 +1,4 @@
-<x-layout-admin>
+<x-admin-layout>
     <div id="page-wrapper">
         <div class="row">
             <div class="col-lg-12">
@@ -44,7 +44,7 @@
             <!-- /.col-lg-12 -->
         </div>
     </div>
-    @include('brand.modal-add-brand')
+    {{-- @include('brand.modal-add-brand') --}}
 
     <input type="hidden" name="_token" id="csrf_id" value="{{ csrf_token() }}">
 
@@ -62,4 +62,4 @@
         <script src="{{asset('js/brand/list.js')}}"></script>
 
     @endsection
-</x-layout-admin>
+</x-admin-layout>

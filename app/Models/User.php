@@ -3,11 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
+
+// use Spatie\Permission\Models\Role;
 
 class User extends Authenticatable
 {
@@ -27,7 +31,7 @@ class User extends Authenticatable
 //    protected $guard_name = 'web';
 //    public $guard_name = 'api';
     protected $table = 'users';
-    protected $primaryKey = 'ID';
+    protected $primaryKey = 'id';
     protected $dates = ['created_at', 'updated_at', 'reset_hash_expiry'];
 
     /**
@@ -36,15 +40,18 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
+        'title',
         'first_name',
         'last_name',
+        'display_name',
+        'dob',
+        'phone',
         'email',
         'password',
         'subscriber_id',
         'country_id',
         'language_id',
         'current_team_id'
-
     ];
 
     /**
@@ -77,13 +84,25 @@ class User extends Authenticatable
         return $this->belongsTo(Language::class);
     }
 
+    public function currentTeam()
+    {
+        return $this->belongsTo(Team::class, 'current_team_id');
+    }
+
+
     public function userImage()
     {
         return $this->hasOne('App\Models\Image', 'profile_img');
     }
 
-//    public function guardName()
-//    {
-    //       return 'web';
-    //}
+    public function userPermissions()
+    {
+        return $this->hasMany(Permission::class, 'id');
+    }
+
+    public function teams()
+    {
+        return $this->belongsToMany(Team::class, 'model_has_teams', 'user_id', 'team_id');
+    }
+
 }

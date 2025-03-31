@@ -6,6 +6,7 @@ use App\Models\Regulation;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Database\Seeders\AppConfigurationTableSeeder;
+use Database\Seeders\CompanyTableSeeder;
 use Database\Seeders\ConsentTextTableSeeder;
 use Database\Seeders\CountryTableSeeder;
 use Database\Seeders\LanguageTableSeeder;
@@ -28,30 +29,44 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
+
             AppConfigurationTableSeeder::class,
-            AppConfigurationTableSeeder::class,
-            ConsentTextTableSeeder::class,
+            // Master data
+            CompanyTableSeeder::class,
             CountryTableSeeder::class,
+            ConsentTextTableSeeder::class,
             LanguageTableSeeder::class,
-            RegulationsTableSeeder::class, // has foreign key dependency on Language
-            RegulationStructureSeeder::class,
-            ClauseTableSeeder::class, // has foreign key dependency on Regulations
-            ClauseTextSeeder::class, // has foreign key dependency on Language & Clause
             UnitTableSeeder::class,
+            // Requirements
+            RequirementCategoriesTableSeeder::class,
+            DocumentStructureTableSeeder::class,
+            RegulationsTableSeeder::class, // has foreign key dependency on Language
+            ClauseTableSeeder::class, // has foreign key dependency on Regulations
+            ClauseTextsSeeder::class, // has foreign key dependency on Language & Clause
+
+            // --- SPATIE PERMISSIONS ---
+            // + load core spatie tables
+            TeamsTableSeeder::class,
+            RolesTableSeeder::class,
+            PermissionsTableSeeder::class,
+            // + load pivot tables for teams/roles/permissions
+            RoleHasPermissionsTableSeeder::class,
+            // seed Users AFTER foreign kex dependecnceis (team) AND before model_has_tables
+            UserTableSeeder::class,
+            // + load pivot tables for models (users)
+            ModelHasRolesTableSeeder::class,
+            ModelHasTeamsSeeder::class,
+            ModelHasPermissions::class,
+
+            // --- PRODUCT TEMPLATES ---
             MasterProductTableSeeder::class,
-            UserTableSeeder::class
         ]);
+
 //		$this->call(ResultTableSeeder::class);
 //		$this->call(ResultImageTableSeeder::class);
 //		$this->call(ImageTableSeeder::class);
 //		$this->call(ResultMasterAssayTableSeeder1::class);
 //		$this->call(ResultMasterAssayTableSeeder2::class);
 
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
     }
 }

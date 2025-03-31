@@ -3,11 +3,13 @@
 
     <ul>
         @foreach($regulations as $regulation)
-            <li>
-                <x-card href="{{ route('regulations.show', $regulation->id) }}" :highlight="$regulation->title > 70">
+            <li class="mb-3 p-2">
+                <x-card class="" href="{{ route('regulations.show', $regulation->id) }}"
+                        :highlight="$regulation->title > 70">
                     <div>
-                        <h3>{{ $regulation->title }}</h3>
-                        <p>Version: {{ $regulation->version }}, Issue Date: {{ $regulation->issue_date }}</p>
+                        <h3 class="p-2">{{ $regulation->title }}</h3>
+                        <p class="p-2">Version: {{ $regulation->version }}, Issue
+                            Date: {{ $regulation->issue_date }}</p>
                     </div>
                 </x-card>
             </li>

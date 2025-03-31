@@ -1,5 +1,5 @@
 <!-- /.navbar-top-links -->
-<div class="navbar-default sidebar" role="navigation" class="sidebar-navbar">
+<div class="navbar-default sidebar sidebar-navbar" role="navigation">
   <div class="sidebar-nav navbar-collapse">
     <ul class="nav" id="side-menu">
       <li><a href="/dashboard">Dashboard</a></li>
@@ -180,11 +180,11 @@
   </div>
 </div>
 
-<script type="text/javascript">
-  $(document).on('click', '.navbar-toggle', function () {
-    $(".hamburger").toggleClass("is-active");
-    $('body').toggleClass('side-active')
-    $('#adminTable').css('width', '100%');
-    $(".masterAssayTable").DataTable().ajax.reload();
-  });
-</script>
+{{--<script type="text/javascript">--}}
+{{--  $(document).on('click', '.navbar-toggle', function () {--}}
+{{--    $(".hamburger").toggleClass("is-active");--}}
+{{--    $('body').toggleClass('side-active')--}}
+{{--    $('#adminTable').css('width', '100%');--}}
+{{--    $(".masterAssayTable").DataTable().ajax.reload();--}}
+{{--  });--}}
+{{--</script>--}}

@@ -1,73 +1,113 @@
 <!-- /.navbar-top-links -->
-<div id="sidebar" class="flex px-4 w-48 bg-gray-200" role="navigation">
 
-    <div>
-        <!-- Product Group -->
-        <ul class="">
-            <li><a href="/products/list" class="a-black font-bold">Products</a></li>
-            <li><a href="/companies/list" class="a-black">&#8226; Companies</a></li>
-            <li><a href="/brands/list" class="a-black">&#8226; Brands</a></li>
-            <li><a href="/products-progress" class="a-black">&#8226; Progress</a></li>
-            <li><a href="/products-version-assay" class="a-black">&#8226; Assay Version</a></li>
-            <li><a href="/product-categories/list" class="a-black">&#8226; Categories</a></li>
-        </ul>
+<div class="flex">
+    <!-- Sidebar Toggle Checkbox -->
+    <input type="checkbox" id="sidebar-toggle" class="hidden peer">
 
-        <!-- Users Group -->
-        <ul class="nav nav-second-level">
-            <li><a href="{{ url('users') }}" class="a-black font-bold">Users</a></li>
-            <li><a href="{{'ResultList' }}" class="a-black">&#8226; Results broken</a></li>
-            <li><a href="/results/list" class="a-black">&#8226; Results</a></li>
-            <li><a href="/results-master-assay/list" class="a-black">&#8226; Results x Assay</a></li>
+    <!-- Sidebar -->
+    <div class="w-54 min-h-screen bg-gray-200 py-4 px-2 transition-all duration-300 ease-in-out peer-checked:w-6 overflow-hidden">
+        <label for="sidebar-toggle" class="block text-left cursor-pointer">
+            ☰
+        </label>
 
-            <ul class="nav nav-second-level">
-                <li><a href="/user-subscriptions/list" class="a-black font-bold">Subscriptions</a></li>
-                <li><a href="/subscriptions-history/list" class="a-black">&#8226; Events</a></li>
-            </ul>
+        <!-- Navigation Items -->
+        <div id="sidebar" class="flex px-2 w-100 bg-gray-200" role="navigation">
+            <div class="mt-4">
+                <!-- UsersGroup -->
+                <details class="block mb-2 p-2 rounded-md border border-gray-300 shadow-md">
+                    <summary class="text-gray-800">Users</summary>
+                    <ul class="nav-second-level">
+                        <li><a href="{{ url('users') }}" class="">&#8226; Users</a></li>
+                        <li><a href="{{ url('teams') }}" class="">&#8226; Teams</a></li>
+                        <li><a href="{{ url('roles') }}" class="">&#8226; Roles</a></li>
+                        <li><a href="{{ url('permissions') }}" class="">&#8226; Permissions</a></li>
+                    </ul>
+                </details>
 
-            <!-- Requirements Group -->
-            <ul class="nav nav-second-level">
-                <li><a href="" class="text-white">Requirements</a></li>
-                <li><a href={{ route('regulations.index') }} class="text-white">- Regulations</a></li>
+                <!-- Requirements Group -->
+                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
+                    <summary class="text-gray-800">Requirements</summary>
+                    <ul class="nav-second-level">
+                        <li><a href="" class="">&#8226; Requirements</a></li>
+                        <li><a href={{ route('regulations.index') }} class="">&#8226; Regulations</a></li>
+                    </ul>
+                </details>
 
-            </ul>
+                <!-- Results Group -->
+                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
+                    <summary class="text-gray-800">Results</summary>
+                    <ul class="nav nav-second-level">
+                        <li><a href="{{'ResultList' }}" class="">&#8226; Results</a></li>
+                        <li><a href="/results/list" class="">&#8226; Results</a></li>
+                        <li><a href="/results-master-assay/list" class="">&#8226; Results x Assay</a></li>
+                    </ul>
+                </details>
 
-            </li>
-            <ul class="nav nav-second-level">
-                <li><a href="/database-tables" class="text-white">Database</a></li>
-                <li><a href="/units/list" class="text-white">Unit of Measure</a></li>
-                <li><a href="/unit-conversions/list" class="text-white">Unit of Measure Conversions</a></li>
-                <li><a href="/language-text/list" class="text-white">Result Descriptions</a></li>
-                <li><a href="/master-assay/list" class="text-white">Master Assay</a></li>
-                <li><a href="/diagnoses-illness/list" class="text-white">Diagnoses Illness</a></li>
-                <li><a href="/consent/list" class="text-white">Consents</a></li>
-                <li><a href="/affiliate/list" class="text-white">Affiliates</a></li>
-                <li><a href="/images/list" class="text-white">Images</a></li>
-                <li><a href="/themes/list" class="text-white">Themes</a></li>
-                <li><a href="/country/list" class="text-white">Countries</a></li>
-                <li><a href="/subregion/list" class="text-white">Subregions</a></li>
-                <li><a href="/region/list" class="text-white">Regions</a></li>
-                <li><a href="/language/list" class="text-white">Languages</a></li>
-            </ul>
-            </li>
+                <!-- Product Group -->
+                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
+                    <summary class="text-gray-800">Products</summary>
+                    <ul class="nav nav-second-level">
+                        <li><a href="/products/list" class="">&#8226; Products</a></li>
+                        <li><a href="/companies/list" class="">&#8226; Companies</a></li>
+                        <li><a href="/brands/list" class="">&#8226; Brands</a></li>
+                        <li><a href="/products-progress" class="">&#8226; Progress</a></li>
+                        <li><a href="/products-version-assay" class="">&#8226; Assay Version</a></li>
+                        <li><a href="/product-categories/list" class="">&#8226; Categories</a></li>
+                    </ul>
+                </details>
 
 
-            <li><a href="/reports" class="text-white">Reports</a></li>
-            <li><a href="/app-status" class="text-white">App Status</a></li>
-            <li><a href="/app-version/list" class="text-white">App Versions</a></li>
-            <li><a href="/action-log/list" class="text-white">Action Log</a></li>
-        </ul>
-    </div>
+                <!-- Subscription Group -->
+                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
+                    <summary class="text-gray-800">Subscriptions</summary>
+                    <ul class="nav nav-second-level">
+                        <li><a href="/affiliate/list">&#8226; Affiliates</a></li>
+                        <li><a href="/user-subscriptions/list" class="">&#8226; Subscriptions</a></li>
+                        <li><a href="/subscriptions-history/list" class="">&#8226; Events</a></li>
+                    </ul>
+                </details>
 
-    <div class="sidebar-collapse" id="sidebar-collapse">
-        <span class="fa collapse-arrow"></span>
+                <!-- Master Data Group -->
+                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
+                    <summary class="text-gray-800">Master Data</summary>
+                    <ul class="nav-second-level">
+                        <li><a href="/database-tables">&#8226; Database</a></li>
+                        <li><a href="/units/list">&#8226; Unit of Measure</a></li>
+                        <li><a href="/unit-conversions/list">&#8226; Conversions</a></li>
+                        <li><a href="/language-text/list">&#8226; Descriptions</a></li>
+                        <li><a href="/master-assay/list">&#8226; Master Assay</a></li>
+                        <li><a href="/diagnoses-illness/list">&#8226; Medical Conditions</a></li>
+                        <li><a href="/consent/list">&#8226; Consents</a></li>
+                        <li><a href="/images/list">&#8226; Images</a></li>
+                    </ul>
+                </details>
+
+                <!-- App Configuration -->
+                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
+                    <summary class="text-gray-800">Configuration</summary>
+                    <ul class="nav nav-second-level">
+                        <li><a href="/app-status" class="">&#8226; App Status</a></li>
+                        <li><a href="/app-version/list" class="">&#8226; App Versions</a></li>
+                        <li><a href="/action-log/list" class="">&#8226; Action Log</a></li>
+                        <li><a href="/themes/list" class="">&#8226; Themes</a></li>
+                        <li><a href="/country/list" class="">&#8226; Countries</a></li>
+                        <li><a href="/subregion/list" class="">&#8226; Subregions</a></li>
+                        <li><a href="/region/list" class="">&#8226; Regions</a></li>
+                        <li><a href="/language/list" class="">&#8226; Languages</a></li>
+                    </ul>
+                </details>
+
+                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
+                    <summary class="text-gray-800">Insights</summary>
+                    <ul class="nav nav-second-level">
+                        <li><a href="/reports" class="">&#8226; Reports</a></li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="sidebar-collapse" id="sidebar-collapse">
+                <span class="fa collapse-arrow"></span>
+            </div>
+        </div>
     </div>
 </div>
-
-<script type="text/javascript">
-    $(document).on('click', '.navbar-toggle', function () {
-        $(".hamburger").toggleClass("is-active");
-        $('body').toggleClass('side-active')
-        $('#adminTable').css('width', '100%');
-        $(".masterAssayTable").DataTable().ajax.reload();
-    });
-</script>
