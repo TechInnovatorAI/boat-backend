@@ -20,5 +20,3 @@
 <script src="{{asset('/js/validator.min.js')}}"></script>
 <script src="{{asset('/js/bootstrap-select.js')}}"></script>
 <script src="{{asset('/js/mousewheel.js')}}"></script>
-
-</body>

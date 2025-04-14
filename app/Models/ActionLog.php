@@ -5,20 +5,23 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ActionLog extends Model {
-	use HasFactory;
-	protected $fillable = [
-		'user_id',
-		'item_id',
-		'entityType',
-		'actionType',
-		'value',
-		'details'
-	];
+class ActionLog extends Model
+{
+    use HasFactory;
 
-	protected $table = 'action_log';
+    protected $fillable = [
+        'user_id',
+        'item_id',
+        'entityType',
+        'actionType',
+        'value',
+        'details'
+    ];
 
-	public function user() {
-		return $this->belongsTo('App\Models\Admin', 'user_id');
-	}
+    protected $table = 'action_log';
+
+    public function user()
+    {
+        return $this->belongsTo('App\Models\User', 'user_id');
+    }
 }

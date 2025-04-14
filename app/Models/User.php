@@ -3,60 +3,105 @@
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable {
-	use HasApiTokens, HasFactory, Notifiable;
+// use Spatie\Permission\Models\Role;
 
-	protected $table = 'wp_users';
-	protected $primaryKey = 'ID';
-	protected $dates = ['created_at', 'updated_at', 'reset_hash_expiry'];
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
-	/**
-	 * The attributes that are mass assignable.
-	 *
-	 * @var array<int, string>
-	 */
-	protected $fillable = [
-		'first_name',
-		'last_name',
-		'user_email',
-		'user_pass',
-		'subscriber_id'
-	];
+    protected function getDefaultGuardName(): string
+    {
+        return 'web';
+    }
 
-	/**
-	 * The attributes that should be hidden for serialization.
-	 *
-	 * @var array<int, string>
-	 */
-	protected $hidden = [
-		'user_pass',
-		'remember_token',
-		'verify_token'
-	];
+    protected $guard_name = ['web', 'api'];
 
-	/**
-	 * The attributes that should be cast.
-	 *
-	 * @var array<string, string>
-	 */
-	protected $casts = [
-		'email_verified_at' => 'datetime',
-	];
+    public function guardName()
+    {
+        return ['web', 'admin'];
+    }
+//    protected $guard_name = 'web';
+//    public $guard_name = 'api';
+    protected $table = 'users';
+    protected $primaryKey = 'id';
+    protected $dates = ['created_at', 'updated_at', 'reset_hash_expiry'];
 
-	public function get_country() {
-		return $this->belongsTo(Country::class, 'country');
-	}
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'title',
+        'first_name',
+        'last_name',
+        'display_name',
+        'dob',
+        'phone',
+        'email',
+        'password',
+        'subscriber_id',
+        'country_id',
+        'language_id',
+        'current_team_id'
+    ];
 
-	public function favouriteLanguageData() {
-		return $this->belongsTo(Language::class, 'favourite_language');
-	}
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+        'verify_token'
+    ];
 
-	public function userImage() {
-		return $this->hasOne('App\Models\Image', 'profile_img');
-	}
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+    ];
+
+    public function country()
+    {
+        return $this->belongsTo(Country::class);
+    }
+
+    public function language()
+    {
+        return $this->belongsTo(Language::class);
+    }
+
+    public function currentTeam()
+    {
+        return $this->belongsTo(Team::class, 'current_team_id', 'id');
+    }
+    
+    public function userImage()
+    {
+        return $this->hasOne('App\Models\Image', 'profile_img');
+    }
+
+    public function userPermissions()
+    {
+        return $this->hasMany(Permission::class, 'id');
+    }
+
+    public function teams()
+    {
+        return $this->belongsToMany(Team::class, 'model_has_teams', 'user_id', 'team_id');
+    }
+
 }

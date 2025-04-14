@@ -60,22 +60,26 @@ Route::post('/login-sso', [AuthController::class, 'loginSSO']);
 Route::post('/forget-password', [AuthController::class, 'forgetPassword']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 
+// App Configuration
 Route::get('/app-configuration', [AppController::class, 'getAppConfig']);
 
+// App Version
 Route::get('/app-versions', [AppVersionController::class, 'getAppVersions']);
 Route::get('/app-versions/{id}', [AppVersionController::class, 'getAppVersionById']);
 
+// Auth SSO
 Route::get('/auth/{provider}/', [SocialiteController::class, 'redirectToSocialite']);
 Route::get('/auth/{provider}/callback', [SocialiteController::class, 'handleSocialiteCallback']);
-
 Route::post('/auth-apple', [SocialiteController::class, 'handleApple']);
 Route::post('/auth-apple/callback', [SocialiteController::class, 'callbackApple']);
 
+// Product - No Auth
 Route::get('/products', [ProductNoAuthController::class, 'getProducts']);
 Route::post('/products', [ProductNoAuthController::class, 'getProductByName']);
 Route::get('/products/{id}', [ProductNoAuthController::class, 'getProductById']);
 Route::get('/chart/{productId}', [ProductNoAuthController::class, 'getChart']);
 
+// ConsentNoAuth
 Route::get('/consent-texts', [ConsentNoAuthController::class, 'getConsentTexts']);
 Route::get('/consent-texts/{id}', [ConsentNoAuthController::class, 'getConsentTextById']);
 
@@ -83,101 +87,102 @@ Route::get('/consent-texts/{id}', [ConsentNoAuthController::class, 'getConsentTe
 Route::get('/countries', [CountryController::class, 'getCountries']);
 Route::get('/countries/{id}', [CountryController::class, 'getCountryById']);
 
+// Protected
 Route::group(['middleware' => ['api']], function () {
-  Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/logout', [AuthController::class, 'logout']);
 
-  Route::post('/check-email-verify', [AuthController::class, 'checkEmailVerify']);
-  Route::post('/change-password', [AuthController::class, 'changePassword']);
+    Route::post('/check-email-verify', [AuthController::class, 'checkEmailVerify']);
+    Route::post('/change-password', [AuthController::class, 'changePassword']);
 
-  // Assay Controller
-  Route::get('/master-assays', [AssayController::class, 'getMasterAssays']);
-  Route::get('/master-assays/{id}', [AssayController::class, 'getMasterAssayById']);
-  Route::get('/assay-templates', [AssayController::class, 'getAssayTemplates']);
-  Route::get('/assay-templates/{id}', [AssayController::class, 'getAssayTemplateById']);
-  Route::get('/assay-item-templates', [AssayController::class, 'getAssayItemTemplates']);
-  Route::get('/assay-item-templates/{id}', [AssayController::class, 'getAssayItemTemplateById']);
+    // Assay Controller
+    Route::get('/master-assays', [AssayController::class, 'getMasterAssays']);
+    Route::get('/master-assays/{id}', [AssayController::class, 'getMasterAssayById']);
+    Route::get('/assay-templates', [AssayController::class, 'getAssayTemplates']);
+    Route::get('/assay-templates/{id}', [AssayController::class, 'getAssayTemplateById']);
+    Route::get('/assay-item-templates', [AssayController::class, 'getAssayItemTemplates']);
+    Route::get('/assay-item-templates/{id}', [AssayController::class, 'getAssayItemTemplateById']);
 
-  // Brand Controller
-  Route::get('/brands', [BrandController::class, 'getBrands']);
-  Route::get('/brands/{id}', [BrandController::class, 'getBrandById']);
+    // Brand Controller
+    Route::get('/brands', [BrandController::class, 'getBrands']);
+    Route::get('/brands/{id}', [BrandController::class, 'getBrandById']);
 
-  // Company Controller
-  Route::get('/companies', [CompanyController::class, 'getCompanies']);
-  Route::get('/companies/{id}', [CompanyController::class, 'getCompanyById']);
+    // Company Controller
+    Route::get('/companies', [CompanyController::class, 'getCompanies']);
+    Route::get('/companies/{id}', [CompanyController::class, 'getCompanyById']);
 
-  // Consent Controller
-  Route::get('/consent-users', [ConsentController::class, 'getConsentUsers']);
-  Route::get('/consent-users/{id}', [ConsentController::class, 'getConsentUserById']);
+    // Consent Controller
+    Route::get('/consent-users', [ConsentController::class, 'getConsentUsers']);
+    Route::get('/consent-users/{id}', [ConsentController::class, 'getConsentUserById']);
 
-  // Diagnose Controller
-  Route::get('/diagnoses', [DiagnoseController::class, 'getDiagnoses']);
-  Route::get('/diagnoses/{id}', [DiagnoseController::class, 'getDiagnoseById']);
-  Route::get('/diagnoses-illness', [DiagnoseController::class, 'getDiagnosesIllness']);
-  Route::get('/diagnoses-illness/{id}', [DiagnoseController::class, 'getDiagnosesIllnessById']);
+    // Diagnose Controller
+    Route::get('/diagnoses', [DiagnoseController::class, 'getDiagnoses']);
+    Route::get('/diagnoses/{id}', [DiagnoseController::class, 'getDiagnoseById']);
+    Route::get('/diagnoses-illness', [DiagnoseController::class, 'getDiagnosesIllness']);
+    Route::get('/diagnoses-illness/{id}', [DiagnoseController::class, 'getDiagnosesIllnessById']);
 
-  // Image Controller
-  Route::get('/images', [ImageController::class, 'getImages']);
-  Route::get('/images/{id}', [ImageController::class, 'getImageById']);
-  Route::post('image', [ImageController::class, 'imageStore']);
+    // Image Controller
+    Route::get('/images', [ImageController::class, 'getImages']);
+    Route::get('/images/{id}', [ImageController::class, 'getImageById']);
+    Route::post('image', [ImageController::class, 'imageStore']);
 
-  // Language Controller
-  Route::get('/language-texts', [LanguageController::class, 'getLanguageTexts']);
-  Route::get('/language-texts/{id}', [LanguageController::class, 'getLanguageTextById']);
+    // Language Controller
+    Route::get('/language-texts', [LanguageController::class, 'getLanguageTexts']);
+    Route::get('/language-texts/{id}', [LanguageController::class, 'getLanguageTextById']);
 
-  // Product Controller
-  Route::post('/products/favourite/{productId}', [ProductController::class, 'setFavouriteProduct']);
+    // Product Controller
+    Route::post('/products/favourite/{productId}', [ProductController::class, 'setFavouriteProduct']);
 
-  Route::get('/products-auth', [ProductController::class, 'getProducts']);
-  Route::post('/products-auth', [ProductController::class, 'getProductByName']);
+    Route::get('/products-auth', [ProductController::class, 'getProducts']);
+    Route::post('/products-auth', [ProductController::class, 'getProductByName']);
 
-  Route::get('/product-categories', [ProductController::class, 'getProductCategories']);
-  Route::get('/product-categories/{id}', [ProductController::class, 'getProductCategoryById']);
+    Route::get('/product-categories', [ProductController::class, 'getProductCategories']);
+    Route::get('/product-categories/{id}', [ProductController::class, 'getProductCategoryById']);
 
-  // PubSub Controller
-  Route::post('/verify-purchase', [PubSubController::class, 'verifyPurchase']);
-  Route::post('/cancel-subscription', [PubSubController::class, 'cancelSubscription']);
-  Route::get('/subscriptions', [PubSubController::class, 'getSubscriptions']);
+    // PubSub Controller
+    Route::post('/verify-purchase', [PubSubController::class, 'verifyPurchase']);
+    Route::post('/cancel-subscription', [PubSubController::class, 'cancelSubscription']);
+    Route::get('/subscriptions', [PubSubController::class, 'getSubscriptions']);
 
-  // GoogleInApp Controller
-  Route::any('/pubsub', [GoogleInAppController::class, 'listenAndroid'])->name('pubsub');
-  Route::any('/pubsub-ios', [GoogleInAppController::class, 'listenApple'])->name('pubsub-ios');
+    // GoogleInApp Controller
+    Route::any('/pubsub', [GoogleInAppController::class, 'listenAndroid'])->name('pubsub');
+    Route::any('/pubsub-ios', [GoogleInAppController::class, 'listenApple'])->name('pubsub-ios');
 
-  // Stripe Controller
-  Route::any('/listen-stripe', [StripeController::class, 'listen'])->name('listenStripe');
+    // Stripe Controller
+    Route::any('/listen-stripe', [StripeController::class, 'listen'])->name('listenStripe');
 
-  // Result Controller
-  Route::post('/reports', [ReportsController::class, 'reportsByAssay']);
+    // Result Controller
+    Route::post('/reports', [ReportsController::class, 'reportsByAssay']);
 
-  // Result Controller
-  Route::get('/results', [ResultController::class, 'getResults']);
-  Route::post('/results', [ResultController::class, 'createResult']);
-  Route::get('/results/{id}', [ResultController::class, 'getResultById']);
-  Route::post('/resultsByAssay', [ResultController::class, 'getResultsByAssay']);
+    // Result Controller
+    Route::get('/results', [ResultController::class, 'getResults']);
+    Route::post('/results', [ResultController::class, 'createResult']);
+    Route::get('/results/{id}', [ResultController::class, 'getResultById']);
+    Route::post('/resultsByAssay', [ResultController::class, 'getResultsByAssay']);
 
-  // Theme Controller
-  Route::get('/themes', [ThemeController::class, 'getThemes']);
-  Route::get('/themes/{id}', [ThemeController::class, 'getThemeById']);
+    // Theme Controller
+    Route::get('/themes', [ThemeController::class, 'getThemes']);
+    Route::get('/themes/{id}', [ThemeController::class, 'getThemeById']);
 
-  // Unit Controller
-  Route::get('/units', [UnitController::class, 'getUnits']);
-  Route::get('/units/{id}', [UnitController::class, 'getUnitById']);
+    // Unit Controller
+    Route::get('/units', [UnitController::class, 'getUnits']);
+    Route::get('/units/{id}', [UnitController::class, 'getUnitById']);
 
-  // User Controller
-  Route::get('/users', [UserController::class, 'getUsers']);
-  Route::get('/users/{id}', [UserController::class, 'getUserById']);
+    // User Controller
+    Route::get('/users', [UserController::class, 'getUsers']);
+    Route::get('/users/{id}', [UserController::class, 'getUserById']);
 
-  Route::get('/user-settings-list', [UserController::class, 'getUserSettingsList']);
-  Route::get('/user-settings-list/{id}', [UserController::class, 'getUserSettingsById']);
+    Route::get('/user-settings-list', [UserController::class, 'getUserSettingsList']);
+    Route::get('/user-settings-list/{id}', [UserController::class, 'getUserSettingsById']);
 
-  Route::get('/user-settings', [UserController::class, 'getUserSettings']);
-  Route::post('/user-settings', [UserController::class, 'updateUserSettings']);
+    Route::get('/user-settings', [UserController::class, 'getUserSettings']);
+    Route::post('/user-settings', [UserController::class, 'updateUserSettings']);
 
-  Route::get('/user-profile', [UserController::class, 'getUserProfile']);
-  Route::post('/user-profile', [UserController::class, 'updateUserProfile']);
-  Route::delete('/user-profile', [UserController::class, 'deleteUserProfile']);
+    Route::get('/user-profile', [UserController::class, 'getUserProfile']);
+    Route::post('/user-profile', [UserController::class, 'updateUserProfile']);
+    Route::delete('/user-profile', [UserController::class, 'deleteUserProfile']);
 
-  Route::post('/download-data', [UserController::class, 'downloadData']);
-  Route::post('/contact-us', [UserController::class, 'contactUs']);
+    Route::post('/download-data', [UserController::class, 'downloadData']);
+    Route::post('/contact-us', [UserController::class, 'contactUs']);
 });
 
 // Language Controller

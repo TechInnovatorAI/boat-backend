@@ -18,32 +18,39 @@ use App\Models\UnitConversion;
 use App\Models\UserSubscriptions;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Cache;
 
-class DashboardController extends Controller {
+//test redis can be deleted
+class DashboardController extends Controller
+{
 
-	public function __construct() {
-		$this->middleware('auth');
-	}
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
 
-	public function index(Request $req) {
-		$user['user_count']     = User::count();
-		$user['result_count']     = Result::count();
-		$user['result_master_assay_count']     = ResultMasterAssay::count();
-		$user['result_descriptions_count']     = LanguageText::where('type', 'AssayItemTemplate')->count();
+    public function index(Request $req)
+    {
 
-		$user['product_count']     = Product::count();
-		$user['brand_count']     = Brand::count();
-		$user['company_count']     = Company::count();
-		$user['product_categories_count']     = ProductCategory::count();
 
-		$user['illness_count']     = DiagnosesIllness::count();
-		$user['assay_count']     = MasterAssay::count();
-		$user['unit_count']     = Unit::count();
-		$user['unit_conversion_count']     = UnitConversion::count();
+        $user['user_count'] = User::count();
+        $user['result_count'] = Result::count();
+        $user['result_master_assay_count'] = ResultMasterAssay::count();
+        $user['result_descriptions_count'] = LanguageText::where('type', 'AssayItemTemplate')->count();
 
-		$user['user_subscriptions_count']     = UserSubscriptions::count();
-		$user['subscriptions_history_count']     = SubscriptionsHistory::count();
+        $user['product_count'] = Product::count();
+        $user['brand_count'] = Brand::count();
+        $user['company_count'] = Company::count();
+        $user['product_categories_count'] = ProductCategory::count();
 
-		return view('dashboard.index', $user);
-	}
+        $user['illness_count'] = DiagnosesIllness::count();
+        $user['assay_count'] = MasterAssay::count();
+        $user['unit_count'] = Unit::count();
+        $user['unit_conversion_count'] = UnitConversion::count();
+
+        $user['user_subscriptions_count'] = UserSubscriptions::count();
+        $user['subscriptions_history_count'] = SubscriptionsHistory::count();
+
+        return view('admin.dashboard.index', $user);
+    }
 }

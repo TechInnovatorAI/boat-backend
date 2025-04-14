@@ -2,9 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Regulation;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Database\Seeders\AppConfigurationTableSeeder;
+use Database\Seeders\CompanyTableSeeder;
 use Database\Seeders\ConsentTextTableSeeder;
 use Database\Seeders\CountryTableSeeder;
 use Database\Seeders\LanguageTableSeeder;
@@ -17,31 +19,54 @@ use Database\Seeders\ImageTableSeeder;
 use Database\Seeders\ResultMasterAssayTableSeeder1;
 use Database\Seeders\ResultMasterAssayTableSeeder2;
 
-class DatabaseSeeder extends Seeder {
-	/**
-	 * Seed the application's database.
-	 *
-	 * @return void
-	 */
-	public function run() {
-		// $this->call(AppConfigurationTableSeeder::class);
-		// $this->call(ConsentTextTableSeeder::class);
-		// $this->call(CountryTableSeeder::class);
-		// $this->call(LanguageTableSeeder::class);
-		// $this->call(UnitTableSeeder::class);
-		// $this->call(MasterProductTableSeeder::class);
-		// $this->call(UserTableSeeder::class);
-		// $this->call(ResultTableSeeder::class);
-		// $this->call(ResultImageTableSeeder::class);
-		// $this->call(ImageTableSeeder::class);
-		// $this->call(ResultMasterAssayTableSeeder1::class);
-		// $this->call(ResultMasterAssayTableSeeder2::class);
+class DatabaseSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        $this->call([
 
-		// \App\Models\User::factory(10)->create();
+            AppConfigurationTableSeeder::class,
+            // Master data
+            CompanyTableSeeder::class,
+            CountryTableSeeder::class,
+            ConsentTextTableSeeder::class,
+            LanguageTableSeeder::class,
+            UnitTableSeeder::class,
+            // Requirements
+            RequirementCategoriesTableSeeder::class,
+            DocumentStructureTableSeeder::class,
+            RegulationTableSeeder::class, // has foreign key dependency on Language
+            ClauseTableSeeder::class, // has foreign key dependency on Regulations
+            ClauseTextsSeeder::class, // has foreign key dependency on Language & Clause
+            StatusTableSeeder::class, // must be loaded before User Requirements as have foreign key dependency
+            // --- SPATIE PERMISSIONS ---
+            // + load core spatie tables
+            TeamsTableSeeder::class,
+            RolesTableSeeder::class,
+            PermissionsTableSeeder::class,
+            // + load pivot tables for teams/roles/permissions
+            RoleHasPermissionsTableSeeder::class,
+            // seed Users AFTER foreign kex dependecnceis (team) AND before model_has_tables
+            UserTableSeeder::class,
+            // + load pivot tables for models (users)
+            ModelHasRolesTableSeeder::class,
+            ModelHasTeamsSeeder::class,
+            ModelHasPermissions::class,
 
-		// \App\Models\User::factory()->create([
-		//     'name' => 'Test User',
-		//     'email' => 'test@example.com',
-		// ]);
-	}
+            // --- PRODUCT TEMPLATES ---
+            MasterProductTableSeeder::class,
+        ]);
+
+//		$this->call(ResultTableSeeder::class);
+//		$this->call(ResultImageTableSeeder::class);
+//		$this->call(ImageTableSeeder::class);
+//		$this->call(ResultMasterAssayTableSeeder1::class);
+//		$this->call(ResultMasterAssayTableSeeder2::class);
+
+    }
 }

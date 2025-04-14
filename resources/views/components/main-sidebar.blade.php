@@ -1,5 +1,5 @@
 <!-- /.navbar-top-links -->
-<div class="navbar-default sidebar" role="navigation" class="sidebar-navbar">
+<div class="navbar-default sidebar sidebar-navbar" role="navigation">
   <div class="sidebar-nav navbar-collapse">
     <ul class="nav" id="side-menu">
       <li><a href="/dashboard">Dashboard</a></li>
@@ -156,44 +156,6 @@
         </ul>
       </li>
 
-      <li class="{{ ($url == 'Documentation') ? 'active' : '' }}">
-        <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i><span class="fa arrow"></span> Documentations</a>
-        <ul class="nav nav-second-level">
-          @foreach($branches as $branch)
-          <li class="{{ request()->route('branch') == $branch ? 'active' : '' }}">
-            <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i><span class="fa arrow"></span>
-              {{ ucfirst($branch)}}
-            </a>
-            <ul class="nav nav-second-level">
-              @foreach($folders[$branch] as $folder)
-              <li>
-                <a href="#" onclick="window.location.href='/documentations/{{$branch}}/{{$folder->folder}}/list'" class="{{ (request()->route(' branch')==$branch && request()->route('folder') == $folder->folder) ?
-                  'active' : '' }} ml-4 
-                  {{ request()->route('folder') == $folder->folder ? 'active' : '' }}
-                  ">
-                  <span class="fa arrow"></span>
-                  {{ $folder->folder }}
-                </a>
-
-                <ul class="nav nav-second-level ml-2 {{ request()->route('folder') == $folder->folder ? 'in' : '' }}">
-                  @foreach($folderwithfiles[$branch][$folder->folder] as $f)
-                  <li>
-                    <a href="/documentation/{{$branch}}/{{$f->id}}" class=" ml-4"><span>
-                        {{ $f->title }}
-                      </span>
-                    </a>
-                  </li>
-                  @endforeach
-                </ul>
-
-
-              </li>
-              @endforeach
-            </ul>
-          </li>
-          @endforeach
-        </ul>
-      </li>
       <li class="{{ ($url == 'UserSubscriptions' || $url == 'SubscriptionsHistory') ? 'active' : '' }}">
         <a href="#"><i class="fa fa-bar-chart-o fa-fw"></i><span class="fa arrow"></span> Subscriptions</a>
         <ul class="nav nav-second-level">
@@ -218,11 +180,11 @@
   </div>
 </div>
 
-<script type="text/javascript">
-  $(document).on('click', '.navbar-toggle', function () {
-    $(".hamburger").toggleClass("is-active");
-    $('body').toggleClass('side-active')
-    $('#adminTable').css('width', '100%');
-    $(".masterAssayTable").DataTable().ajax.reload();
-  });
-</script>
+{{--<script type="text/javascript">--}}
+{{--  $(document).on('click', '.navbar-toggle', function () {--}}
+{{--    $(".hamburger").toggleClass("is-active");--}}
+{{--    $('body').toggleClass('side-active')--}}
+{{--    $('#adminTable').css('width', '100%');--}}
+{{--    $(".masterAssayTable").DataTable().ajax.reload();--}}
+{{--  });--}}
+{{--</script>--}}

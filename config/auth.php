@@ -2,7 +2,7 @@
 
 return [
 
-	/*
+    /*
     |--------------------------------------------------------------------------
     | Authentication Defaults
     |--------------------------------------------------------------------------
@@ -13,12 +13,14 @@ return [
     |
     */
 
-	'defaults' => [
-		'guard' => 'web',
-		'passwords' => 'admins',
-	],
+    'defaults' => [
+        'guard' => 'web',
+        'passwords' => 'users',
 
-	/*
+//rk11		'passwords' => 'admins',
+    ],
+
+    /*
     |--------------------------------------------------------------------------
     | Authentication Guards
     |--------------------------------------------------------------------------
@@ -35,18 +37,19 @@ return [
     |
     */
 
-	'guards' => [
-		'web' => [
-			'driver' => 'session',
-			'provider' => 'admins',
-		],
-		'api' => [
-			'driver' => 'passport',
-			'provider' => 'users',
-		],
-	],
+    'guards' => [
+        'web' => [
+            'driver' => 'session',
+            'provider' => 'users',
 
-	/*
+        ],
+        'api' => [
+            'driver' => 'passport',
+            'provider' => 'users',
+        ],
+    ],
+
+    /*
     |--------------------------------------------------------------------------
     | User Providers
     |--------------------------------------------------------------------------
@@ -63,24 +66,24 @@ return [
     |
     */
 
-	'providers' => [
-		'users' => [
-			'driver' => 'eloquent',
-			'model' => App\Models\User::class,
-		],
+    'providers' => [
+        'users' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\User::class,
+        ],
 
-		'admins' => [
-			'driver' => 'eloquent',
-			'model' => App\Models\Admin::class,
-		],
+//rk11		'admins' => [
+//rk11			'driver' => 'eloquent',
+//rk11			'model' => App\Models\Admin::class,
+//rk11		],
 
-		// 'users' => [
-		//     'driver' => 'database',
-		//     'table' => 'users',
-		// ],
-	],
+        // 'users' => [
+        //     'driver' => 'database',
+        //     'table' => 'users',
+        // ],
+    ],
 
-	/*
+    /*
     |--------------------------------------------------------------------------
     | Resetting Passwords
     |--------------------------------------------------------------------------
@@ -95,23 +98,23 @@ return [
     |
     */
 
-	'passwords' => [
-		'users' => [
-			'provider' => 'users',
-			'table' => 'password_resets',
-			'expire' => 60,
-			'throttle' => 60,
-		],
+    'passwords' => [
+        'users' => [
+            'provider' => 'users',
+            'table' => 'password_resets',
+            'expire' => 60,
+            'throttle' => 60,
+        ],
 
-		'admins' => [
-			'provider' => 'admins',
-			'table' => 'password_resets',
-			'expire' => 60,
-			'throttle' => 60,
-		],
-	],
+//rk11		'admins' => [
+//rk11			'provider' => 'admins',
+//rk11			'table' => 'password_resets',
+//rk11			'expire' => 60,
+//rk11			'throttle' => 60,
+//rk11		],
+    ],
 
-	/*
+    /*
     |--------------------------------------------------------------------------
     | Password Confirmation Timeout
     |--------------------------------------------------------------------------
@@ -122,6 +125,6 @@ return [
     |
     */
 
-	'password_timeout' => 10800,
+    'password_timeout' => 10800,
 
 ];
