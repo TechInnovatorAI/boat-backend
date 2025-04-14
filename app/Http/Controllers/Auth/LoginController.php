@@ -48,7 +48,7 @@ class LoginController extends Controller
 
     public function showUserSignin()
     {
-        return view('authUser.signin');
+        return view('auth.signin');
     }
 
     public function login(Request $request)
@@ -60,6 +60,7 @@ class LoginController extends Controller
 
         if (Auth::attempt($validated)) {
             $request->session()->regenerate();
+
             // Retrieve current_team_id from database
             $currentTeam = Auth()->user()->current_team_id;
 
@@ -86,6 +87,13 @@ class LoginController extends Controller
             // To check the cache for this user's permissions within the team
             $userPermissionsCache = Cache::store('redis')->get('spatie.permission.cache.' . $currentTeam . '.' . $user->id);
             //   dd($userPermissionsCache);
+
+            // redirect User depending if an admin user or customer
+            if ($user->currentTeam && $user->currentTeam->name === 'Administration') {
+                return redirect('/dashboard');
+            }
+
+            return redirect('/user/dashboard');
 
             return redirect()->route('dashboard');
         }

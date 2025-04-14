@@ -8,11 +8,11 @@
 </head>
 <header>
     @php $url = request()->route()->getAction('as'); @endphp
-    <x-admin-topnav :url="$url"></x-admin-topnav>
+    <x-user-topnav :url="$url"></x-user-topnav>
 </header>
 <body>
 <div class="flex" id="wrapper">
-    <x-admin-sidebar :url="$url"></x-admin-sidebar>
+    <x-user-sidebar :url="$url"></x-user-sidebar>
 
     <div id="body" class="w-full h-screen overflow-y-auto bg-white">
         <main class=container>

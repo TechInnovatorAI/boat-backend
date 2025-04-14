@@ -51,6 +51,6 @@ class DashboardController extends Controller
         $user['user_subscriptions_count'] = UserSubscriptions::count();
         $user['subscriptions_history_count'] = SubscriptionsHistory::count();
 
-        return view('dashboard.index', $user);
+        return view('admin.dashboard.index', $user);
     }
 }

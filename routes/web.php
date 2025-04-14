@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\UserYachtController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\ActionLogController;
 use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\AppController;
@@ -29,6 +33,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegionController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\Requirements\RegulationController;
+use App\Http\Controllers\Requirements\RequirementCategoryController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\ResultMasterAssayController;
 use App\Http\Controllers\RoleController;
@@ -39,32 +44,39 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\UnitConversionController;
-use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserRegulationController;
+use App\Http\Controllers\UserRequirementController;
 use App\Http\Controllers\UserSubscriptionsController;
-use App\Http\Middleware\Admin;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\User\UserDashboardController;
 
+
+#region Guest
 Route::get('/', function () {
     return view('public.home');
 });
+
 Route::controller(ConsentNoAuthController::class)->group(function () {
     Route::get('/terms', 'index')->name('public.terms');
 });
+
 // Test Admin Middleware
 Route::get('/1', function () {
     return view('teamAdmin.index');
 });
+
 Route::middleware(['guest'])->controller(LoginController::class)->prefix('user')->group(function () {
-    Route::get('signin', 'showUserSignin')->name('authUser.signin');
-    Route::post('signin', 'Login')->name('authUser.login');
+    Route::get('signin', 'showUserSignin')->name('auth.signin');
+    Route::post('signin', 'Login')->name('auth.login');
 });
 
 Route::redirect('/signin', '/dashboard');
 Route::get('/login/forgotPassword', function () {
     return view('/auth/forgotPassword');
 });
+#endregion // guest
+
 #region Roles
 Route::resource('roles', RoleController::class);
 Route::get('teams/{id}/role/create/', [RoleController::class, 'create'])->name('teams.roles.create');
@@ -80,27 +92,36 @@ Route::resource('permissions', PermissionController::class);
 Route::get('permissions/{permissionId}/delete', [PermissionController::class, 'destroy']);
 Route::get('permissions/{permissionId}', [PermissionController::class, 'show']);
 #endregion
+
 #region Teams
 // Route::resource('teams', TeamController::class);
 Route::get('teams/', [TeamController::class, 'index']);
 Route::get('teams/{teamId}/delete', [TeamController::class, 'destroy']);
-Route::get('teams/{teamId}', [TeamController::class, 'show']);
+Route::get('teams/{id}', [TeamController::class, 'show']);
 Route::get('teams/{teamId}/add-roles', [RoleController::class, 'create']);
+Route::get('teams/{id}/edit', [TeamController::class, 'edit']);
+
+#endregion
+
+#region Teams Switcher
+Route::middleware(['auth'])->group(function () {
+    Route::get('/switch-team/{team}', SwitchTeamController::class)->name('switch.team');
+});
 #endregion
 
 #region Users
-// Create
+// User Create
 Route::group(['middleware' => ['can:Create user']], function () {
     Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
 });
 
-// Users - Show
-Route::middleware(['can:View users '])->group(function () {
+// User Show
+Route::middleware(['can:View user'])->group(function () {
     Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
 });
-// User - Edit
+// User Edit
 Route::group(['middleware' => ['can:Edit user']], function () {
     Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
     Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
@@ -118,25 +139,24 @@ Route::group(['middleware' => ['can:Delete user']], function () {
 });
 #endregion
 
+#region Password Reset
 // Reset Password
 Route::get('/app/reset-password', [AuthController::class, 'appResetPassword']);
 Route::post('/app/store-password/', [AuthController::class, 'appStorePassword']);
 Route::get('/app/verify', [AuthController::class, 'verify']);
+#endregion
 
-// User Dashboard
-
+#region User Dashboard
 Route::controller(UserDashboardController::class)->group(function () {
     Route::get('/user/dashboard', 'index')->name("user.dashboard.index");
 });
+#endregion
 
-// Role Switcher
-Route::middleware(['auth'])->group(function () {
-    Route::get('/switch-team/{team}', SwitchTeamController::class)->name('switch.team');
-});
-
-// Dashboard Routes
+#region Admin Dashboard
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+#endregion
 
+#region App Status & Data
 // App Status Routes
 Route::get('/app-status', [AppController::class, 'getAppConfiguration'])->name('AppStatus');
 Route::post('/app-status', [AppController::class, 'setAppStatus'])->name('AppStatusSet');
@@ -156,6 +176,26 @@ Route::any('/reports', [ReportsController::class, 'index'])->name('reports');
 // DB Routes
 Route::any('/database-tables', [DatabaseController::class, 'index'])->name('DatabaseTables');
 
+// Documentations
+Route::get('/documentations/{branch}/{folder}/list', [DocumentationController::class, 'index'])->name('Documentation List');
+Route::get('/documentation/{branch}/{id}', [DocumentationController::class, 'view'])->name('Documentation');
+
+// Themes Routes
+Route::get('/themes/list', [ThemeController::class, 'index'])->name('ThemesList');
+
+// Themes Routes
+Route::get('/images/list', [ImageController::class, 'index'])->name('ImagesList');
+#endregion // App Status & Data
+
+#region Medical
+Route::get('/diagnoses-illness/list', [DiagnosesIllnessController::class, 'index'])->name('DiagnosesIllnessList');
+Route::any('/diagnoses-illness/manage/{diagnosesIllnessId}', [DiagnosesIllnessController::class, 'manage'])->name('DiagnosesIllnessManage');
+Route::any('/diagnoses-illness/update/{id}', [DiagnosesIllnessController::class, 'update'])->name('DiagnosesIllnessUpdate');
+Route::get('/diagnoses-illness/add', [DiagnosesIllnessController::class, 'store'])->name('DiagnosesIllnessAdd');
+Route::post('/diagnoses-illness/store', [DiagnosesIllnessController::class, 'store'])->name('DiagnosesIllnessStore');
+##endregion
+
+##region Products - Diagnostic
 // Brand Routes
 Route::get('/brands/list', [BrandController::class, 'index'])->name('BrandList');
 Route::post('/brand/store', [BrandController::class, 'store'])->name('BrandStore');
@@ -170,15 +210,7 @@ Route::any('/company/manage/{companyId}', [CompanyController::class, 'manage'])-
 Route::get('/company/approve/{companyId}', [CompanyController::class, 'approve']);
 Route::get('/company/unapprove/{companyId}', [CompanyController::class, 'unapprove']);
 
-#region Medical Conditions
-Route::get('/diagnoses-illness/list', [DiagnosesIllnessController::class, 'index'])->name('DiagnosesIllnessList');
-Route::any('/diagnoses-illness/manage/{diagnosesIllnessId}', [DiagnosesIllnessController::class, 'manage'])->name('DiagnosesIllnessManage');
-Route::any('/diagnoses-illness/update/{id}', [DiagnosesIllnessController::class, 'update'])->name('DiagnosesIllnessUpdate');
-Route::get('/diagnoses-illness/add', [DiagnosesIllnessController::class, 'store'])->name('DiagnosesIllnessAdd');
-Route::post('/diagnoses-illness/store', [DiagnosesIllnessController::class, 'store'])->name('DiagnosesIllnessStore');
-##endregion
-
-##region Product Routes
+// Product Routes
 Route::get('/products/list', [ProductController::class, 'index'])->name('ProductList');
 Route::get('/product/approve/{id}', [ProductController::class, 'approve']);
 Route::get('/product/unapprove/{id}', [ProductController::class, 'unapprove']);
@@ -190,7 +222,6 @@ Route::get('/product/preview/{productId}', [ProductController::class, 'preview']
 Route::get('/products-progress', [ProductController::class, 'progress'])->name('ProductProgress');
 Route::get('/products-version-assay', [ProductController::class, 'productVersionAssayList'])->name('ProductVersionAssay');
 Route::post('/product/affiliate/{id}', [ProductController::class, 'affiliate']);
-##endregion
 
 // Product Category Routes
 Route::get('/product-categories/list', [ProductCategoryController::class, 'index'])->name('ProductCategoryList');
@@ -199,7 +230,44 @@ Route::any('/product-category/manage/{productCategoryId}', [ProductCategoryContr
 Route::get('/product-category/approve/{productCategoryId}', [ProductCategoryController::class, 'approve'])->name('ProductCategoryApprove');
 Route::get('/product-category/unapprove/{productCategoryId}', [ProductCategoryController::class, 'unapprove'])->name('ProductCategoryUnapprove');
 
-// Regulations
+// Product Document Routes
+Route::get('/documents/list/{productId}', [DocumentController::class, 'index'])->name('DocumentList');
+Route::any('/document/store/{productId}', [DocumentController::class, 'store'])->name('DocumentStore');
+Route::get('/document/delete/{documentId}/{productId}', [DocumentController::class, 'delete'])->name('DocumentDelete');
+Route::get('/document/download/{documentId}', [DocumentController::class, 'download'])->name('DocumentDownload');
+
+// MasterAssay Routes
+Route::middleware(['auth'])->controller(MasterAssayController::class)->prefix('master-assay')->group(function () {
+    Route::get('/list', 'index')->name('MasterAssayList');
+    Route::get('/add', 'store')->name('MasterAssayAdd');
+    Route::post('/store', 'store')->name('MasterAssayStore');
+    Route::get('/manage/{id}', 'manage')->name('MasterAssayManage');
+    Route::any('/update/{id}', 'update')->name('MasterAssayUpdate');
+    Route::get('/approve/{id}', 'approve')->name('MasterAssayApprove');
+    Route::get('/unapprove/{id}', 'unapprove')->name('MasterAssayUnpprove');
+});
+
+// AssayTemplate Routes
+Route::get('/assay-templates/list/{productId}', [AssayTemplateController::class, 'index'])->name('AssayTemplateList');
+Route::any('/assay-template/store/{productId}', [AssayTemplateController::class, 'store'])->name('AssayTemplateStore');
+Route::any('/assay-template/column/store/{templateId}', [AssayTemplateController::class, 'columnStore'])->name('AssayTemplateColumnStore');
+Route::any('/assay-template/row-reorder/{productId}', [AssayTemplateController::class, 'rowReorder'])->name('AssayTemplateRowReorder');
+Route::post('/assay-template/check', [AssayTemplateController::class, 'check'])->name('AssayTemplateCheck');
+Route::get('/assay-template/delete/{templateId}', [AssayTemplateController::class, 'delete'])->name('AssayTemplateDelete');
+Route::any('/assay-template/manage/{templateId}', [AssayTemplateController::class, 'manage'])->name('AssayTemplateManage');
+Route::get('/assay-template/column/delete/{templateId}', [AssayTemplateController::class, 'columnDelete'])->name('AssayTemplateColumnDelete');
+##endregion // Products - Diagnostic
+
+#region Requirement Categories
+Route::group(['middleware' => 'auth', 'prefix' => 'requirements'], function () {
+    // Regulations
+    Route::get('/', [RequirementCategoryController::class, 'index'])->name('requirement.category.index');
+    Route::get('/create', [RequirementCategoryController::class, 'create'])->name('requirementCategory.create');
+    Route::get('/{id}', [RequirementCategoryController::class, 'show'])->name('requirementCategory.show');
+    Route::post('', [RequirementCategoryController::class, 'store'])->name('requirementCategory.store');
+});
+
+#region Regulations
 Route::group(['middleware' => 'auth', 'prefix' => 'regulations'], function () {
     // Regulations
     Route::get('/', [RegulationController::class, 'index'])->name('regulations.index');
@@ -210,32 +278,14 @@ Route::group(['middleware' => 'auth', 'prefix' => 'regulations'], function () {
     Route::post('/{id}', [ClauseController::class, 'store'])->name('clause.store');
     Route::get('/{id}/clause/create', [ClauseController::class, 'create'])->name('clauses.create');
     Route::get('/clauses/{id}', [ClauseController::class, 'show'])->name('clauses.show');
-
     // Regulation Sections
 //    Route::get('/{id}/section/create', [RegulationStructureController::class, 'create'])->name('clauses.create');
 });
+#endregion Regulations
+#endregion Requirements
 
-// Route::resource('regulations', RegulationController::class);
-
-
-// Document Routes
-Route::get('/documents/list/{productId}', [DocumentController::class, 'index'])->name('DocumentList');
-Route::any('/document/store/{productId}', [DocumentController::class, 'store'])->name('DocumentStore');
-Route::get('/document/delete/{documentId}/{productId}', [DocumentController::class, 'delete'])->name('DocumentDelete');
-Route::get('/document/download/{documentId}', [DocumentController::class, 'download'])->name('DocumentDownload');
-
-// AssayTemplate Routes
-Route::get('/assay-templates/list/{productId}', [AssayTemplateController::class, 'index'])->name('AssayTemplateList');
-Route::any('/assay-template/store/{productId}', [AssayTemplateController::class, 'store'])->name('AssayTemplateStore');
-Route::any('/assay-template/column/store/{templateId}', [AssayTemplateController::class, 'columnStore'])->name('AssayTemplateColumnStore');
-Route::any('/assay-template/row-reorder/{productId}', [AssayTemplateController::class, 'rowReorder'])->name('AssayTemplateRowReorder');
-Route::post('/assay-template/check', [AssayTemplateController::class, 'check'])->name('AssayTemplateCheck');
-Route::get('/assay-template/delete/{templateId}', [AssayTemplateController::class, 'delete'])->name('AssayTemplateDelete');
-
-Route::any('/assay-template/manage/{templateId}', [AssayTemplateController::class, 'manage'])->name('AssayTemplateManage');
-Route::get('/assay-template/column/delete/{templateId}', [AssayTemplateController::class, 'columnDelete'])->name('AssayTemplateColumnDelete');
-
-// Unit Routes
+#region UOM Routes
+// Unit routes
 Route::get('/units/list', [UnitController::class, 'index'])->name('UnitList');
 Route::post('/unit/store', [UnitController::class, 'store'])->name('UnitStore');
 Route::any('/unit/manage/{unitId}', [UnitController::class, 'manage'])->name('UnitManage');
@@ -249,15 +299,18 @@ Route::post('/unit-conversions/store', [UnitConversionController::class, 'store'
 Route::any('/unit-conversions/manage/{unitId}', [UnitConversionController::class, 'manage'])->name('UnitConversionManage');
 Route::get('/unit-conversions/approve/{unitId}', [UnitConversionController::class, 'approve'])->name('UnitConversionApprove');
 Route::get('/unit-conversions/unapprove/{unitId}', [UnitConversionController::class, 'unapprove'])->name('UnitConversionUnapprove');
+#endregion
 
-// Consents
+#region Consent
 Route::get('/consent/list', [ConsentController::class, 'getConsentList'])->name('ConsentList');
 Route::any('/consent/store', [ConsentController::class, 'storeConsent'])->name('ConsentStore');
 Route::any('/consent/update/{consentId}', [ConsentController::class, 'updateConsent'])->name('ConsentUpdate');
 Route::any('/consent/approve/{consentId}', [ConsentController::class, 'approveConsent'])->name('ConsentApprove');
 Route::any('/consent/release/{consentId}', [ConsentController::class, 'releaseConsent'])->name('ConsentRelease');
 Route::any('/consent/view/{consentId}', [ConsentController::class, 'viewConsent'])->name('ConsentView');
+#endregion
 
+#region eCommerce
 // Affiliates
 Route::get('/affiliate/list', [AffiliateController::class, 'index'])->name('AffiliateList');
 Route::any('/affiliate/manage/{affiliateId}', [AffiliateController::class, 'manage'])->name('AffiliateManage');
@@ -269,6 +322,15 @@ Route::get('/affiliate/unapprove/{affiliateId}', [AffiliateController::class, 'u
 Route::get('/product-affiliates/list/{productId}', [ProductAffiliateController::class, 'index'])->name('ProductAffiliateList');
 Route::get('/product-affiliates/delete/{affiliateId}/{productId}', [ProductAffiliateController::class, 'delete'])->name('ProductAffiliateDelete');
 
+// Subscriptions History Routes
+Route::get('/subscriptions-history/list', [SubscriptionsHistoryController::class, 'index'])->name('SubscriptionsHistory');
+
+// User Subscriptions Routes
+Route::get('/user-subscriptions/list', [UserSubscriptionsController::class, 'index'])->name('UserSubscriptions');
+Route::get('/user-subscriptions/{id}', [UserSubscriptionsController::class, 'manage'])->name('UserSubscriptionsManage');
+#endregion
+
+#region Master Data
 // Country Routes
 Route::get('/country/list', [CountryController::class, 'index'])->name('CountryList');
 
@@ -292,43 +354,49 @@ Route::post('/language-text/store', [LanguageTextController::class, 'store'])->n
 Route::get('/language-text/manage/{lgId}', [LanguageTextController::class, 'manage'])->name('LanguageTextManage');
 Route::any('/language-text/update/{lgId}', [LanguageTextController::class, 'update'])->name('LanguageTextUpdate');
 Route::get('/language-text/delete/{lgId}', [LanguageTextController::class, 'destroy']);
+#endregion
 
-// MasterAssay Routes
-Route::middleware(['auth'])->controller(MasterAssayController::class)->prefix('master-assay')->group(function () {
-    Route::get('/list', 'index')->name('MasterAssayList');
-    Route::get('/add', 'store')->name('MasterAssayAdd');
-    Route::post('/store', 'store')->name('MasterAssayStore');
-    Route::get('/manage/{id}', 'manage')->name('MasterAssayManage');
-    Route::any('/update/{id}', 'update')->name('MasterAssayUpdate');
-    Route::get('/approve/{id}', 'approve')->name('MasterAssayApprove');
-    Route::get('/unapprove/{id}', 'unapprove')->name('MasterAssayUnpprove');
-});
-
-
-// Results Routes
+#region Results
 Route::get('/results/list', [ResultController::class, 'index'])->name('ResultList');
 Route::get('/results/view/{id}', [ResultController::class, 'view']);
 
 // Result Master Assay Routes
 Route::get('/results-master-assay/list', [ResultMasterAssayController::class, 'index'])->name('ResultMasterAssayList');
 Route::get('/results-master-assay/view/{id}', [ResultMasterAssayController::class, 'view']);
+#endregion // Results
 
-// Documentations
-Route::get('/documentations/{branch}/{folder}/list', [DocumentationController::class, 'index'])->name('Documentation List');
-Route::get('/documentation/{branch}/{id}', [DocumentationController::class, 'view'])->name('Documentation');
-
-// Subscriptions History Routes
-Route::get('/subscriptions-history/list', [SubscriptionsHistoryController::class, 'index'])->name('SubscriptionsHistory');
-
-// User Subscriptions Routes
-Route::get('/user-subscriptions/list', [UserSubscriptionsController::class, 'index'])->name('UserSubscriptions');
-Route::get('/user-subscriptions/{id}', [UserSubscriptionsController::class, 'manage'])->name('UserSubscriptionsManage');
-
-// Themes Routes
-Route::get('/themes/list', [ThemeController::class, 'index'])->name('ThemesList');
-
-// Themes Routes
-Route::get('/images/list', [ImageController::class, 'index'])->name('ImagesList');
-
+#region Auth Routes (including logout)
 Auth::routes();
+#endregion
+
+#region Customers
+#region Profile
+Route::get('/profile', [ProfileController::class, 'show'])->name('user.profile.show');
+Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('user.profile.edit');
+Route::put('/profile/edit', [ProfileController::class, 'update'])->name('user.profile.update');
+#endregion
+
+#region Requirements
+Route::get('/user/requirements', [UserRequirementController::class, 'index'])->name('user.requirement.index');
+Route::get('/user/requirements/{id}', [UserRequirementController::class, 'show'])->name('user.requirement.show');
+Route::get('user/requirement/create/', [UserRequirementController::class, 'create'])->name('user.requirement.create');
+Route::post('user/requirement/create/', [UserRequirementController::class, 'store'])->name('user.requirement.store');
+Route::get('/user/requirements/edit', [UserRequirementController::class, 'edit'])->name('user.profile.edit');
+Route::put('/user/requirements/edit', [UserRequirementController::class, 'update'])->name('user.profile.update');
+
+#region Regulations Select
+Route::get('/user/regulations', [UserRegulationController::class, 'index'])->name('user.regulation.index');
+Route::get('/user/regulations/{id}', [UserRegulationController::class, 'show'])->name('user.regulation.show');
+Route::get('/user/regulations/{id}/edit', [UserRegulationController::class, 'edit'])->name('user.regulation.edit');
+Route::put('/user/regulations/{id}/edit', [UserRegulationController::class, 'update'])->name('user.regulation.update');
+#endregion
+
+#region Yacht
+Route::get('/user/yacht', [UserYachtController::class, 'index'])->name('user.yacht.index');
+Route::get('/user/yacht/create/', [UserYachtController::class, 'create'])->name('user.yacht.create');
+Route::post('/user/yacht/create/', [UserYachtController::class, 'store'])->name('user.yacht.store');
+Route::get('/user/yacht/{id}', [UserYachtController::class, 'show'])->name('user.yacht.show');
+Route::get('/user/yacht/{id}/edit', [UserYachtController::class, 'edit'])->name('user.yacht.edit');
+Route::put('/user/yacht/{id}/edit', [UserYachtController::class, 'update'])->name('user.yacht.update');
+
 #endregion

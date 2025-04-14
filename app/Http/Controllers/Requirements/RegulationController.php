@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Requirements;
 
+use App\Models\Clause;
+use App\Models\ClauseText;
 use App\Models\Country;
 use App\Models\Language;
 use App\Models\Regulation;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Spatie\Permission\Models\Role;
 use function App\Http\Controllers\redirect;
 
 
@@ -20,22 +23,42 @@ class RegulationController extends Controller
     {
         $regulations = Regulation::orderBy('country_id', 'asc')->paginate(10);
 
-        return view('regulations.index', ["regulations" => $regulations]);
+        return view('admin.requirement.regulation.index', [
+            'regulations' => $regulations
+        ]);
     }
 
     public function show($id)
     {
+
+        $languageId = 1; // English language
+
         $regulation = Regulation::findOrFail($id);
-        return view('regulations.show', ["regulation" => $regulation]);
+        $clauses = Clause::where('regulation_id', $id)->get();
+        $clauseTexts = [];
+
+        foreach ($clauses as $clause) {
+            $clauseTexts[$clause->id] = ClauseText::where('clause_id', $clause->id)
+                ->where('language_id', $languageId)
+                ->get();
+        };
+
+        return view('admin.requirement.regulation.show', [
+            'regulation' => $regulation,
+            'clauses' => $clauses,
+            'clauseTexts' => $clauseTexts,
+        ]);
     }
 
     public function create()
     {
         $countries = Country::all();
         $languages = Language::all();
-        return view('regulations.create')->with(['languages' => $languages, 'countries' => $countries]);
-        //       return view('regulations.create')->with('languages', $languages);
 
+        return view('admin.requirement.regulation.create', [
+            'languages' => $languages,
+            'countries' => $countries
+        ]);
     }
 
     public function store(Request $request)
@@ -55,6 +78,6 @@ class RegulationController extends Controller
 
         Regulation::create($validated);
 
-        return redirect()->route('regulations.index');
+        return redirect()->route('admin.regulations.index');
     }
 }

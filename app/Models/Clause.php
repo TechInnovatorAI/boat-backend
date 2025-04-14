@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use \Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Clause extends Model
 {
@@ -19,15 +21,22 @@ class Clause extends Model
 
     public function regulation()
     {
-        return $this->belongsTo(Regulation::class);
+        return $this->belongsTo(Regulation::class, 'regulation_id', 'id');
     }
 
-    public function clausesText()
+    public function clauseTexts(): HasMany
     {
-        return $this->hasMany(ClauseTexts::class, 'clause_id', 'id');
+        return $this->hasMany(ClauseText::class);
+    }
 
-        return $this->belongsTo(Regulation::class);
+    public function clauseText()
+    {
+        return $this->hasOne(ClauseText::class);
+    }
 
+    public function requirements(): MorphMany
+    {
+        return $this->morphMany(Requirement::class, 'requirementable');
     }
 }
 

@@ -23,6 +23,7 @@ class ModelHasPermissions extends Seeder
         $deleteUserPermission = Permission::where('name', 'Delete user')->first();
         $assignPermissionsToRolePermission = Permission::where('name', 'Assign permissions to role')->first();
         $manageRequirementsPermission = Permission::where('name', 'Manage requirements')->first();
+        $ownerPermission = Permission::where('name', 'Owner Permissions')->first();
 
         // Fetch teams dynamically to avoid foreign key errors
         $administrationTeam = Team::where('name', 'Administration')->first();
@@ -63,6 +64,18 @@ class ModelHasPermissions extends Seeder
                     'model_type' => 'App\Models\User',
                     'model_id' => 3, // admin@gmail.com
                     'team_id' => $administrationTeam->id, // Administration
+                ],
+                [
+                    'role_id' => $ownerPermission->id, // Customer Service
+                    'model_type' => 'App\Models\User',
+                    'model_id' => 3, // admin@gmail.com
+                    'team_id' => $llanreathTeam->id, // Llanreath
+                ],
+                [
+                    'role_id' => $ownerPermission->id, // Customer Service
+                    'model_type' => 'App\Models\User',
+                    'model_id' => 1, // user1@gmail.com
+                    'team_id' => $llanreathTeam->id, // Llanreath
                 ],
             ];
 

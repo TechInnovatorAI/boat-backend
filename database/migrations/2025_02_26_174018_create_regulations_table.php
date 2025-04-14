@@ -15,18 +15,18 @@ return new class extends Migration {
         Schema::create('regulations', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->foreignId('requirement_category_id')->constrained('requirement_categories')->onDelete('cascade');
+            $table->foreignId('language_id')->constrained()->onDelete('cascade');
+            $table->foreignId('country_id')->constrained()->onDelete('cascade');
+            $table->foreignId('company_id')->constrained()->onDelete('cascade');
+
             $table->string('reference');
             $table->string('title');
-            $table->string('regulator_id');
-            $table->string('language_id');
-            $table->string('country_id');
-            $table->string('company_id');
             $table->string('version');
             $table->string('issue_date');
             $table->string('deprecate_date')->nullable()->default(null);
             $table->boolean('current')->default(true);
             $table->text('url');
-
         });
 
         DB::statement('SET FOREIGN_KEY_CHECKS = 1');

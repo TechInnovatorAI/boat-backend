@@ -20,7 +20,7 @@ class UserTableSeeder extends Seeder
         $users = [
             [
                 'email' => 'user1@gmail.com',
-                'password' => '$2y$10$t47H.zGHxZA18JBZoZrWhOy9hz2ElVUikZrZDdW.2MLuV.VBA8O8.',
+                'password' => bcrypt('user1'),
                 'current_team_id' => 2,
                 'first_name' => 'Sergii',
                 'last_name' => 'Kalinchuk',
@@ -34,7 +34,7 @@ class UserTableSeeder extends Seeder
             ],
             [
                 'email' => 'user2@gmail.com',
-                'password' => '$2y$10$t47H.zGHxZA18JBZoZrWhOy9hz2ElVUikZrZDdW.2MLuV.VBA8O8.',
+                'password' => bcrypt('user2'),
                 'current_team_id' => 2,
                 'first_name' => 'Ashish',
                 'last_name' => 'Choudhary',
@@ -47,10 +47,10 @@ class UserTableSeeder extends Seeder
                 'language_id' => 2
             ],
             [
-             
+
                 'email' => 'admin@gmail.com',
                 'current_team_id' => 1,
-                'password' => '$2y$10$t47H.zGHxZA18JBZoZrWhOy9hz2ElVUikZrZDdW.2MLuV.VBA8O8.',
+                'password' => bcrypt('admin'),
                 'first_name' => 'Johnny',
                 'last_name' => 'Vaibhav',
                 'dob' => '1994/08/30',

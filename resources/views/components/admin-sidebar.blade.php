@@ -28,7 +28,7 @@
                 <details class="block p-2 rounded-md border border-gray-300 shadow-md">
                     <summary class="text-gray-800">Requirements</summary>
                     <ul class="nav-second-level">
-                        <li><a href="" class="">&#8226; Requirements</a></li>
+                        <li><a href={{ route('requirement.category.index') }} class="">&#8226; Requirements</a></li>
                         <li><a href={{ route('regulations.index') }} class="">&#8226; Regulations</a></li>
                     </ul>
                 </details>

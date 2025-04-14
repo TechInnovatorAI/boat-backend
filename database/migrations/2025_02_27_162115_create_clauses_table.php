@@ -12,10 +12,10 @@ return new class extends Migration {
     {
         Schema::create('clauses', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('regulation_id');
+            $table->foreignId('regulation_id')->constrained('regulations')->onDelete('cascade');
             $table->string('clause_ref');
             $table->integer('sort_order');
-            $table->foreignId('document_structure_id');
+            $table->foreignId('document_structure_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

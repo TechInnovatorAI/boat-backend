@@ -5,15 +5,15 @@
         </div>
         <div class="flex items-center">
             <nav class="flex gap-2 align-middle ">
-                <a class="a-white" href="{{ route('authUser.signin') }}">In-Shore</a>
+                <a class="a-white" href="{{ route('auth.signin') }}">In-Shore</a>
                 <a class="a-white">|</a>
-                <a class="a-white" href="{{ route('authUser.signin') }}">Near-Shore</a>
+                <a class="a-white" href="{{ route('auth.signin') }}">Near-Shore</a>
                 <a class="a-white">|</a>
-                <a class="a-white" href="{{ route('authUser.signin') }}">Off-shore</a>
+                <a class="a-white" href="{{ route('auth.signin') }}">Off-shore</a>
             </nav>
         </div>
         <div class="flex items-center">
-            <a href="{{ route('authUser.signin') }}">
+            <a href="{{ route('auth.signin') }}">
                 <button class="btn-yt">SignIn</button>
             </a>
         </div>
