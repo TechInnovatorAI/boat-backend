@@ -10,9 +10,14 @@ class Yacht extends Model
         'user_id',
         'name',
         'yacht_model_id',
+        'country_id',
         'build_date',
     ];
 
+    protected $casts = [
+        'build_date' => 'date',
+    ];
+    
     /**
      * Owner of the yacht
      */
@@ -30,8 +35,8 @@ class Yacht extends Model
     }
 
     // Define the relationship with the Country model
-    public function countryOfOrigin()
+    public function country()
     {
-        return $this->belongsTo(Country::class, 'country_of_origin_id');
+        return $this->belongsTo(Country::class);
     }
 }

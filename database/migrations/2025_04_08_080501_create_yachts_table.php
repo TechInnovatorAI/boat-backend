@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->string('name', 255)->nullable(); // user defined boat name
             $table->foreignId('yacht_model_id')->nullable()->constrained()->onDelete('set null');
             $table->date('build_date')->nullable();
-            $table->foreignId('country_of_origin_id')->nullable()->constrained('countries')->onDelete('set null');
+            $table->foreignId('country_id')->nullable()->constrained('countries')->onDelete('set null');
         });
     }
 

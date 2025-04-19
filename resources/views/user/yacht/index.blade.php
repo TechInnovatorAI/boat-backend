@@ -1,47 +1,68 @@
 <x-user-layout>
-    <!-- page title -->
-    <section id="">
+    <div class="py-10 px-6 max-w-6xl mx-auto bg-white rounded-2xl shadow-xl">
 
-        <div class="p-6">
-
-            @if (session('status'))
-                <div class="text-green-500">{{ session('status') }}</div>
-            @endif
-
-            <div class="px-2 flex justify-between mt-3 h-8">
-                <h2 class="py-1">My Yachts</h2>
-                <a class="btn-yt1" href="/user/yacht/create/"> show</a>
-                <a class="btn-yt1" href="{{ route('user.yacht.create') }}">Create</a>
+        <!-- Page Title + Actions -->
+        <section class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">My Yachts</h2>
+                @if (session('status'))
+                    <div class="text-sm text-green-600 bg-green-100 rounded px-4 py-2 inline-block">
+                        {{ session('status') }}
+                    </div>
+                @endif
             </div>
-        </div>
-    </section>
+            <div class="space-x-3 mt-4 sm:mt-0">
+                <a href="/user/yacht/create"
+                   class="inline-block px-5 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">
+                    Show
+                </a>
+                <a href="{{ route('user.yacht.create') }}"
+                   class="inline-block px-5 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition">
+                    Create New
+                </a>
+            </div>
+        </section>
 
-    {{-- User Yacht List --}}
-    <section>
-        <div class="mt-5 p-2">
-            <table class="" id="">
-                <thead class="flex-1">
-                <tr>
-                    <th class="thc">Ref</th>
-                    <th class="thl">Requirement</th>
-                    <th class="thc">Status</th>
-                    <th class="thc">Action</th>
-                </tr>
-                </thead>
-                <tbody class="">
-                @foreach($yachts as $yacht)
+        <!-- Yacht List -->
+        <section>
+            <div class="overflow-x-auto rounded-lg shadow-sm border border-gray-200">
+                <table class="min-w-full divide-y divide-gray-200 text-left">
+                    <thead class="bg-gray-50">
                     <tr>
-                        <td colspan="4" class="tdl font-bold">{{ $yacht->name }}</td>
-                        <td colspan="4" class="tdl font-bold">{{ $yacht->name }}</td>
-                        <td colspan="4" class="tdl font-bold">{{ $yacht->name }}</td>
-                        <td><a class="btn-yt1" href="{{ '/user/yacht/' . $yacht->id }}">View</a></td>
+                        <th class="px-6 py-3 font-semibold text-gray-600 text-left">Name</th>
+                        <th class="px-6 py-3 font-semibold text-gray-600 text-left">Build
+                            Country
+                        </th>
+                        <th class="px-6 py-3 font-semibold text-gray-600 ">Build Year
+                        </th>
+                        <th class="px-6 py-3 font-semibold text-gray-600">Actions</th>
                     </tr>
-                @endforeach
-                </tbody>
-            </table>
-        </div>
-    </section>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-100">
+                    @forelse($yachts as $yacht)
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-medium text-gray-800 text-left">{{ $yacht->name }}</td>
+                            <td class="px-6 py-4 text-gray-700 text-left">{{ $yacht->country->name ?? '-' }}</td>
+                            <td class="px-6 py-4 text-gray-700">{{ $yacht->build_date?->format('Y') ?? '-' }}</td>
+                            <td class="px-6 py-4">
+                                <a href="{{ route('user.yacht.show', $yacht->id) }}"
+                                   class="text-blue-600 hover:text-blue-800 font-semibold transition">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="px-6 py-6 text-center text-gray-500">
+                                You don't have any yachts yet.
+                            </td>
+                        </tr>
+                    @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-
-    <input type="hidden" name="_token" id="csrf_id" value="{{ csrf_token() }}">
+        <input type="hidden" name="_token" id="csrf_id" value="{{ csrf_token() }}">
+    </div>
 </x-user-layout>

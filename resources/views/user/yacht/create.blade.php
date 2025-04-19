@@ -21,6 +21,24 @@
                 </div>
             </div>
 
+            <!-- Manufacturer-->
+            <div class="flex mb-2">
+                <div class="form-label">
+                    <label for="name">Manufacturer:</label>
+                </div>
+                <div class="flex-grow">
+                    <input
+                            class="bg-gray-200 border border-gray-400 rounded p-2 w-full"
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="{{ old('name') }}"
+                            placeholder="Enter the yacht's name." required
+                    >
+                </div>
+            </div>
+
+
             <!-- Build Date -->
             <div class="flex mb-2">
                 <div class="form-label">

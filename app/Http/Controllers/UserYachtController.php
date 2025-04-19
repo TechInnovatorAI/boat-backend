@@ -45,7 +45,7 @@ class UserYachtController
             'build_date' => 'required|date',
             'country_id' => 'required|integer|exists:countries,id',
         ], [
-            'country_id.required' => 'Please select a country of build.',
+            'country__of_origin_id.required' => 'Please select a country of build.',
             'build_date.date' => 'Please enter a valid build date.',
         ]);
 
@@ -88,21 +88,22 @@ class UserYachtController
     {
         $userId = auth()->user()->id;
 
-        // Find the yacht and make sure it belongs to the logged-in user
+        // Find yacht validate it belongs to logged-in user
         $yacht = Yacht::where('id', $id)->where('user_id', $userId)->first();
 
         if (!$yacht) {
             abort(403, 'Unauthorized or yacht not found.');
         }
 
+        // Validate form data
         $validated = $request->validate([
             'name' => 'required|string|max:255', // Ensure it's an array
         ]);
 
-        // Update the yacht with the validated data
+        // Update yacht with validated data
         $yacht->update($validated);
 
-        // Redirect to show page or wherever appropriate
+        // Redirect User to show yacht page
         return redirect()
             ->route('user.yacht.show', ['id' => $yacht->id])
             ->with('success', 'Yacht updated successfully!');

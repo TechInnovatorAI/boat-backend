@@ -1,97 +1,56 @@
 <x-user-layout>
+    <div class="py-6 px-8 max-w-5xl mx-auto bg-white rounded-lg shadow-md">
 
-    <div class="py-3 px-4">
         <!-- Breadcrumb -->
-        <div class="py-1">
-            <a href="/user/dashboard">Home</a>
-            <a href="/user/yacht">&#62; My Yachts</a>
-            &#62; {{ $yacht->name }} </a>
-        </div>
-        <!-- Session Status -->
-        <x-auth-session-status class="mb-4" :status="session('status')"/>
-        <!-- Validation Errors -->
-        <x-auth-validation-errors class="mb-4" :errors="$errors"/>
-        <div class="col-md-12 mb-2">
-            <h2 style="display: inline">Yacht {{ $yacht->name }}</h2>
-        </div>
+        <nav class="text-sm text-gray-500 mb-4 space-x-1">
+            <a href="/user/dashboard" class="hover:underline">Home</a>
+            <span>&gt;</span>
+            <a href="/user/yacht" class="hover:underline">My Yachts</a>
+            <span>&gt;</span>
+            <span class="text-gray-700">{{ $yacht->name }}</span>
+        </nav>
 
-        <!-- Buttons -->
-        <div class="space-x-4 mb-2">
-            <a class="btn-yt" href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}">Edit</a>
-            <a class="btn-yt" href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}">Delete</a>
-        </div>
-        <hr class="mb-5">
-        <div class="ml-2">
-        </div>
-        <!-- User Status -->
-        <div class="flex">
-            <label class="mr-2 w-36">Status &#58;</label>
-            <p class="">{{isset($user->user_status) ? ($user->user_status ? 'Active' : 'Inactive') : ''}}</p>
-        </div>
-        <!-- User Name -->
-        <div class="flex">
-            <label class="mr-2 w-36">Name &#58;</label>
-            <div class="flex space-x-1">
-                <p class="">{{isset($user->title) ? $user->title : ''}}</p>
-                <p class="">{{isset($user->first_name) ? $user->first_name : ''}}</p>
-                <p class="">{{isset($user->last_name) ? $user->last_name : ''}}</p>
+        <!-- Session & Validation -->
+        <x-auth-session-status class="mb-4" :status="session('status')"/>
+        <x-auth-validation-errors class="mb-4" :errors="$errors"/>
+
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-2xl font-semibold text-gray-800">Yacht: {{ $yacht->name }}</h2>
+            <div class="space-x-2">
+                <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Edit</a>
+                <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded hover:bg-red-600">Delete</a>
             </div>
         </div>
-        <!-- User Display Name -->
-        <div class="flex">
-            <label class="mr-2 w-36">Display name &#58;</label>
-            <p class="">{{isset($user->display_name) ? $user->display_name : ''}}</p>
-        </div>
-        <!-- User SignIn Method-->
-        <div class="flex">
-            <label class="mr-2 w-36">SignIn method &#58;</label>
-            <p class="">{{isset($user->signin_method) ? ucfirst($user->signin_method) : ''}}</p>
-        </div>
-        <!-- User Email -->
-        <div class="flex">
-            <label class="mr-2 w-36">Email &#58;</label>
-            <div class="">{{isset($user->email) ? $user->email : ''}}</div>
-        </div>
-        <!-- User Email Verified at -->
-        <div class="flex">
-            <label class="mr-2 w-36 ">Email verified at &#58;</label>
-            <p class="">{{isset($user->email_verified_at) ? $user->email_verified_at : ''}}</p>
-        </div>
-        <!-- User DOB -->
-        <div class="flex">
-            <div class="mr-2 w-36">Date of Birth &#58;</div>
-            <div class="">{{isset($user->dob) ? date_format(date_create($user->dob),"d M Y") : ''}}</div>
-        </div>
-        <!-- User Country -->
-        <div class="flex">
-            <label class="mr-2 w-36">Country &#58;</label>
-            <p class="">{{isset($user->country) ? $user->country->name : ''}}</p>
-        </div>
-        <!-- User Gender -->
-        <div class="flex">
-            <label class="mr-2 w-36">Gender &#58;</label>
-            <p class="">{{isset($user->gender) ? $user->gender : ''}}</p>
-        </div>
-        <!-- User Phone -->
-        <div class="flex">
-            <div class="mr-2 w-36">Phone &#58;</div>
-            <div class="">{{isset($user->phone) ? $user->phone : ''}}</div>
-        </div>
-        <!-- User Language -->
-        <div class="flex">
-            <label class="mr-2 w-36">Language &#58</label>
-            <p class="">{{isset($user->language) ? $user->language->name : ''}}</p>
+
+        <hr class="mb-6">
+
+        <!-- Yacht Name -->
+        <div class="space-y-4 text-sm text-gray-700">
+
+            <div class="flex">
+                <span class="w-48 font-medium">Name:</span>
+                <span>{{ $yacht->name ?? '' }}</span>
+            </div>
+
+            <!-- Yacht Country -->
+            <div class="flex">
+                <span class="w-48 font-medium">Country:</span>
+                <span>{{ $yacht->country->name    ?? '' }}</span>
+            </div>
+
+            <!-- Yacht Build Date -->
+            <div class="flex">
+                <span class="w-48 font-medium">Year:</span>
+                <span>{{ $yacht->build_date?->format('Y') ?? '' }}</span>
+            </div>
+            
         </div>
 
-        <!-- Current Team -->
-        <div class="flex">
-            <label class="flex-col mr-2 w-36 ">Current Team &#58;</label>
-            <p class="">{{ isset($user->current_team_id) ? $user->currentTeam->name : '' }}</p>
-        </div>
-
+        <!-- CSRF -->
+        <input type="hidden" name="_token" value="{{ csrf_token() }}" id="csrf_id">
 
     </div>
-
-    <input type="hidden" name="_token" value="{{ csrf_token() }}" id="csrf_id">
-
 </x-user-layout>
