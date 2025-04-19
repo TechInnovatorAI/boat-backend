@@ -25,7 +25,7 @@ class RoleController extends Controller
         $teamNames = $teams->mapToGroups(function ($item, $key) {
             return [$item['id'] => $item['name']];
         })->toArray();
-        return view('user.role-permission.role.index', [
+        return view('admin.user.role-permission.role.index', [
                 'roles' => $roles,
                 'teams' => $teams,
                 'teamNames' => $teamNames
@@ -132,7 +132,7 @@ class RoleController extends Controller
             ->pluck('role_has_permissions.permission_id', 'role_has_permissions.permission_id')
             ->all();
 
-        return view('user.role-permission.role.add-permissions', [
+        return view('admin.user.role-permission.role.add-permissions', [
             'role' => $role,
             'permissions' => $permissions,
             'rolePermissions' => $rolePermissions

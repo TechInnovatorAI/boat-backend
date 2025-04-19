@@ -12,7 +12,12 @@ class Country extends Model
     protected $table = 'countries';
 
     protected $fillable = [
-        'name', 'code', 'alpha_2', 'alpha_3', 'region', 'subregion'
+        'name',
+        'code',
+        'alpha_2',
+        'alpha_3',
+        'region',
+        'subregion'
     ];
 
     public function region()
@@ -28,5 +33,11 @@ class Country extends Model
     public function users()
     {
         return $this->hasMany(User::class);
+    }
+
+    // Define the inverse of the relationship with yachts
+    public function yachts()
+    {
+        return $this->hasMany(Yacht::class, 'country_id');
     }
 }

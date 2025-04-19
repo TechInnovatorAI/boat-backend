@@ -29,6 +29,6 @@ class UserDashboardController extends Controller
 
     public function index(Request $request)
     {
-        return view('authUser.dashboard.index');
+        return view('user.dashboard.index');
     }
 }

@@ -86,10 +86,9 @@ class User extends Authenticatable
 
     public function currentTeam()
     {
-        return $this->belongsTo(Team::class, 'current_team_id');
+        return $this->belongsTo(Team::class, 'current_team_id', 'id');
     }
-
-
+    
     public function userImage()
     {
         return $this->hasOne('App\Models\Image', 'profile_img');

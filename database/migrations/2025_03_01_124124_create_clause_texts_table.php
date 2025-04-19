@@ -13,9 +13,9 @@ return new class extends Migration {
         Schema::create('clause_texts', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->foreignId('clause_id');
-            $table->foreignId('language_id');
-            $table->string('text');
+            $table->foreignId('clause_id')->constrained()->onDelete('cascade');
+            $table->foreignId('language_id')->constrained();
+            $table->text('text');
         });
     }
 
@@ -24,6 +24,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('clauses_texts');
+        Schema::dropIfExists('clause_texts');
     }
 };

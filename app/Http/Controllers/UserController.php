@@ -65,7 +65,7 @@ class UserController extends Controller
         }
         $users = User::orderBy('last_name', 'asc')->paginate(100);
 
-        return view('user.index', [
+        return view('admin.user.index', [
             'users' => $users
         ]);
     }
@@ -88,7 +88,7 @@ class UserController extends Controller
             ->all();
         $permissions = DB::table('permissions')->whereIn('id', $permissionRoleId)->get();
 
-        return view('user.show', [
+        return view('admin.user.show', [
             'user' => $user,
             'userRoleId' => $userRoleId,
             'roles' => $roles,
@@ -132,7 +132,7 @@ class UserController extends Controller
                 'first_name' => $request->first_name,
                 'last_name' => $request->last_name,
                 'email' => $request->email,
-                'password' => md5($request->password),
+                'password' => bcrypt($request->password),
                 'country_id' => $request->country_id,
                 'language_id' => $request->language_id,
                 'current_team_id' => $request->current_team_id
@@ -170,7 +170,7 @@ class UserController extends Controller
             ->pluck('model_has_roles.team_id', 'model_has_roles.team_id')
             ->toArray();
 
-        return view('user.add-roles', [
+        return view('admin.user.add-roles', [
             'user' => $user,
             'roles' => $roles,
             'teams' => $teams,
@@ -250,8 +250,6 @@ class UserController extends Controller
             'gender' => 'string|nullable|in:male,female',
             'language_id' => 'required|integer|exists:languages,id',
         ]);
-
-//        dd($user);
 
         $validated = $request->all();
         $user->update($validated);

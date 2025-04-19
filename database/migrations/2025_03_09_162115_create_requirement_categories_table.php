@@ -23,6 +23,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('team_has_users');
+        Schema::dropIfExists('requirement_categories');
     }
 };

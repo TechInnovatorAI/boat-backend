@@ -68,6 +68,11 @@ class PermissionsTableSeeder extends Seeder
                 'created_at' => '2018-03-28 18:30:00',
                 'updated_at' => '2020-04-08 09:12:42',
             ],
+            [
+                'id' => '8',
+                'name' => 'Owner Permissions',
+                'guard_name' => 'web',
+            ],
         ];
 
         foreach ($permissions as $key => $permission) {

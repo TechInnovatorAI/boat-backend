@@ -147,7 +147,7 @@ class AuthController extends Controller
 
                 $user = new User;
                 $user->email = $request->email;
-                $user->password = md5($request->password);
+                $user->password = bcrypt($request->password);
                 $user->verify_token = $verify_token;
                 $user->device_token = $request->device_token;
                 $user->signin_method = 'basic';
@@ -438,7 +438,7 @@ class AuthController extends Controller
                 return $this->api_response([], false, $apiMessage, 422, 'ssoAccountExist');
             }
 
-            if ($user->password !== md5($request->password)) {
+            if ($user->password !== bcrypt($request->password)) {
                 $apiMessage = trans('Incorrect details. Please try again.');
 
                 return $this->api_response([], false, $apiMessage, 422, 'invalidCredential');
@@ -580,7 +580,7 @@ class AuthController extends Controller
                 //     break;
                 // }
 
-                $user->password = md5('dummypass');
+                $user->password = bcrypt('dummypass');
 
                 $saveUser = $user->save();
 
@@ -899,7 +899,7 @@ class AuthController extends Controller
         $User = User::where('hash_generate', $request->input('reset_token'))->first();
 
         if (!empty($User) and $User->reset_hash_expiry->isFuture()) {
-            $Password = md5($request->input('password'));
+            $Password = bcrypt($request->input('password'));
             User::where('hash_generate', $request->input('reset_token'))->update(['password' => "$Password", 'hash_generate' => '']);
 
             return response()->json(ResponseHelper::response(true, "Password was successfully updated. Please return to PURI App."));
@@ -970,8 +970,8 @@ class AuthController extends Controller
                 return $this->api_response([], false, $apiMessage, 422, 'error');
             }
 
-            if ($user->password === md5($request->old_password)) {
-                $user->password = md5($request->new_password);
+            if ($user->password === bcrypt($request->old_password)) {
+                $user->password = bcrypt($request->new_password);
                 $user->save();
 
                 $apiMessage = trans('Password has been changed.');
@@ -1020,7 +1020,7 @@ class AuthController extends Controller
 
                 if (!empty($user) && $user->reset_hash_expiry->isFuture()) {
                     $data['token'] = $token;
-                    $user->password = md5($data['password']);
+                    $user->password = bcrypt($data['password']);
                     $user->hash_generate = '';
                     $user->save();
 

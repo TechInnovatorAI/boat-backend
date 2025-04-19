@@ -37,6 +37,12 @@ class ModelHasRolesTableSeeder extends Seeder
                 [
                     'role_id' => $ownerRole->id, // Customer Service
                     'model_type' => 'App\Models\User',
+                    'model_id' => 3, // admin@gmail.com
+                    'team_id' => 2, // Administration
+                ],
+                [
+                    'role_id' => $ownerRole->id, // Customer Service
+                    'model_type' => 'App\Models\User',
                     'model_id' => 1, // user1@gmail.com
                     'team_id' => 2, // Llanreath
                 ],

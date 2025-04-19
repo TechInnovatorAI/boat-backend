@@ -21,7 +21,7 @@ class TeamController extends Controller
         $groupedRoles = $roles->mapToGroups(function ($item, $key) {
             return [$item['team_id'] => $item['name']];
         })->toArray();
-        return view('user.team.index', [
+        return view('admin.user.team.index', [
             'teams' => $teams,  // debug: name "$teams" was returning no data in array
             'roles' => $roles,
             'groupedRoles' => $groupedRoles,
@@ -48,11 +48,12 @@ class TeamController extends Controller
         return redirect('teams')->with('status', 'Team created successfully');
     }
 
-    public function show(Team $team)
+    public function show($id)
     {
-
-        $roles = Role::where('team_id', $team->id)->get();
-        return view('user.team.show', [
+        $team = Team::findOrFail($id);
+        $roles = Role::where('team_id', $id)->get();
+        
+        return view('admin.user.team.show', [
                 'team' => $team,
                 'roles' => $roles
             ]
@@ -61,7 +62,7 @@ class TeamController extends Controller
 
     public function edit(Team $team)
     {
-        return view('user.team.edit', [
+        return view('admin.user.team.edit', [
             'team' => $team
         ]);
     }
@@ -112,7 +113,7 @@ class TeamController extends Controller
 //        dd($teamRolesNames, $teamRolesId);
         $teamRoles = DB::table('roles')->whereIn('id', $teamRolesId)->get();
 
-        return view('user.team.add-roles', [
+        return view('admin.user.team.add-roles', [
             'team' => $team,
             //          'roles' => $roles,
             'teamRoles' => $teamRoles,
@@ -134,5 +135,3 @@ class TeamController extends Controller
     }
 
 }
-
-

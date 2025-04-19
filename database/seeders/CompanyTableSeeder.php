@@ -15,25 +15,21 @@ class CompanyTableSeeder extends Seeder
      */
     public function run()
     {
+        // Disable foreign key checks
+        \DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+
         Company::truncate();
 
         $companies = [
             [
-                'ID' => '1',
                 'name' => 'Roche Diagnostics',
                 'description' => '',
                 'sector' => 'Private',
                 'type' => 'Manufacturer',
                 'website' => 'www.roche.com',
                 'address' => 'Roche',
-                //  'created_by' => '',
-                //   'approval_status' => '',
-                //  'approved_by' => '',
-                //  'created_at' => '2018-03-28 18:30:00',
-                //  'updated_at' => '2018-03-28 18:30:00',
             ],
             [
-                'ID' => '2',
                 'name' => 'Siemens',
                 'sector' => 'Private',
                 'type' => 'Manufacturer',
@@ -49,16 +45,22 @@ class CompanyTableSeeder extends Seeder
                 'type' => 'Regulator',
                 'website' => 'https://www.schweizerischesseeschifffahrtsamt.eda.admin.ch/en',
                 'address' => 'Elisabethenstrasse 33, P.O.Box, 4010 Basel',
-                // 'created_by' => '',
-                //  'approval_status' => '',
-                //  'approved_by' => '',
-                //   'created_at' => '',
-                //   'updated_at' => '',
+            ],
+            [
+                'name' => 'Maritime and Coast Guard Agency',
+                'description' => 'We work to prevent the loss of life on the coast and at sea. We produce legislation and guidance on maritime matters, and provide certification to seafarers. MCA is an executive agency, sponsored by the Department for Transport.',
+                'sector' => 'Government',
+                'type' => 'Regulator',
+                'website' => 'http://www.gov.uk/government/organisations/maritime-and-coastguard-agency',
+                'address' => 'Bay 2/23, Spring Place, 105 Commercial Road, Southampton, SO15 1EG ',
             ],
         ];
 
         foreach ($companies as $key => $value) {
             Company::create($value);
         }
+
+        // Re-enable foreign key checks
+        \DB::statement('SET FOREIGN_KEY_CHECKS=1;');
     }
 }

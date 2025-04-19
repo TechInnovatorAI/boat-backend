@@ -15,9 +15,9 @@ class SetCurrentTeamPermission
      * @param \Closure $next
      * @return mixed
      */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next)
     {
-
+        
         if (auth()->check()) {
             // Ensure session has a valid team ID
             $teamId = session('current_team_id', auth()->user()->current_team_id);
@@ -25,14 +25,8 @@ class SetCurrentTeamPermission
             if ($teamId) {
                 app(PermissionRegistrar::class)->setPermissionsTeamId($teamId);
             }
-            /*
-            if (!empty(auth()->user())) {
-                // session value set on login
-                app(PermissionRegistrar::class)->setPermissionsTeamId(session('current_team_id'));
-            */
         }
 
         return $next($request);
     }
 }
-
