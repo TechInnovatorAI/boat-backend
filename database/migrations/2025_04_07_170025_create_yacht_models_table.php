@@ -13,8 +13,8 @@ return new class extends Migration {
         Schema::create('yacht_models', function (Blueprint $table) {
             $table->id();
             $table->foreignId('company_id')->nullable()->constrained('companies')->onDelete('set null');
-            $table->string('name'); // e.g. "Oceanis 45"
-            $table->string('make')->nullable(); // optional additional detail
+            $table->foreignId('make_id')->constrained('yacht_makes')->onDelete('cascade');
+            $table->string('model')->nullable(); // optional additional detail
             $table->boolean('is_custom')->default(false);
             $table->foreignId('created_by_user_id')->nullable()->constrained('users')->onDelete('set null');
             $table->timestamps();

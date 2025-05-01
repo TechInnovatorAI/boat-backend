@@ -27,6 +27,7 @@
         <section>
             <div class="overflow-x-auto rounded-lg shadow-sm border border-gray-200">
                 <table class="min-w-full divide-y divide-gray-200 text-left">
+                    <!-- Table Header -->
                     <thead class="bg-gray-50">
                     <tr>
                         <th class="px-6 py-3 font-semibold text-gray-600 text-left">Name</th>
@@ -38,6 +39,8 @@
                         <th class="px-6 py-3 font-semibold text-gray-600">Actions</th>
                     </tr>
                     </thead>
+
+                    <!-- Table Body -->
                     <tbody class="bg-white divide-y divide-gray-100">
                     @forelse($yachts as $yacht)
                         <tr class="hover:bg-gray-50">

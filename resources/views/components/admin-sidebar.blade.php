@@ -33,6 +33,14 @@
                     </ul>
                 </details>
 
+                <!-- Yachts Group -->
+                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
+                    <summary class="text-gray-800">Yachts</summary>
+                    <ul class="nav-second-level">
+                        <li><a href={{ route('admin.yacht.index') }} class="">&#8226; Yachts</a></li>
+                    </ul>
+                </details>
+
                 <!-- Results Group -->
                 <details class="block p-2 rounded-md border border-gray-300 shadow-md">
                     <summary class="text-gray-800">Results</summary>
