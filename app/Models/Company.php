@@ -9,7 +9,9 @@ class Company extends Model
 {
     use HasFactory;
 
-    protected $table = 'companies';
+    protected $fillable = [
+        'name',           // Name of the company
+    ];
 
     /**
      * Get the yacht models associated with the company.

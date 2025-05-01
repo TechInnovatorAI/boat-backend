@@ -22,6 +22,17 @@ class CompanyTableSeeder extends Seeder
 
         $companies = [
             [
+                'id' => '1',
+                'name' => 'Dummy',
+                'description' => 'Dummy company to be used for users cusotom makes and models',
+                'sector' => 'Private',
+                'type' => 'Manufacturer',
+                'website' => 'www.dummy.com',
+                'address' => 'Dummy',
+            ],
+
+            [
+                'id' => '2',
                 'name' => 'Roche Diagnostics',
                 'description' => '',
                 'sector' => 'Private',
@@ -30,6 +41,7 @@ class CompanyTableSeeder extends Seeder
                 'address' => 'Roche',
             ],
             [
+                'id' => '3',
                 'name' => 'Siemens',
                 'sector' => 'Private',
                 'type' => 'Manufacturer',
@@ -38,7 +50,7 @@ class CompanyTableSeeder extends Seeder
                 'address' => 'Germany'
             ],
             [
-                'ID' => '3',
+                'id' => '4',
                 'name' => 'Swiss Maritime Navigation Office (SMNO)',
                 'description' => 'The Swiss Maritime Navigation Office (SMNO) is the Swiss centre of competence for maritime navigation and questions relating to the Law of the Sea. It represents Switzerland in international organisations and also implements national and international maritime legislation and the Antarctic Treaty. In addition to supervising all seagoing vessels under the Swiss flag, it is also the registration authority for yachts and coastal vessels.',
                 'sector' => 'Government',
@@ -47,12 +59,22 @@ class CompanyTableSeeder extends Seeder
                 'address' => 'Elisabethenstrasse 33, P.O.Box, 4010 Basel',
             ],
             [
+                'id' => '5',
                 'name' => 'Maritime and Coast Guard Agency',
                 'description' => 'We work to prevent the loss of life on the coast and at sea. We produce legislation and guidance on maritime matters, and provide certification to seafarers. MCA is an executive agency, sponsored by the Department for Transport.',
                 'sector' => 'Government',
                 'type' => 'Regulator',
                 'website' => 'http://www.gov.uk/government/organisations/maritime-and-coastguard-agency',
                 'address' => 'Bay 2/23, Spring Place, 105 Commercial Road, Southampton, SO15 1EG ',
+            ],
+            [
+                'id' => '6',
+                'name' => 'Bering',
+                'sector' => 'Private',
+                'type' => 'Manufacturer',
+                'description' => 'Bering Yachts specializes in crafting ocean-worthy steel yachts.',
+                'website' => 'https://beringyachts.com/',
+                'address' => 'Turkey'
             ],
         ];
 

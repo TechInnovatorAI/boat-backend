@@ -49,12 +49,10 @@ header {
 
 h1 {
     @apply text-2xl font-bold grow;
-    font-family: "Arial";
 }
 
 h2 {
-    @apply text-xl font-bold my-4;
-    font-family: "Arial";
+    @apply text-2xl font-semibold text-gray-800 mb-2;
 }
 
 h3 {
@@ -66,7 +64,15 @@ h4 {
 }
 
 input {
-    @apply bg-gray-200;
+    @apply bg-gray-200 border border-gray-400 rounded p-2 py-2 w-full;
+}
+
+select {
+    @apply bg-gray-200 border border-gray-400 rounded px-2 py-3 w-full;
+}
+
+table {
+    @apply min-w-full divide-y divide-gray-200 table-auto;
 }
 
 textarea {
@@ -78,8 +84,12 @@ th {
     @apply font-semibold text-center;
 }
 
+tbody {
+    @apply bg-white divide-y divide-gray-100;
+}
+
 thead {
-    @apply font-light;
+    @apply bg-gray-50;
 }
 
 td {
@@ -87,7 +97,7 @@ td {
 }
 
 tr {
-    @apply align-top;
+    @apply hover:bg-gray-50;
 }
 
 ul {
@@ -116,12 +126,22 @@ ul {
     @apply rounded ml-2 mr-2 px-3 py-2 bg-gray-200 hover:bg-red-500 align-text-bottom text-white hover:text-white;
 }
 
+.btn-create {
+    @apply inline-block px-5 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition;
+}
+
 .btn-yt {
     @apply rounded px-2 py-1 bg-red-800 hover:bg-red-500 align-text-bottom text-white hover:text-white;
 }
 
 .btn-yt1 {
-    @apply rounded px-2 py-1 bg-red-800 hover:bg-red-500 text-white hover:text-white;
+    @apply bg-red-700 text-white px-4 py-2 rounded shadow hover:bg-red-800 transition;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* remove underline from <a> */
+    height: 100%; /* ensure consistent height */
+    line-height: 1.25rem; /* align text baseline */
 }
 
 .btn-pink {
@@ -201,34 +221,25 @@ ul {
     @apply flex items-center border-solid border-gray-100 bg-blue-200;
 }
 
-.tableStyle {
-    table-layout: fixed;
-    margin: 0 auto;
-    width: 960px;
-}
-
-.td-center {
-    @apply p-2 text-center;
+.tdc {
+    @apply px-6 py-4 text-gray-700 align-text-top text-center;
 }
 
 .tdl {
-    @apply p-2 border-b text-left;
+    @apply px-6 py-4 text-gray-700 align-text-top text-left;
 }
 
 .tdr {
     @apply p-2 border-b text-right;
 }
 
-.tdc {
-    @apply p-2 border-b text-center;
-}
 
 .thc {
-    @apply font-bold p-2 border-b text-center bg-gray-500 text-white;
+    @apply px-6 py-3 font-semibold text-gray-600 text-center;
 }
 
 .thl {
-    @apply font-bold p-2 border-b text-left bg-gray-500 text-white;
+    @apply px-6 py-3 font-semibold text-gray-600 text-left;
 }
 
 .thr {

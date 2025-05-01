@@ -58,6 +58,10 @@ class DatabaseSeeder extends Seeder
             ModelHasTeamsSeeder::class,
             ModelHasPermissions::class,
 
+            // Yacht Master Data
+            YachtMakesSeeder::class,
+            YachtModelsSeeder::class,
+
             // --- PRODUCT TEMPLATES ---
             MasterProductTableSeeder::class,
         ]);

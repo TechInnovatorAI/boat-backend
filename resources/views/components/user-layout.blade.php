@@ -18,7 +18,8 @@
         <main class=container>
             {{ $slot }}
         </main>
-        <div>
+    </div>
+@stack('scripts')
 </body>
 <footer>
     @yield('footer')

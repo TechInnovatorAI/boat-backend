@@ -63,8 +63,8 @@ class UserTableSeeder extends Seeder
             ],
         ];
 
-        foreach ($users as $key => $unit) {
-            User::create($unit);
+        foreach ($users as $key => $user) {
+            User::create($user);
         }
     }
 }

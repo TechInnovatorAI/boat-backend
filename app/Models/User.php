@@ -51,7 +51,9 @@ class User extends Authenticatable
         'subscriber_id',
         'country_id',
         'language_id',
-        'current_team_id'
+        'current_team_id',
+        'signin_method',
+        'verify_token'
     ];
 
     /**
@@ -88,7 +90,7 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Team::class, 'current_team_id', 'id');
     }
-    
+
     public function userImage()
     {
         return $this->hasOne('App\Models\Image', 'profile_img');

@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\UserYachtController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +49,8 @@ use App\Http\Controllers\UserRequirementController;
 use App\Http\Controllers\UserSubscriptionsController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\UserDashboardController;
+use App\Http\Controllers\UserYachtController;
+use App\Http\Controllers\YachtModelController;
 
 
 #region Guest
@@ -204,9 +205,10 @@ Route::get('/brand/approve/{brandId}', [BrandController::class, 'approve'])->nam
 Route::get('/brand/unapprove/{brandId}', [BrandController::class, 'unapprove'])->name('BrandUnapprove');
 
 // Company Routes
-Route::get('/companies/list', [CompanyController::class, 'index'])->name('CompanyList');
+Route::get('/companies/list', [CompanyController::class, 'index'])->name('admin.company.index');
 Route::post('/company/store', [CompanyController::class, 'store'])->name('CompanyStore');
-Route::any('/company/manage/{companyId}', [CompanyController::class, 'manage'])->name('CompanyManage');
+Route::any('/company/{companyId}', [CompanyController::class, 'show'])->name('admin.company.show');
+
 Route::get('/company/approve/{companyId}', [CompanyController::class, 'approve']);
 Route::get('/company/unapprove/{companyId}', [CompanyController::class, 'unapprove']);
 
@@ -369,6 +371,19 @@ Route::get('/results-master-assay/view/{id}', [ResultMasterAssayController::clas
 Auth::routes();
 #endregion
 
+#region Yacht Model by make
+Route::get('/get-yacht-models/{makeId}', [YachtModelController::class, 'getByMake']);
+#endregion
+
+#region Yacht Models - Admin
+Route::get('/yacht', [YachtModelController::class, 'index'])->name('admin.yacht.index');
+Route::get('/yacht/create/', [YachtModelController::class, 'create'])->name('admin.yacht.create');
+Route::post('/yacht/create/', [YachtModelController::class, 'store'])->name('yacht.store');
+Route::get('/yacht/{id}', [YachtModelController::class, 'show'])->name('yacht.show');
+Route::get('/yacht/{id}/edit', [YachtModelController::class, 'edit'])->name('yacht.edit');
+Route::put('/yacht/{id}/edit', [YachtModelController::class, 'update'])->name('yacht.update');
+#endregion
+
 #region Customers
 #region Profile
 Route::get('/profile', [ProfileController::class, 'show'])->name('user.profile.show');
@@ -398,5 +413,4 @@ Route::post('/user/yacht/create/', [UserYachtController::class, 'store'])->name(
 Route::get('/user/yacht/{id}', [UserYachtController::class, 'show'])->name('user.yacht.show');
 Route::get('/user/yacht/{id}/edit', [UserYachtController::class, 'edit'])->name('user.yacht.edit');
 Route::put('/user/yacht/{id}/edit', [UserYachtController::class, 'update'])->name('user.yacht.update');
-
 #endregion
