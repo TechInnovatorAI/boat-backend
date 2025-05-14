@@ -69,12 +69,21 @@ class CompanyTableSeeder extends Seeder
             ],
             [
                 'id' => '6',
-                'name' => 'Bering',
+                'name' => 'Bering Yachts, LLC',
                 'sector' => 'Private',
                 'type' => 'Manufacturer',
                 'description' => 'Bering Yachts specializes in crafting ocean-worthy steel yachts.',
                 'website' => 'https://beringyachts.com/',
-                'address' => 'Turkey'
+                'address' => ' 12608 Leatherwood Court, Raleigh, NC 27613, USA'
+            ],
+            [
+                'id' => '7',
+                'name' => 'Gardner Marine Diesels Ltd',
+                'sector' => 'Private',
+                'type' => 'Manufacturer',
+                'description' => 'Bering Yachts specializes in crafting ocean-worthy steel yachts.',
+                'website' => 'https://beringyachts.com/',
+                'address' => '4J-4K Sparrow Way, Lakesview Int’l Business Park, Hersden, Canterbury, Kent CT3 4JH, England, UK'
             ],
         ];
 

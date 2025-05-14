@@ -1,10 +1,10 @@
-<x-user-layout>
+<x-admin-layout>
     <div class="py-10 px-6 max-w-6xl mx-auto bg-white ">
 
         <!-- Page Title + Actions -->
         <section class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">
             <div>
-                <h2>Yacht Master Data</h2>
+                <h2>Yacht Model Catalog</h2>
                 @if (session('status'))
                     <div class="text-sm text-green-600 bg-green-100 rounded px-4 py-2 inline-block">
                         {{ session('status') }}
@@ -30,22 +30,24 @@
                 <table>
                     <thead>
                     <tr>
+                        <th class="thl">Type</th>
                         <th class="thl">Make</th>
                         <th class="thc">Model</th>
-                        <th class="thc">Builder</th>
+                        <th class="thl">Builder</th>
                         <th class="thc">Actions</th>
                     </tr>
                     </thead>
 
                     <tbody>
-                    @forelse($yachts as $yacht)
+                    @forelse($yachtModels as $yachtModel)
                         <tr>
-                            <td class="tdl">{{ $yacht->make->make ?? '-' }}</td>
-                            <td class="tdc">{{ $yacht->model ?? '-' }}</td>
-                            <td class="tdc">{{ $yacht->company->name }}</td>
+                            <td class="tdl">{{ $yachtModel->type->name ?? '-' }}</td>
+                            <td class="tdl">{{ $yachtModel->make->name ?? '-' }}</td>
+                            <td class="tdc">{{ $yachtModel->name ?? '-' }}</td>
+                            <td class="tdl">{{ $yachtModel->company->name }}</td>
 
                             <td class="px-6 py-4">
-                                <a href="{{ route('user.yacht.show', $yacht->id) }}"
+                                <a href="{{ route('admin.yacht.show', $yachtModel->id) }}"
                                    class="text-blue-600 hover:text-blue-800 font-semibold transition">
                                     View
                                 </a>
@@ -65,4 +67,4 @@
 
         <input type="hidden" name="_token" id="csrf_id" value="{{ csrf_token() }}">
     </div>
-</x-user-layout>
+</x-admin-layout>

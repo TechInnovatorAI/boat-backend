@@ -15,7 +15,9 @@ return new class extends Migration {
             $table->timestamps();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('name', 255)->nullable(); // user defined boat name
-            $table->foreignId('yacht_model_id')->nullable()->constrained()->onDelete('set null');
+            $table->foreignId('model_id')->nullable()->constrained('catalog_models')->onDelete('set null');
+            $table->foreignId('item_id')->nullable()->constrained('catalog_items')->onDelete('set null');
+            $table->foreignId('type_id')->nullable()->constrained('catalog_types')->onDelete('set null');
             $table->date('build_date')->nullable();
             $table->foreignId('country_id')->nullable()->constrained('countries')->onDelete('set null');
         });

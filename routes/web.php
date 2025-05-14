@@ -50,7 +50,7 @@ use App\Http\Controllers\UserSubscriptionsController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\UserYachtController;
-use App\Http\Controllers\YachtModelController;
+use App\Http\Controllers\CatalogYachtModelController;
 
 
 #region Guest
@@ -371,17 +371,19 @@ Route::get('/results-master-assay/view/{id}', [ResultMasterAssayController::clas
 Auth::routes();
 #endregion
 
+#region Admin Yachts
 #region Yacht Model by make
-Route::get('/get-yacht-models/{makeId}', [YachtModelController::class, 'getByMake']);
+Route::get('/get-yacht-models/{makeId}', [CatalogYachtModelController::class, 'getByMake']);
 #endregion
 
 #region Yacht Models - Admin
-Route::get('/yacht', [YachtModelController::class, 'index'])->name('admin.yacht.index');
-Route::get('/yacht/create/', [YachtModelController::class, 'create'])->name('admin.yacht.create');
-Route::post('/yacht/create/', [YachtModelController::class, 'store'])->name('yacht.store');
-Route::get('/yacht/{id}', [YachtModelController::class, 'show'])->name('yacht.show');
-Route::get('/yacht/{id}/edit', [YachtModelController::class, 'edit'])->name('yacht.edit');
-Route::put('/yacht/{id}/edit', [YachtModelController::class, 'update'])->name('yacht.update');
+Route::get('/yacht', [CatalogYachtModelController::class, 'index'])->name('admin.yacht.index');
+Route::get('/yacht/create/', [CatalogYachtModelController::class, 'create'])->name('admin.yacht.create');
+Route::post('/yacht/create/', [CatalogYachtModelController::class, 'store'])->name('yacht.store');
+Route::get('/yacht/{id}', [CatalogYachtModelController::class, 'show'])->name('admin.yacht.show');
+Route::get('/yacht/{id}/edit', [CatalogYachtModelController::class, 'edit'])->name('yacht.edit');
+Route::put('/yacht/{id}/edit', [CatalogYachtModelController::class, 'update'])->name('yacht.update');
+#endregion
 #endregion
 
 #region Customers

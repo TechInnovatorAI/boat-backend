@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\CatalogItem;
 use App\Models\Regulation;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -37,6 +38,7 @@ class DatabaseSeeder extends Seeder
             ConsentTextTableSeeder::class,
             LanguageTableSeeder::class,
             UnitTableSeeder::class,
+            UnitTableSeeder::class,
             // Requirements
             RequirementCategoriesTableSeeder::class,
             DocumentStructureTableSeeder::class,
@@ -58,12 +60,18 @@ class DatabaseSeeder extends Seeder
             ModelHasTeamsSeeder::class,
             ModelHasPermissions::class,
 
-            // Yacht Master Data
-            YachtMakesSeeder::class,
-            YachtModelsSeeder::class,
-
+            // Catalog Master Data
+            CatalogTypeTableSeeder::class,
+            CatalogMakeSeeder::class,
+            CatalogModelSeeder::class,
+            CatalogSystemTableSeeder::class,
+            CatalogItemSeeder::class,
             // --- PRODUCT TEMPLATES ---
             MasterProductTableSeeder::class,
+
+            // --- User Yachts ---
+            YachtsSeeder::class,
+            YachtSystemsSeeder::class,
         ]);
 
 //		$this->call(ResultTableSeeder::class);

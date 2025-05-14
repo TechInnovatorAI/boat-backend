@@ -10,11 +10,12 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('yacht_models', function (Blueprint $table) {
+        Schema::create('catalog_models', function (Blueprint $table) {
             $table->id();
             $table->foreignId('company_id')->nullable()->constrained('companies')->onDelete('set null');
-            $table->foreignId('make_id')->constrained('yacht_makes')->onDelete('cascade');
-            $table->string('model')->nullable(); // optional additional detail
+            $table->foreignId('make_id')->constrained('catalog_makes')->onDelete('cascade');
+            $table->string('name')->nullable(); // optional additional detail
+            $table->string('type_id')->constrained('catalog_types')->onDelete('cascade'); // optional additional detail
             $table->boolean('is_custom')->default(false);
             $table->foreignId('created_by_user_id')->nullable()->constrained('users')->onDelete('set null');
             $table->timestamps();
@@ -26,6 +27,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('yacht_models');
+        Schema::dropIfExists('catalog_models');
     }
 };

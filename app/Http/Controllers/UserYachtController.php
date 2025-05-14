@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Country;
 use App\Models\Yacht;
-use App\Models\YachtMake;
-use App\Models\YachtModel;
+use App\Models\CatalogMake;
+use App\Models\CatalogModel;
 use App\Models\Company;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -31,76 +31,31 @@ class UserYachtController extends Controller
 
     public function create()
     {
-        $companies = Company::all();
-        $countries = Country::all();
-        $yachtMakes = YachtMake::all();
-        $yachtModels = YachtModel::all();
+        $companies = Company::select('id', 'name')->get();
+        $countries = Country::select('id', 'name')->get();
 
-        return view('user.yacht.create', [
-            'companies' => $companies,
-            'countries' => $countries,
-            'yachtMakes' => $yachtMakes,
-            'yachtModels' => $yachtModels,
-        ]);
+        $yachtMakes = CatalogMake::select('id', 'name')
+            ->with(['models' => function ($query) {
+                $query->select('id', 'make_id', 'name');
+            }])->get();
+
+        return view('user.yacht.create', compact(
+            'companies',
+            'countries',
+            'yachtMakes'
+        ));
     }
 
     public function store(Request $request)
     {
+        $userId = auth()->id();
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'build_date' => 'required|date',
             'country_id' => 'required|integer|exists:countries,id',
+            'catalog_model_id' => 'required|integer|exists:catalog_models,id',
         ]);
-
-        $userId = auth()->id();
-
-        // Check if custom make/model is being used
-        $customMake = $request->input('custom_make');
-        $customModel = $request->input('custom_model');
-
-        if ($customMake && $customModel) {
-            // Get or create the dummy company
-            $inputCompanyName = trim($request->input('company_name'));
-
-            if ($inputCompanyName) {
-                // Use custom company if user entered one
-                $company = Company::firstOrCreate(
-                    ['name' => $inputCompanyName],
-                    ['created_at' => now(), 'updated_at' => now()]
-                );
-            } else {
-                // Fallback to dummy company
-                $company = Company::firstOrCreate(
-                    ['name' => 'Custom / Unknown'],
-                    ['created_at' => now(), 'updated_at' => now()]
-                );
-            }
-
-            // Create or find the make
-            $make = YachtMake::firstOrCreate(
-                ['make' => $customMake],
-                ['company_id' => $company->id]
-            );
-
-            // Create or find the model
-            $model = YachtModel::firstOrCreate(
-                ['model' => $customModel, 'make_id' => $make->id],
-                ['company_id' => $company->id, 'created_by_user_id' => $userId]
-            );
-
-            $validated['make_id'] = $make->id;
-            $validated['model_id'] = $model->id;
-
-        } else {
-            // If using standard make/model, validate those
-            $request->validate([
-                'make_id' => 'required|exists:yacht_makes,id',
-                'model_id' => 'required|exists:yacht_models,id',
-            ]);
-
-            $validated['make_id'] = $request->make_id;
-            $validated['model_id'] = $request->model_id;
-        }
 
         $validated['user_id'] = $userId;
 
@@ -113,12 +68,41 @@ class UserYachtController extends Controller
     {
         $languageId = 1; // English language
         $userId = auth()->id();
-        $yacht = Yacht::findOrFail($id);
 
-        // dd($yacht);
+        $yacht = Yacht::with([
+            'catalogItem.catalogModel.catalogMake.company', // calls yacht model, make, builder(company) via item
+            'yachtSystems.yachtSystemItems.catalogItem.catalogModel.catalogMake', // calls Items within a System for
+            // yacht
+            'yachtSystems.catalogSystem', // calls System Name
+        ])->findOrFail($id);
 
+        $yachtData = [
+            'id' => $yacht->id,
+            'name' => $yacht->name,
+            'buildDate' => $yacht->build_date,
+            'make' => optional($yacht->catalogItem->catalogModel->catalogMake)->name,
+            'model' => optional($yacht->catalogItem->catalogModel)->name,
+            'itemName' => optional($yacht->catalogItem)->name,
+            'manufacturer' => optional($yacht->catalogItem->catalogModel->catalogMake->company)->name,
+            'country' => optional($yacht->country)->name,
+            'systems' => $yacht->yachtSystems->map(function ($system) {
+                return [
+                    'name' => optional($system->catalogSystem)->name,
+                    'items' => $system->yachtSystemItems->map(function ($systemItem) {
+                        return [
+                            'name' => optional($systemItem->catalogItem)->name,
+                            'model' => optional($systemItem->catalogItem->catalogModel)->name,
+                            'make' => optional($systemItem->catalogItem->catalogModel->catalogMake)->name,
+                        ];
+                    })->toArray(),
+                ];
+            })->toArray(),
+        ];
+
+        $yachtObject = json_decode(json_encode($yachtData));
+        // dd($yachtObject);
         return view('user.yacht.show', [
-            'yacht' => $yacht,
+            'yacht' => $yachtObject,
             'userId' => $userId,
         ]);
     }
@@ -128,8 +112,8 @@ class UserYachtController extends Controller
         $languageId = 1; // English language
         $userId = auth()->user()->id;
         $yacht = Yacht::findOrFail($id);
-        $yachtMakes = YachtMake::all();
-        $yachtModels = YachtModel::all();
+        $yachtMakes = CatalogMake::all();
+        $yachtModels = CatalogModel::all();
 
         return view('user.yacht.edit', compact(
             'yacht',

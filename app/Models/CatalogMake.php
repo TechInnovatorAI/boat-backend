@@ -4,11 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class YachtMake extends Model
+class CatalogMake extends Model
 {
     protected $fillable = [
         'company_id',     // Company ID for the manufacturer
-        'make',     // Make
+        'name',     // Make
     ];
 
     /**
@@ -16,7 +16,7 @@ class YachtMake extends Model
      */
     public function company()
     {
-        return $this->belongsTo(Company::class);
+        return $this->belongsTo(Company::class, 'company_id', 'id');
     }
 
     /**
@@ -24,6 +24,7 @@ class YachtMake extends Model
      */
     public function models()
     {
-        return $this->hasMany(YachtModel::class, 'make_id');
+        return $this->hasMany(CatalogModel::class, 'make_id');
     }
 }
+

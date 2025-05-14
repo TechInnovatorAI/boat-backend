@@ -18,7 +18,7 @@ class Company extends Model
      */
     public function yachtModels()
     {
-        return $this->hasMany(YachtModel::class);
+        return $this->hasMany(CatalogModel::class);
     }
 
     /**

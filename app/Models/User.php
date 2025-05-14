@@ -106,4 +106,8 @@ class User extends Authenticatable
         return $this->belongsToMany(Team::class, 'model_has_teams', 'user_id', 'team_id');
     }
 
+    public function yachts()
+    {
+        return $this->hasMany(YachtCrew::class);
+    }
 }

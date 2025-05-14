@@ -9,7 +9,8 @@ class Yacht extends Model
     protected $fillable = [
         'user_id',
         'name',
-        'yacht_model_id',
+        'model_id',
+        'item_id',
         'country_id',
         'build_date',
     ];
@@ -17,7 +18,7 @@ class Yacht extends Model
     protected $casts = [
         'build_date' => 'date',
     ];
-    
+
     /**
      * Owner of the yacht
      */
@@ -29,14 +30,29 @@ class Yacht extends Model
     /**
      * Yacht model (can be custom or standard)
      */
-    public function yachtModel()
+    public function catalogModel() // this must NOT be called Model as this is a reserved term in laravel and functions will not work
     {
-        return $this->belongsTo(YachtModel::class);
+        return $this->belongsTo(CatalogModel::class, 'model_id');
+    }
+
+    public function catalogItem() //
+    {
+        return $this->belongsTo(CatalogItem::class, 'item_id');
     }
 
     // Define the relationship with the Country model
     public function country()
     {
         return $this->belongsTo(Country::class);
+    }
+
+    public function yachtSystems()
+    {
+        return $this->hasMany(YachtSystem::class, 'system_id');
+    }
+
+    public function crew()
+    {
+        return $this->hasMany(YachtCrew::class);
     }
 }
