@@ -12,7 +12,7 @@ class CatalogType extends Model
         'description'
     ];
 
-    public function model()
+    public function catalogModel()
     {
         return $this->hasMany(CatalogModel::class);
     }

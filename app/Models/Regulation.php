@@ -49,6 +49,12 @@ class Regulation extends Model
         return $this->belongsTo(Company::class);
     }
 
+    public function documentNodes()
+    {
+        return $this->morphMany(DocumentNode::class, 'documentable');
+    }
+
+
     public function requirementCategory()
     {
         return $this->belongsTo(RequirementCategory::class);

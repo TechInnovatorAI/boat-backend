@@ -9,9 +9,7 @@ use Illuminate\Http\Request;
 
 class RequirementController
 {
-    /**
-     * Display a listing of the resource.
-     */
+    /** Display a listing of the resource. */
     public function index()
     {
         $user = User::with('requirements.requirement')->find($userId);

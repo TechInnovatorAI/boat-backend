@@ -71,9 +71,10 @@ class UserYachtController extends Controller
 
         $yacht = Yacht::with([
             'catalogItem.catalogModel.catalogMake.company', // calls yacht model, make, builder(company) via item
-            'yachtSystems.yachtSystemItems.catalogItem.catalogModel.catalogMake', // calls Items within a System for
+            // 'yachtSystems.yachtSystemItems.catalogItem.catalogModel.catalogMake', // calls Items within a System for
             // yacht
-            'yachtSystems.catalogSystem', // calls System Name
+            // 'yachtSystems.catalogSystem', // calls System Name
+            'yachtCrew', // calls crew list
         ])->findOrFail($id);
 
         $yachtData = [
@@ -85,6 +86,7 @@ class UserYachtController extends Controller
             'itemName' => optional($yacht->catalogItem)->name,
             'manufacturer' => optional($yacht->catalogItem->catalogModel->catalogMake->company)->name,
             'country' => optional($yacht->country)->name,
+
             'systems' => $yacht->yachtSystems->map(function ($system) {
                 return [
                     'name' => optional($system->catalogSystem)->name,
@@ -97,10 +99,17 @@ class UserYachtController extends Controller
                     })->toArray(),
                 ];
             })->toArray(),
+
+            'crewList' => $yacht->yachtCrew->map(function ($crewList) {
+                return [
+                    'id' => optional($crewList->user)->id,
+                    'name' => optional($crewList->user)->first_name,
+                ];
+            })->toArray(),
         ];
 
         $yachtObject = json_decode(json_encode($yachtData));
-        // dd($yachtObject);
+
         return view('user.yacht.show', [
             'yacht' => $yachtObject,
             'userId' => $userId,

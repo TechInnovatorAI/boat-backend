@@ -51,8 +51,8 @@ class Yacht extends Model
         return $this->hasMany(YachtSystem::class, 'system_id');
     }
 
-    public function crew()
+    public function yachtCrew()
     {
-        return $this->hasMany(YachtCrew::class);
+        return $this->hasMany(YachtUser::class);
     }
 }

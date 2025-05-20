@@ -21,7 +21,6 @@ class YachtsSeeder extends Seeder
                 'id' => 1,
                 'user_id' => 3,
                 'name' => 'Llanreath',
-                'model_id' => 1,
                 'item_id' => 4,
                 'type_id' => 1,
                 'build_date' => \Carbon\Carbon::create('2025', '05', '11'),

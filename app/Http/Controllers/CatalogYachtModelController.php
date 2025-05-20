@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CatalogItem;
 use App\Models\CatalogModel;
+use App\Models\CatalogType;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -14,8 +16,28 @@ class CatalogYachtModelController extends Controller
     {
 
         // Find all yacht models
-        $yachtModels = CatalogModel::with(['type', 'make', 'company'])->get();
-//        dd($yachtModels);
+        $yachtModelsAll = CatalogItem::with([
+            'catalogType',
+            'catalogModel',
+            'catalogMake.company'
+        ])->whereHas('catalogType', function ($query) {
+            $query->where('name', 'yacht');
+        })->get();
+
+        $yachtModelsData = $yachtModelsAll->map(function ($item) {
+            return [
+                'id' => $item->id,
+                'shortName' => $item->name,
+                'type' => optional($item->catalogType)->name,
+                'name' => $item->name,
+                'make' => optional($item->catalogMake)->name,
+                'model' => optional($item->catalogModel)->name,
+                'company' => optional($item->catalogMake->company)->name,
+            ];
+        });
+
+        $yachtModels = json_decode(json_encode($yachtModelsData));
+
         return view('admin.yacht.index', [
             'yachtModels' => $yachtModels
         ]);

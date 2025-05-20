@@ -4,11 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class YachtCrew extends Model
+class YachtCrews extends Model
 {
     protected $fillable = [
-        'yacht_id',
         'user_id',
+        'yacht_id',
+        'name',
+        'status_id'
     ];
 
     /**
@@ -19,9 +21,14 @@ class YachtCrew extends Model
         return $this->belongsTo(Yacht::class, 'yacht_id');
     }
 
-    public function crew()
+    public function crewMember()
     {
         return $this->belongsTo(User::class, 'user_id');
     }
-    
+
+    public function status()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
 }

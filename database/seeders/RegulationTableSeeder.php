@@ -16,19 +16,16 @@ class RegulationTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $swissYachtRegulator = DB::table('companies')->where('name', 'Swiss Maritime Navigation Office (SMNO)')->first();
 
-        $ukMcaRegulator = DB::table('companies')->where('name', 'Maritime and Coast Guard Agency')->first();
-
-        $requirementCategoryRegulation = DB::table('requirement_categories')->where('name', 'Regulation')->first();
         $regulations = [
             [
-                'requirement_category_id' => $requirementCategoryRegulation->id,
+                'id' => 1,
+                'requirement_category_id' => 1,
                 'reference' => '747.321.7',
                 'title' => 'Verordnung über die schweizerischen Jachten zur See (Jachtenverordnung)',
                 'language_id' => 1,
                 'country_id' => 216,
-                'company_id' => $swissYachtRegulator->id,
+                'company_id' => 4,
                 'version' => 'vom 15. März 1971 (Stand am 1. Januar 2025)',
                 'issue_date' => '2025-01-25 17:35:23',
                 'deprecate_date' => '',
@@ -38,12 +35,13 @@ class RegulationTableSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'requirement_category_id' => $requirementCategoryRegulation->id,
+                'id' => 2,
+                'requirement_category_id' => 1,
                 'reference' => '',
                 'title' => 'The Workboat Code',
                 'language_id' => 1,
                 'country_id' => 235,
-                'company_id' => $ukMcaRegulator->id,
+                'company_id' => 5,
                 'version' => 'Edition 3',
                 'issue_date' => '2025-01-22',
                 'deprecate_date' => '',

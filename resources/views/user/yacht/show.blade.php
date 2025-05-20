@@ -113,13 +113,28 @@
                 @else
                     <span>None</span>
                 @endif
-    </span>
+            </span>
         </div>
 
-        </span>
-    </div>
+        <!-- Yacht Crew -->
+        <hr class="mb-6">
+
+        <div class="flex items-start">
+            <span class="w-48 font-medium">Crew:</span>
+            <span class="flex flex-col">
+        @if(!empty($yacht->crewList))
+                    @foreach($yacht->crewList as $crew)
+                        <span class="font-semibold">{{ $crew->id ?? 'Unnamed Crew' }}</span>
+                        <span class="font-semibold">{{ $crew->name ?? 'Unnamed Crew' }}</span>
+                    @endforeach
+                @else
+                    <span>None</span>
+                @endif
+            </span>
+        </div>
 
 
     </div>
+
 
 </x-user-layout>

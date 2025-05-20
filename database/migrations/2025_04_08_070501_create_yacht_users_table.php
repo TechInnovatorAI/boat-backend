@@ -5,16 +5,14 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('document_structures', function (Blueprint $table) {
+        Schema::create('yacht_users', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('yacht_id')->constrained('yachts')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('status_id', 255)->nullable(); // application status
             $table->timestamps();
-            $table->string('level');
-            $table->string('name');
         });
     }
 
@@ -23,6 +21,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('document_structures');
+        Schema::dropIfExists('yacht_users');
     }
 };

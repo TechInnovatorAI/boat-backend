@@ -31,6 +31,7 @@
                     <thead>
                     <tr>
                         <th class="thl">Type</th>
+                        <th class="thl">Short Name</th>
                         <th class="thl">Make</th>
                         <th class="thc">Model</th>
                         <th class="thl">Builder</th>
@@ -41,10 +42,11 @@
                     <tbody>
                     @forelse($yachtModels as $yachtModel)
                         <tr>
-                            <td class="tdl">{{ $yachtModel->type->name ?? '-' }}</td>
-                            <td class="tdl">{{ $yachtModel->make->name ?? '-' }}</td>
-                            <td class="tdc">{{ $yachtModel->name ?? '-' }}</td>
-                            <td class="tdl">{{ $yachtModel->company->name }}</td>
+                            <td class="tdl">{{ $yachtModel->type ?? '-' }}</td>
+                            <td class="tdl">{{ $yachtModel->shortName ?? '-' }}</td>
+                            <td class="tdl">{{ $yachtModel->make ?? '-' }}</td>
+                            <td class="tdc">{{ $yachtModel->model ?? '-' }}</td>
+                            <td class="tdl">{{ $yachtModel->company }}</td>
 
                             <td class="px-6 py-4">
                                 <a href="{{ route('admin.yacht.show', $yachtModel->id) }}"

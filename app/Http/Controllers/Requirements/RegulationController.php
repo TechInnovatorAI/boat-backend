@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Requirements;
 
 use App\Models\Clause;
-use App\Models\ClauseText;
+use App\Models\DocumentNode;
+use App\Models\RegulationClause;
 use App\Models\Country;
 use App\Models\Language;
 use App\Models\Regulation;
@@ -28,27 +29,86 @@ class RegulationController extends Controller
         ]);
     }
 
-    public function show($id)
+    // Controller method
+    public function show($regulationId)
     {
+        $languageId = 1;
 
-        $languageId = 1; // English language
+        /* Works but is chldren functionin DocumentNode repleaces query here
+                $rootNodes = DocumentNode::whereNull('parent_id')
+                    ->whereHasMorph('documentable', [RegulationClause::class], function ($query) use ($regulationId) {
+                        $query->where('regulation_id', $regulationId);
+                    })
+                    ->with(['documentable' => function ($query) {
+                        $query->where('language_id', 1);
+                    }, 'children'])
+                    ->orderBy('sort_order')
+                    ->get();
+        */
 
-        $regulation = Regulation::findOrFail($id);
-        $clauses = Clause::where('regulation_id', $id)->get();
-        $clauseTexts = [];
+        $rootNodes = DocumentNode::whereNull('parent_id')
+            ->whereHasMorph('documentable', [RegulationClause::class], function ($query) use ($regulationId) {
+                $query->where('regulation_id', $regulationId);
+            })
+            ->with('children') // eager load children for recursive traversal
+            ->orderBy('sort_order')
+            ->get();
 
-        foreach ($clauses as $clause) {
-            $clauseTexts[$clause->id] = ClauseText::where('clause_id', $clause->id)
-                ->where('language_id', $languageId)
-                ->get();
+
+        $mapNode = function ($node) use (&$mapNode, $regulationId, $languageId) {
+            $clause = $node->clauseFor($regulationId, $languageId)->first();
+
+            /* Never workde
+           $node->clauseFor($regId, $langId)->first()?->text;
+            */
+
+            return [
+                'id' => $node->id,
+                'node_type' => $node->node_type,
+                'label' => $node->label,
+                'text' => optional($clause)->text,
+                'language_id' => optional($clause)->language_id,
+                'children' => $node->children->map(fn($child) => $mapNode($child))->values()->all(),
+            ];
         };
 
-        return view('admin.requirement.regulation.show', [
-            'regulation' => $regulation,
-            'clauses' => $clauses,
-            'clauseTexts' => $clauseTexts,
-        ]);
+        $structured = $rootNodes->map($mapNode)->values()->all();
+
+        return response()->json($structured);
+
+        /*
+        // Recursive function to map nodes and their children
+        $mapNode = function ($node) use (&$mapNode) {
+            return [
+                'id' => $node->id,
+                'node_type' => $node->node_type,
+                'label' => $node->label,
+                'text' => optional($node->documentable)->text, // safe access to RegulationClause text
+                'language_id' => optional($node->documentable)->language_id,
+                'children' => $node->children->map($mapNode)->values()->all(), // recursively map children
+            ];
+        };
+
+        // Map all root nodes
+        $result = $rootNodes->map($mapNode)->values()->all();
+
+        return response()->json($result);
+   */
     }
+
+    protected function transformNode(DocumentNode $node)
+    {
+        return [
+            'id' => $node->id,
+            'node_type' => $node->node_type,
+            'label' => $node->label,
+            'text' => optional($node->documentable)->text, // nullable if no matching language
+            'children' => $node->children->map(function ($child) {
+                return $this->transformNode($child);
+            }),
+        ];
+    }
+
 
     public function create()
     {

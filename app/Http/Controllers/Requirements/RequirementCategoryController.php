@@ -20,8 +20,6 @@ class RequirementCategoryController extends Controller
     {
         $requirementCategories = RequirementCategory::orderBy('name', 'asc')->paginate(100);
 
-        //       dd($requirementCategories);
-
         return view('admin.requirement.category.index', [
             'requirementCategories' => $requirementCategories,
         ]);
@@ -50,10 +48,14 @@ class RequirementCategoryController extends Controller
     public function show($id)
     {
         $requirementCategory = RequirementCategory::findOrFail($id);
-        
+
+        //  uses "dynamic model instantiation"
+        $items = app($requirementCategory->model_type)
+            ->get();
+
         return view('admin.requirement.category.show', [
                 'requirementCategory' => $requirementCategory,
-
+                'items' => $items,
             ]
         );
     }

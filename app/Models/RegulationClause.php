@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ClauseText extends Model
+class RegulationClause extends Model
 {
     protected $fillable = [
         'text',
@@ -26,8 +26,21 @@ class ClauseText extends Model
         return $this->belongsTo(Clause::class, 'clause_id');
     }
 
+    /* remove
     public function regulationStructures()
     {
         return $this->belongsTo(RegulationStructure::class);
     }
+*/
+    public function documentNode()
+    {
+        return $this->belongsTo(DocumentNode::class, 'document_node_id');
+    }
+
+    public function documentNodes()
+    {
+        return $this->morphMany(DocumentNode::class, 'documentable');
+    }
+
+
 }

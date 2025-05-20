@@ -260,7 +260,7 @@ Route::any('/assay-template/manage/{templateId}', [AssayTemplateController::clas
 Route::get('/assay-template/column/delete/{templateId}', [AssayTemplateController::class, 'columnDelete'])->name('AssayTemplateColumnDelete');
 ##endregion // Products - Diagnostic
 
-#region Requirement Categories
+#region Requirements
 Route::group(['middleware' => 'auth', 'prefix' => 'requirements'], function () {
     // Regulations
     Route::get('/', [RequirementCategoryController::class, 'index'])->name('requirement.category.index');
@@ -271,7 +271,6 @@ Route::group(['middleware' => 'auth', 'prefix' => 'requirements'], function () {
 
 #region Regulations
 Route::group(['middleware' => 'auth', 'prefix' => 'regulations'], function () {
-    // Regulations
     Route::get('/', [RegulationController::class, 'index'])->name('regulations.index');
     Route::get('/create', [RegulationController::class, 'create'])->name('regulations.create');
     Route::get('/{id}', [RegulationController::class, 'show'])->name('regulations.show');
@@ -333,7 +332,7 @@ Route::get('/user-subscriptions/{id}', [UserSubscriptionsController::class, 'man
 #endregion
 
 #region Master Data
-// Country Routes
+#region Country Routes
 Route::get('/country/list', [CountryController::class, 'index'])->name('CountryList');
 
 // Subregion Routes
@@ -365,13 +364,12 @@ Route::get('/results/view/{id}', [ResultController::class, 'view']);
 // Result Master Assay Routes
 Route::get('/results-master-assay/list', [ResultMasterAssayController::class, 'index'])->name('ResultMasterAssayList');
 Route::get('/results-master-assay/view/{id}', [ResultMasterAssayController::class, 'view']);
-#endregion // Results
+#endregion
 
 #region Auth Routes (including logout)
 Auth::routes();
 #endregion
 
-#region Admin Yachts
 #region Yacht Model by make
 Route::get('/get-yacht-models/{makeId}', [CatalogYachtModelController::class, 'getByMake']);
 #endregion
@@ -386,14 +384,14 @@ Route::put('/yacht/{id}/edit', [CatalogYachtModelController::class, 'update'])->
 #endregion
 #endregion
 
-#region Customers
+#region Users
 #region Profile
 Route::get('/profile', [ProfileController::class, 'show'])->name('user.profile.show');
 Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('user.profile.edit');
 Route::put('/profile/edit', [ProfileController::class, 'update'])->name('user.profile.update');
 #endregion
 
-#region Requirements
+#region Owner
 Route::get('/user/requirements', [UserRequirementController::class, 'index'])->name('user.requirement.index');
 Route::get('/user/requirements/{id}', [UserRequirementController::class, 'show'])->name('user.requirement.show');
 Route::get('user/requirement/create/', [UserRequirementController::class, 'create'])->name('user.requirement.create');
@@ -416,3 +414,6 @@ Route::get('/user/yacht/{id}', [UserYachtController::class, 'show'])->name('user
 Route::get('/user/yacht/{id}/edit', [UserYachtController::class, 'edit'])->name('user.yacht.edit');
 Route::put('/user/yacht/{id}/edit', [UserYachtController::class, 'update'])->name('user.yacht.update');
 #endregion
+#endregion
+
+#region Crew

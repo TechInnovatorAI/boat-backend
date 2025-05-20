@@ -3,19 +3,20 @@
 namespace Database\Seeders;
 
 use App\Models\Yacht;
+use App\Models\YachtUser;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class YachtCrewSeeder extends Seeder
+class YachtUserSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        \App\Models\YachtCrew::query()->delete();
+        \App\Models\YachtUser::query()->delete();
 
-        $yachts = [
+        $yachtCrews = [
 
             [
                 'id' => 1,
@@ -38,7 +39,7 @@ class YachtCrewSeeder extends Seeder
         ];
 
         foreach ($yachtCrews as $key => $yachtCrew) {
-            YachtCrew::create($yachtCrew);
+            YachtUser::create($yachtCrew);
         }
     }
 }

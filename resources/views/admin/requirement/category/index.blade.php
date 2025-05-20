@@ -35,9 +35,12 @@
                             <p>Copy code from Teams for requirements children</p>
                         </td>
                         <td class="tdc">
-                            <a href="{{ url('requirements/'.$requirementCategory->id.'/edit') }}" class="">Edit</a>
-                            <a href="{{ url('requirements/'.$requirementCategory->id.'/delete') }}" class="">Delete</a>
-                            <a href="{{ url('requirements/'.$requirementCategory->id) }}" class="">View</a>
+                            <div class="flex space-x-2">
+                                <a href="{{ url('requirements/'.$requirementCategory->id.'/edit') }}" class="">Edit</a>
+                                <a href="{{ url('requirements/'.$requirementCategory->id.'/delete') }}"
+                                   class="">Delete</a>
+                                <a href="{{ url('requirements/'.$requirementCategory->id) }}" class="">View</a>
+                                <div>
                         </td>
                     </tr>
                 @endforeach

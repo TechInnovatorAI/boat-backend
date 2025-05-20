@@ -9,12 +9,13 @@ class RequirementCategory extends Model
 {
     protected $fillable = [
         'name',
-        'description'
+        'description',
+        'model_type' //  used for "dynamic model instantiation"
     ];
 
-    public function regulations()
+    public function items()
     {
-        return $this->hasMany(Regulation::class);
+        return $this->hasMany($this->model_type, 'requirement_category_id');
     }
 
 }
