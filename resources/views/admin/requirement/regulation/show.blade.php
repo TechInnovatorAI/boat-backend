@@ -1,41 +1,18 @@
 <x-admin-layout>
     <div class="nav-1">
-        <h2 class="grow">Regulation: {{ $regulation->title }}</h2>
-        <a href="{{ route('clauses.create', $regulation->id) }}">Add Clause</a>
+        <h2 class="grow">Regulation: {{ $regulationTitle->text }}</h2>
     </div>
-    <div class="bg-gray-200 p-4 rounded">
-        <p><strong>Requirement Category: </strong>{{ $regulation->requirementCategory->name }}</p>
-        <p><strong>Regulator: </strong>{{ $regulation->company->name }}</p>
-        <p><strong>Reference: </strong>{{ $regulation->reference }}</p>
-        <p><strong>Country: </strong>{{ $regulation->country->name }}</p>
-        <p><strong>Version: </strong>{{ $regulation->version }}</p>
-        <p><strong>Issue Date: </strong>{{ $regulation->issue_date }}</p>
-        <p><strong>Web link: </strong>{{ $regulation->url }}</p>
-
-    </div>
-    <nav class="nav-1">
-    </nav>
     <div>
-        <table>
-            <thead class="thead">
-            <tr>
-                <th class="td-center">Clause</th>
-                <th class="td-left">Text</th>
-            </tr>
-            </thead>
+        <div class="max-w-4xl mx-auto p-6 bg-white shadow rounded">
+            <h1 class="text-2xl font-bold mb-4">Regulation Structure</h1>
 
-            <tbody>
+            <ul class="space-y-2">
+                @foreach ($structure as $node)
+                    @include('admin.requirement.regulation.partials.node', ['node' => $node])
+                @endforeach
+            </ul>
+        </div>
 
-            @foreach ($clauses as $clause)
-                <tr class="">
-                    <td class="tdl">{{ $clause->clause_ref }}</td>
-                    @foreach ($clauseTexts[$clause->id] ?? [] as $text)
-                        <td class="tdl">{{ $text->text }}</td> {{-- Display only English clause text --}}
-            @endforeach
-            @endforeach
-
-
-            </tbody>
-        </table>
     </div>
-    </x-layout-public>
+
+</x-admin-layout>

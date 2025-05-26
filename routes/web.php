@@ -275,12 +275,17 @@ Route::group(['middleware' => 'auth', 'prefix' => 'regulations'], function () {
     Route::get('/create', [RegulationController::class, 'create'])->name('regulations.create');
     Route::get('/{id}', [RegulationController::class, 'show'])->name('regulations.show');
     Route::post('', [RegulationController::class, 'store'])->name('regulation.store');
-    // Clauses
-    Route::post('/{id}', [ClauseController::class, 'store'])->name('clause.store');
-    Route::get('/{id}/clause/create', [ClauseController::class, 'create'])->name('clauses.create');
-    Route::get('/clauses/{id}', [ClauseController::class, 'show'])->name('clauses.show');
-    // Regulation Sections
-//    Route::get('/{id}/section/create', [RegulationStructureController::class, 'create'])->name('clauses.create');
+    Route::get('/{regulation}/edit', [RegulationController::class, 'edit'])->name('regulation.edit');
+
+    Route::get('/{regulation}/editText', [RegulationController::class, 'edit'])->name('regulationText.edit');
+
+    Route::get('/create_child', [RegulationController::class, 'createChild'])->name('regulation.create_child');
+
+    Route::get('/api/regulations/{id}', [RegulationController::class, 'getRegulationJson']);
+
+    Route::put('/api/regulation-texts/{id}', [RegulationController::class, 'updateClause']);
+    Route::post('/api/regulation-texts', [RegulationController::class, 'storeClause']);
+
 });
 #endregion Regulations
 #endregion Requirements

@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
             RequirementCategoriesTableSeeder::class,
             RegulationTableSeeder::class, // has foreign key dependency on Language
             DocumentNodeSeeder::class,
-            RegulationClauseSeeder::class, // has foreign key dependency on Language & Clause
+            RegulationTextSeeder::class, // has foreign key dependency on Language & Clause
             StatusTableSeeder::class, // must be loaded before User Requirements as have foreign key dependency
             // --- SPATIE PERMISSIONS ---
             // + load core spatie tables

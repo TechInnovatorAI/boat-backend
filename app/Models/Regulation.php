@@ -34,9 +34,9 @@ class Regulation extends Model
         return $this->hasMany(Clause::class);
     }
 
-    public function regulationStructures()
+    public function regulationTexts()
     {
-        return $this->hasMany(RegulationStructure::class);
+        return $this->hasMany(RegulationText::class);
     }
 
     public function country()
@@ -48,12 +48,6 @@ class Regulation extends Model
     {
         return $this->belongsTo(Company::class);
     }
-
-    public function documentNodes()
-    {
-        return $this->morphMany(DocumentNode::class, 'documentable');
-    }
-
 
     public function requirementCategory()
     {

@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Requirements;
 
 use App\Models\Clause;
 use App\Models\DocumentNode;
-use App\Models\RegulationClause;
+use App\Models\RegulationText;
 use App\Models\Country;
 use App\Models\Language;
 use App\Models\Regulation;
@@ -29,87 +29,6 @@ class RegulationController extends Controller
         ]);
     }
 
-    // Controller method
-    public function show($regulationId)
-    {
-        $languageId = 1;
-
-        /* Works but is chldren functionin DocumentNode repleaces query here
-                $rootNodes = DocumentNode::whereNull('parent_id')
-                    ->whereHasMorph('documentable', [RegulationClause::class], function ($query) use ($regulationId) {
-                        $query->where('regulation_id', $regulationId);
-                    })
-                    ->with(['documentable' => function ($query) {
-                        $query->where('language_id', 1);
-                    }, 'children'])
-                    ->orderBy('sort_order')
-                    ->get();
-        */
-
-        $rootNodes = DocumentNode::whereNull('parent_id')
-            ->whereHasMorph('documentable', [RegulationClause::class], function ($query) use ($regulationId) {
-                $query->where('regulation_id', $regulationId);
-            })
-            ->with('children') // eager load children for recursive traversal
-            ->orderBy('sort_order')
-            ->get();
-
-
-        $mapNode = function ($node) use (&$mapNode, $regulationId, $languageId) {
-            $clause = $node->clauseFor($regulationId, $languageId)->first();
-
-            /* Never workde
-           $node->clauseFor($regId, $langId)->first()?->text;
-            */
-
-            return [
-                'id' => $node->id,
-                'node_type' => $node->node_type,
-                'label' => $node->label,
-                'text' => optional($clause)->text,
-                'language_id' => optional($clause)->language_id,
-                'children' => $node->children->map(fn($child) => $mapNode($child))->values()->all(),
-            ];
-        };
-
-        $structured = $rootNodes->map($mapNode)->values()->all();
-
-        return response()->json($structured);
-
-        /*
-        // Recursive function to map nodes and their children
-        $mapNode = function ($node) use (&$mapNode) {
-            return [
-                'id' => $node->id,
-                'node_type' => $node->node_type,
-                'label' => $node->label,
-                'text' => optional($node->documentable)->text, // safe access to RegulationClause text
-                'language_id' => optional($node->documentable)->language_id,
-                'children' => $node->children->map($mapNode)->values()->all(), // recursively map children
-            ];
-        };
-
-        // Map all root nodes
-        $result = $rootNodes->map($mapNode)->values()->all();
-
-        return response()->json($result);
-   */
-    }
-
-    protected function transformNode(DocumentNode $node)
-    {
-        return [
-            'id' => $node->id,
-            'node_type' => $node->node_type,
-            'label' => $node->label,
-            'text' => optional($node->documentable)->text, // nullable if no matching language
-            'children' => $node->children->map(function ($child) {
-                return $this->transformNode($child);
-            }),
-        ];
-    }
-
-
     public function create()
     {
         $countries = Country::all();
@@ -119,6 +38,41 @@ class RegulationController extends Controller
             'languages' => $languages,
             'countries' => $countries
         ]);
+    }
+
+    public function show($regulationId)
+    {
+        $languageId = 1;
+        $regulationTitle = RegulationText::title($regulationId, $languageId)->first();;
+
+        // Load root-level nodes (no parent), eager load children recursively
+        $parent_id = RegulationText::title($regulationId, $languageId);
+
+        $structured = $parent_id->map(fn($parent) => $this->buildNode($parent, $regulationId, $languageId));
+
+        return view('admin.requirement.regulation.show', [
+            'regulationTitle' => $regulationTitle,
+            'regulationId' => $regulationId,
+            'languageId' => $languageId,
+            'structure' => $structured,
+        ]);
+    }
+
+    protected function buildNode(RegulationText $node, $regulationId, $languageId)
+    {
+        $parent = $node->clauseFor($regulationId, $languageId)->get();
+
+        return [
+            'id' => $node->id,
+            'texts' => $parent->map(function ($text) {
+                return [
+                    'id' => $text->id,
+                    'reference' => $text->reference,
+                    'text' => $text->text,
+                ];
+            }),
+            'children' => $node->children->map(fn($child) => $this->buildNode($child, $regulationId, $languageId)),
+        ];
     }
 
     public function store(Request $request)
@@ -140,4 +94,41 @@ class RegulationController extends Controller
 
         return redirect()->route('admin.regulations.index');
     }
+
+    public function edit($regulationId)
+    {
+        return view('admin.requirement.regulation.edit', compact('regulationId'));
+    }
+
+    // Regulation Text Controllers
+    public function createRegulationText($regulationId)
+    {
+        return view('admin.requirement.regulation.edit', compact('regulationId'));
+    }
+
+    public function storeRegulationText(Request $request)
+    {
+        $clause = RegulationText::create([
+            'regulation_id' => $request->input('regulation_id'),
+            'language_id' => $request->input('language_id'),
+            'parent_id' => $request->input('parent_id'),
+            'reference' => $request->input('reference'),
+            'text' => $request->input('text'),
+            'sort_order' => $request->input('sort_order', 0),
+        ]);
+
+        return response()->json(['success' => true, 'clause' => $clause]);
+    }
+
+    public function editRegulationText(Request $request, $id)
+    {
+        $clause = RegulationText::findOrFail($id);
+        $clause->update([
+            'reference' => $request->input('reference'),
+            'text' => $request->input('text'),
+        ]);
+
+        return response()->json(['success' => true]);
+    }
+
 }
