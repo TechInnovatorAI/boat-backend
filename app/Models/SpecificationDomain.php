@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class SpecificationDomain extends Model
+{
+    protected $fillable = [
+        'specification_source_id',
+        'reference',
+        'title',
+        'company_id',
+        'language_id',
+        'country_id',
+        'version',
+        'issue_date',
+        'deprecate_date',
+        'current',
+        'url'
+    ];
+
+    /** @use HasFactory<\Database\Factories\RegulationFactory> */
+    use HasFactory;
+
+    public function language()
+    {
+        $this->belongsTo(Language::class);
+    }
+
+    public function nodes()
+    {
+        return $this->hasMany(RequirementTextNode::class);
+    }
+
+    public function country()
+    {
+        return $this->belongsTo(Country::class);
+    }
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+
+    public function source()
+    {
+        return $this->belongsTo(SpecificationSource::class, 'specification_source_id', 'id');
+    }
+
+
+}

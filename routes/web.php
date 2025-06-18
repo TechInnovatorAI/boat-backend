@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Controllers\Requirements\RequirementSourceController;
+use App\Http\Controllers\Requirements\RequirementTextController;
+use App\Http\Controllers\Specifications\SpecificationCategoryController;
+use App\Http\Controllers\Specifications\SpecificationDomainController;
+use App\Http\Controllers\Specifications\SpecificationSourceController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -261,34 +266,75 @@ Route::get('/assay-template/column/delete/{templateId}', [AssayTemplateControlle
 ##endregion // Products - Diagnostic
 
 #region Requirements
-Route::group(['middleware' => 'auth', 'prefix' => 'requirements'], function () {
+#region Categories
+Route::group(['middleware' => 'auth', 'prefix' => 'requirement_category'], function () {
     // Regulations
     Route::get('/', [RequirementCategoryController::class, 'index'])->name('requirement.category.index');
-    Route::get('/create', [RequirementCategoryController::class, 'create'])->name('requirementCategory.create');
-    Route::get('/{id}', [RequirementCategoryController::class, 'show'])->name('requirementCategory.show');
-    Route::post('', [RequirementCategoryController::class, 'store'])->name('requirementCategory.store');
+    Route::get('/create', [RequirementCategoryController::class, 'create'])->name('requirement.category.create');
+    Route::post('', [RequirementCategoryController::class, 'store'])->name('requirement.category.store');
+    Route::get('/{id}', [RequirementCategoryController::class, 'show'])->name('requirement.category.show');
 });
+#endregion
 
-#region Regulations
-Route::group(['middleware' => 'auth', 'prefix' => 'regulations'], function () {
-    Route::get('/', [RegulationController::class, 'index'])->name('regulations.index');
-    Route::get('/create', [RegulationController::class, 'create'])->name('regulations.create');
-    Route::get('/{id}', [RegulationController::class, 'show'])->name('regulations.show');
-    Route::post('', [RegulationController::class, 'store'])->name('regulation.store');
-    Route::get('/{regulation}/edit', [RegulationController::class, 'edit'])->name('regulation.edit');
+#region Sources
+Route::group(['middleware' => 'auth', 'prefix' => 'requirements'], function () {
+    Route::post('', [RequirementSourceController::class, 'store'])->name('requirement.source.store');
+    Route::get('/{requirementCategoryId}/create', [RequirementSourceController::class, 'create'])->name('requirement.source.create');
 
-    Route::get('/{regulation}/editText', [RegulationController::class, 'edit'])->name('regulationText.edit');
+    Route::get('/{id}', [RequirementSourceController::class, 'index'])->name('requirements.index');
 
-    Route::get('/create_child', [RegulationController::class, 'createChild'])->name('regulation.create_child');
-
-    Route::get('/api/regulations/{id}', [RegulationController::class, 'getRegulationJson']);
-
-    Route::put('/api/regulation-texts/{id}', [RegulationController::class, 'updateClause']);
-    Route::post('/api/regulation-texts', [RegulationController::class, 'storeClause']);
+    Route::get('/xx/{id}', [RequirementSourceController::class, 'show'])->name('requirement.show');
+    Route::get('/{id}/edit', [RequirementSourceController::class, 'edit'])->name('requirement.edit');
+    Route::get('/{id}/editText', [RequirementSourceController::class, 'edit'])->name('regulationText.edit');
+    Route::get('/create_child', [RequirementSourceController::class, 'createChild'])->name('regulation.create_child');
 
 });
-#endregion Regulations
-#endregion Requirements
+#endregion
+
+#region Texts
+Route::get('/requirement-text/create/{parentId}', [RequirementTextController::class, 'createChild'])->name('requirement.text.create');
+Route::post('/requirement-text/store', [RequirementTextController::class, 'storeChild'])->name('requirement.text.store');
+Route::post('/requirement-text/edit/{id}', [RequirementTextController::class, 'edit'])->name('requirement.text.edit');
+#endregion
+
+#endregion // end requirements
+
+#region Specifications
+#region Categories
+Route::group(['middleware' => 'auth', 'prefix' => 'specification_category'], function () {
+    Route::get('/', [SpecificationCategoryController::class, 'index'])->name('specification.category.index');
+    Route::get('/create', [SpecificationCategoryController::class, 'create'])->name('specification.category.create');
+    Route::post('', [SpecificationCategoryController::class, 'store'])->name('specification.category.store');
+    Route::get('/{id}', [SpecificationCategoryController::class, 'show'])->name('specification.category.show');
+});
+#endregion
+#region Sources
+Route::group(['middleware' => 'auth', 'prefix' => 'specifications'], function () {
+    Route::post('', [SpecificationSourceController::class, 'store'])->name('specification.source.store');
+    Route::get('/{specificationCategoryId}/create', [SpecificationSourceController::class, 'create'])->name('specification.source.create');
+
+    Route::get('/{id}', [SpecificationSourceController::class, 'index'])->name('specification.index');
+
+    Route::get('/xx/{id}', [SpecificationSourceController::class, 'show'])->name('specification.show');
+    Route::get('/{id}/edit', [SpecificationSourceController::class, 'edit'])->name('specification.edit');
+    Route::get('/{id}/editText', [SpecificationSourceController::class, 'edit'])->name('specification.text.edit');
+    Route::get('/create_child', [SpecificationSourceController::class, 'createChild'])->name('specification.create_child');
+});
+#endregion
+#region Domains
+Route::group(['middleware' => 'auth', 'prefix' => 'specification_domain'], function () {
+    Route::post('', [SpecificationDomainController::class, 'store'])->name('specification.domain.store');
+    Route::get('/{specificationCategoryId}/create', [SpecificationSourceController::class, 'create'])->name('specification.domain.create');
+
+    Route::get('/{id}', [SpecificationDomainController::class, 'index'])->name('specification.domain.index');
+
+    Route::get('/xx/{id}', [SpecificationDomainController::class, 'show'])->name('specification.domain.show');
+    Route::get('/{id}/edit', [SpecificationDomainController::class, 'edit'])->name('specification.domain.edit');
+    Route::get('/{id}/editText', [SpecificationDomainController::class, 'edit'])->name('specification.domain.text.edit');
+    Route::get('/create_child', [SpecificationDomainController::class, 'createChild'])->name('specification.domain.create_child');
+});
+#endregion
+#endregion // end specifications
 
 #region UOM Routes
 // Unit routes
@@ -396,7 +442,7 @@ Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('user.prof
 Route::put('/profile/edit', [ProfileController::class, 'update'])->name('user.profile.update');
 #endregion
 
-#region Owner
+#region Requirements
 Route::get('/user/requirements', [UserRequirementController::class, 'index'])->name('user.requirement.index');
 Route::get('/user/requirements/{id}', [UserRequirementController::class, 'show'])->name('user.requirement.show');
 Route::get('user/requirement/create/', [UserRequirementController::class, 'create'])->name('user.requirement.create');

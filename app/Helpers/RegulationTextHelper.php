@@ -2,13 +2,13 @@
 
 namespace App\Helpers;
 
-use App\Models\RegulationText;
+use App\Models\RequirementText;
 
 class RegulationTextHelper
 {
     public static function translateTree(int $regulationId, int $sourceLanguageId, int $targetLanguageId)
     {
-        $sourceNodes = RegulationText::where('regulation_id', $regulationId)
+        $sourceNodes = RequirementText::where('regulation_id', $regulationId)
             ->where('language_id', $sourceLanguageId)
             ->whereNull('source_id') // originals only
             ->orderBy('parent_id')
@@ -17,7 +17,7 @@ class RegulationTextHelper
         $idMap = [];
 
         foreach ($sourceNodes as $source) {
-            $translated = new RegulationText([
+            $translated = new RequirementText([
                 'regulation_id' => $source->regulation_id,
                 'language_id' => $targetLanguageId,
                 'source_id' => $source->id,

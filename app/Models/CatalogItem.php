@@ -34,4 +34,10 @@ class CatalogItem extends Model
     {
         return $this->belongsTo(CatalogSystem::class, 'system_id');
     }
+
+    public function userSystemNode()
+    {
+        return $this->hasMany(UserSystemNode::class);
+    }
+
 }

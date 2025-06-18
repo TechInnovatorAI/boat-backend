@@ -7,8 +7,8 @@
             @endif
 
             <div class="px-2 flex justify-between mt-3 h-8">
-                <h3 class="py-1">Requirement Categories</h3>
-                <a href="{{ url('requirements/create') }}" class="btn-yt1">Create Category</a>
+                <h3 class="py-1">Requirement Categories </h3>
+                <a href="{{ route('requirement.category.create') }}" class="btn-yt1">Create Category</a>
             </div>
     </section>
     <section>
@@ -19,7 +19,6 @@
                     <th class="thc">id</th>
                     <th class="thl">Name</th>
                     <th class="thl flex-1">Description</th>
-                    <th class="thl">Roles</th>
                     <th class="thc">Action</th>
                 </tr>
                 </thead>
@@ -31,15 +30,12 @@
                         <td class="tdc" name="id">{{ $requirementCategory->id }}</td>
                         <td class="tdl">{{ $requirementCategory->name }}</td>
                         <td class="tdl flex-1">{{ $requirementCategory->description }}</td>
-                        <td class="tdl">
-                            <p>Copy code from Teams for requirements children</p>
-                        </td>
                         <td class="tdc">
                             <div class="flex space-x-2">
                                 <a href="{{ url('requirements/'.$requirementCategory->id.'/edit') }}" class="">Edit</a>
                                 <a href="{{ url('requirements/'.$requirementCategory->id.'/delete') }}"
                                    class="">Delete</a>
-                                <a href="{{ url('requirements/'.$requirementCategory->id) }}" class="">View</a>
+                                <a href="{{ url('requirement_category/'.$requirementCategory->id) }}" class="">View</a>
                                 <div>
                         </td>
                     </tr>

@@ -42,22 +42,20 @@ class RequirementCategoryController extends Controller
             'description' => $request->description,
         ]);
 
-        return redirect('requirements')->with('status', 'Requirement category successfully created');
+        return redirect()->route('requirement.category.index')
+            ->with('status', 'Requirement category successfully created');
     }
 
     public function show($id)
     {
         $requirementCategory = RequirementCategory::findOrFail($id);
 
-        //  uses "dynamic model instantiation"
-        $items = app($requirementCategory->model_type)
-            ->get();
+        $requirementSources = $requirementCategory->Sources;
 
         return view('admin.requirement.category.show', [
                 'requirementCategory' => $requirementCategory,
-                'items' => $items,
+                'requirementSources' => $requirementSources,
             ]
         );
     }
-
 }

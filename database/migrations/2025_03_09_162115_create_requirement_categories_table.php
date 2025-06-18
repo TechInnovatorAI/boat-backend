@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->timestamps();
             $table->string('name');
             $table->string('description');
-            $table->string('model_type'); // e.g. App\Models\Regulation
+            //     $table->string('model_type'); // e.g. App\Models\Regulation
         });
     }
 

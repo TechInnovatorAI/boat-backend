@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\CatalogItem;
-use App\Models\Regulation;
+use App\Models\RequirementSource;
 use App\Models\YachtSystemItem;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -41,10 +41,18 @@ class DatabaseSeeder extends Seeder
             UnitTableSeeder::class,
             UnitTableSeeder::class,
             // Requirements
-            RequirementCategoriesTableSeeder::class,
-            RegulationTableSeeder::class, // has foreign key dependency on Language
-            DocumentNodeSeeder::class,
-            RegulationTextSeeder::class, // has foreign key dependency on Language & Clause
+            RequirementCategoriesSeeder::class,
+            RequirementSourceSeeder::class, // has foreign key dependency on Language
+            RequirementTextNodeSeeder::class,
+            RequirementTextSeeder::class, // has foreign key dependency on Language & Clause
+            // Specifications
+            SpecificationCategoriesSeeder::class,
+            SpecificationSourceSeeder::class,
+            SpecificationDomainSeeder::class,
+            SpecificationNodeSeeder::class,
+            //RequirementTextNodeSeeder::class,
+            //RequirementTextSeeder::class, // has foreign key dependency on Language & Clause
+            //Status table
             StatusTableSeeder::class, // must be loaded before User Requirements as have foreign key dependency
             // --- SPATIE PERMISSIONS ---
             // + load core spatie tables
@@ -79,6 +87,9 @@ class DatabaseSeeder extends Seeder
             YachtUserSeeder::class,
             YachtCrewsSeeder::class,
             YachtTripsSeeder::class,
+
+            // --- User Specification Data ---
+            UserSystemNodeSeeder::class,
         ]);
 
 //		$this->call(ResultTableSeeder::class);

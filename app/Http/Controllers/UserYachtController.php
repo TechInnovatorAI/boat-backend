@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Country;
+use App\Models\UserSystemNode;
 use App\Models\Yacht;
 use App\Models\CatalogMake;
 use App\Models\CatalogModel;
@@ -70,10 +71,7 @@ class UserYachtController extends Controller
         $userId = auth()->id();
 
         $yacht = Yacht::with([
-            'catalogItem.catalogModel.catalogMake.company', // calls yacht model, make, builder(company) via item
-            // 'yachtSystems.yachtSystemItems.catalogItem.catalogModel.catalogMake', // calls Items within a System for
-            // yacht
-            // 'yachtSystems.catalogSystem', // calls System Name
+            'catalogItem.catalogModel.catalogMake.company',
             'yachtCrew', // calls crew list
         ])->findOrFail($id);
 
@@ -108,11 +106,18 @@ class UserYachtController extends Controller
             })->toArray(),
         ];
 
+        $rootNodes = UserSystemNode::with(['children.children.children', 'item'])
+            ->where('yacht_id', $yacht->id)
+            ->whereNull('parent_id')
+            ->get();
+
+
         $yachtObject = json_decode(json_encode($yachtData));
 
         return view('user.yacht.show', [
             'yacht' => $yachtObject,
             'userId' => $userId,
+            'rootNodes' => $rootNodes,
         ]);
     }
 

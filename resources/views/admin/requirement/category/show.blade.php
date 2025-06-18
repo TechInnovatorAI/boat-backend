@@ -1,32 +1,30 @@
 <x-admin-layout>
-    <div class="nav-1">
-        <h2 class="grow">Requirement Category</h2>
-        <a href="{{ route('requirementCategory.create', $requirementCategory->id) }}">Create Regulation XX Broken XX</a>
-    </div>
 
-    <div class="bg-gray-200 p-4 rounded">
-        <div class="flex">
-            <p class="w-36 font-bold">Category: </p>
-            <p>{{ $requirementCategory->name }}</p>
-        </div>
-        <div class="flex">
-            <p class="w-36 font-bold">Description: </p>
-            <p>{{ $requirementCategory->description }}</p>
-        </div>
-    </div>
-
-    @if($items->count())
-        <ul class="mt-4 space-y-2">
-            @foreach($items as $item)
-                <li class="p-4 bg-white shadow rounded">
-                    <strong>{{ $item->reference ?? 'Item' }}</strong> – {{ $item->title ?? '' }}
-                    <a href="{{ url('regulations/' . $item->id) }}" class="">View</a>
-
-                </li>
-            @endforeach
-        </ul>
-    @else
-        <p class="text-gray-500 mt-4">No items found in this category.</p>
+    @if (session('status'))
+        <div class="text-green-500">{{ session('status') }}</div>
     @endif
+
+    <div class="px-2 flex justify-between mt-3 h-8">
+        <h2>Available {{ $requirementCategory->name  }} Requirement</h2>
+        <a href="{{ route('requirement.source.create', ['requirementCategoryId' => $requirementCategory->id]) }}"
+           class="btn-yt1">Create New Source</a>
+    </div>
+
+
+    <ul>
+        @foreach($requirementSources as $requirement)
+            <li class="mb-3 p-2">
+                <x-card class=""
+                        href="{{ route('requirement.show', $requirement['id']) }}"
+                        :highlight="$requirement['title']">
+                    <div>
+                        <h3 class="p-2">{{ $requirement['title'] }}</h3>
+                        <p class="p-2">Version: {{ $requirement['version'] }}, Issue
+                            Date: {{ $requirement['issue_date'] }}</p>
+                    </div>
+                </x-card>
+            </li>
+        @endforeach
+    </ul>
 
 </x-admin-layout>

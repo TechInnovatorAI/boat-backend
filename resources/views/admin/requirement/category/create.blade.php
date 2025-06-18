@@ -2,12 +2,12 @@
 
     <!-- Heading & breadcrumb -->
     <div class="mt-5 px-6">
-        <a href="{{ url('requirements') }}" class="">< Back</a>
+        <a href="{{ route('requirement.category.index') }}" class="">< Back</a>
         <h2 class="">Create Requirement Category</h2>
     </div>
 
     <!-- Form -->
-    <form class="" action="{{ route('requirement.category.index') }}" method="POST">
+    <form class="" action="{{ route('requirement.category.store') }}" method="POST">
         @csrf
         <div class="px-6">
             <div class="border border-gray-200 p-4">

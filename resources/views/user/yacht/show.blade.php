@@ -136,5 +136,10 @@
 
     </div>
 
+    <!-- Specification - Yacht Systems -->
+
+    <h2 class="text-xl font-bold mb-4">System Hierarchy</h2>
+    @include('user.yacht.partials.user-system-node', ['nodes' => $rootNodes])
+
 
 </x-user-layout>
