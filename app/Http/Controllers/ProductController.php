@@ -11,7 +11,7 @@ use App\Models\AssayTemplate;
 use App\Models\AssayTemplateUnit;
 use App\Models\AssayItemTemplate;
 use App\Models\AssayItemTemplateUnit;
-use App\Models\Unit;
+use App\Models\CatalogUom;
 use App\Models\ProductCategory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -210,7 +210,7 @@ class ProductController extends Controller
         $data['productVersions'] = Product::where('master_product_id', $masterProductData->id)->get();
         $data['productVersionsLast'] = Product::where('master_product_id', $masterProductData->id)->get('version')->last();
         $data['master_assays'] = MasterAssay::pluck('name', 'id');
-        $data['units'] = Unit::pluck('name', 'id');
+        $data['units'] = CatalogUom::pluck('name', 'id');
         $mAssays = AssayTemplate::with('assayItemTemplates')->where('product_id', $id)->get();
 
         $count = [];

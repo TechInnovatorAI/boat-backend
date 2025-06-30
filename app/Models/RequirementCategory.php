@@ -2,19 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class RequirementCategory extends Model
 {
     protected $fillable = [
         'name',
-        'description'
+        'description',
     ];
 
-    public function regulations()
+    public function sources()
     {
-        return $this->hasMany(Regulation::class);
+        return $this->hasMany(RequirementSource::class, 'requirement_category_id');
     }
-
 }

@@ -35,6 +35,6 @@ class Specification extends Model
 
     public function requirements()
     {
-        return $this->belongsToMany(Requirement::class, 'requirement_specification');
+        return $this->belongsToMany(UserRequirement::class, 'requirement_specification');
     }
 }

@@ -2,15 +2,17 @@
 
 namespace Database\Seeders;
 
-use App\Models\Regulation;
+use App\Models\CatalogItem;
+use App\Models\RequirementSource;
+use App\Models\YachtSystemItem;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Database\Seeders\AppConfigurationTableSeeder;
-use Database\Seeders\CompanyTableSeeder;
+use Database\Seeders\CatalogCompanySeeder;
 use Database\Seeders\ConsentTextTableSeeder;
 use Database\Seeders\CountryTableSeeder;
 use Database\Seeders\LanguageTableSeeder;
-use Database\Seeders\UnitTableSeeder;
+use Database\Seeders\CatalogUomSeeder;
 use Database\Seeders\MasterProductTableSeeder;
 use Database\Seeders\UserTableSeeder;
 use Database\Seeders\ResultTableSeeder;
@@ -32,17 +34,26 @@ class DatabaseSeeder extends Seeder
 
             AppConfigurationTableSeeder::class,
             // Master data
-            CompanyTableSeeder::class,
+            CatalogEmailSeeder::class,
+            CatalogCompanySeeder::class,
+            CatalogDocumentSeeder::class,
             CountryTableSeeder::class,
             ConsentTextTableSeeder::class,
             LanguageTableSeeder::class,
-            UnitTableSeeder::class,
+            CatalogUomSeeder::class,
             // Requirements
-            RequirementCategoriesTableSeeder::class,
-            DocumentStructureTableSeeder::class,
-            RegulationTableSeeder::class, // has foreign key dependency on Language
-            ClauseTableSeeder::class, // has foreign key dependency on Regulations
-            ClauseTextsSeeder::class, // has foreign key dependency on Language & Clause
+            RequirementCategoriesSeeder::class,
+            RequirementSourceSeeder::class, // has foreign key dependency on Language
+            RequirementTextNodeSeeder::class,
+            RequirementTextSeeder::class, // has foreign key dependency on Language & Clause
+            // Specifications
+            SpecificationCategoriesSeeder::class,
+            SpecificationSourceSeeder::class,
+            SpecificationDomainSeeder::class,
+            SpecificationNodeSeeder::class,
+            //RequirementTextNodeSeeder::class,
+            //RequirementTextSeeder::class, // has foreign key dependency on Language & Clause
+            //Status table
             StatusTableSeeder::class, // must be loaded before User Requirements as have foreign key dependency
             // --- SPATIE PERMISSIONS ---
             // + load core spatie tables
@@ -53,17 +64,34 @@ class DatabaseSeeder extends Seeder
             RoleHasPermissionsTableSeeder::class,
             // seed Users AFTER foreign kex dependecnceis (team) AND before model_has_tables
             UserTableSeeder::class,
+            UserContactSeeder::class,
             // + load pivot tables for models (users)
             ModelHasRolesTableSeeder::class,
             ModelHasTeamsSeeder::class,
             ModelHasPermissions::class,
 
-            // Yacht Master Data
-            YachtMakesSeeder::class,
-            YachtModelsSeeder::class,
+            // Catalog Master Data
+            CatalogTypeTableSeeder::class,
+            CatalogMakeSeeder::class,
+            CatalogModelSeeder::class,
+            CatalogSystemTableSeeder::class,
+            CatalogItemSeeder::class,
 
             // --- PRODUCT TEMPLATES ---
             MasterProductTableSeeder::class,
+
+            // --- Yachts ---
+            YachtsSeeder::class,
+            YachtSystemsSeeder::class,
+            YachtSystemItemSeeder::class,
+
+            // --- Crews ---
+            YachtUserSeeder::class,
+            YachtCrewsSeeder::class,
+            YachtTripsSeeder::class,
+
+            // --- User Specification Data ---
+            UserSystemNodeSeeder::class,
         ]);
 
 //		$this->call(ResultTableSeeder::class);

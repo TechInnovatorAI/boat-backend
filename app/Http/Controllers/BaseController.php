@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AppConfiguration;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
-use App\Models\Unit;
+use App\Models\CatalogUom;
 use Illuminate\Support\Facades\DB;
 
 class BaseController extends Controller
@@ -107,7 +107,7 @@ class BaseController extends Controller
                         foreach ($articles as $articlesItem) {
                             $articleObj = $articlesItem;
 
-                            $articleObj->uom = Unit::find($articlesItem->unit_id);
+                            $articleObj->uom = CatalogUom::find($articlesItem->unit_id);
                             $newArticles[] = $articleObj;
                         }
                     }
@@ -150,7 +150,7 @@ class BaseController extends Controller
                     foreach ($articles as $articlesItem) {
                         $articleObj = $articlesItem;
 
-                        $articleObj->uom = Unit::find($articlesItem->unit_id);
+                        $articleObj->uom = CatalogUom::find($articlesItem->unit_id);
                         $newArticles[] = $articleObj;
                     }
                 }

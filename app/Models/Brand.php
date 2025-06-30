@@ -5,12 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Brand extends Model {
-	use HasFactory;
+class Brand extends Model
+{
+    use HasFactory;
 
-	protected $table = 'brands';
+    protected $table = 'brands';
 
-	public function company() {
-		return $this->belongsTo('App\Models\Company', 'company_id');
-	}
+    public function company()
+    {
+        return $this->belongsTo('App\Models\CatalogCompany', 'company_id');
+    }
 }

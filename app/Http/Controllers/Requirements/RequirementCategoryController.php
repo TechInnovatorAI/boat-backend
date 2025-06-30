@@ -20,8 +20,6 @@ class RequirementCategoryController extends Controller
     {
         $requirementCategories = RequirementCategory::orderBy('name', 'asc')->paginate(100);
 
-        //       dd($requirementCategories);
-
         return view('admin.requirement.category.index', [
             'requirementCategories' => $requirementCategories,
         ]);
@@ -44,18 +42,20 @@ class RequirementCategoryController extends Controller
             'description' => $request->description,
         ]);
 
-        return redirect('requirements')->with('status', 'Requirement category successfully created');
+        return redirect()->route('requirement.category.index')
+            ->with('status', 'Requirement category successfully created');
     }
 
     public function show($id)
     {
         $requirementCategory = RequirementCategory::findOrFail($id);
-        
+
+        $requirementSources = $requirementCategory->Sources;
+
         return view('admin.requirement.category.show', [
                 'requirementCategory' => $requirementCategory,
-
+                'requirementSources' => $requirementSources,
             ]
         );
     }
-
 }

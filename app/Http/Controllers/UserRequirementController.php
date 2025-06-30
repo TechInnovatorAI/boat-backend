@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Clause;
-use App\Models\Requirement;
+use App\Models\UserRequirement;
 
 class UserRequirementController
 {
@@ -34,7 +34,7 @@ class UserRequirementController
         $user = auth()->user();
 
         // Retrieve the user's requirements with related data
-        $requirements = Requirement::with(['requirementable', 'status'])
+        $requirements = UserRequirement::with(['requirementable', 'status'])
             ->where('user_id', $user->id)
             ->get();
 

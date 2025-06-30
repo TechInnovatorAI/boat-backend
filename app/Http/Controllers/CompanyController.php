@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Auth;
 use App\Helpers\DataTableHelper;
 use Illuminate\Routing\Controller;
-use App\Models\Company;
+use App\Models\CatalogCompany;
 use App\Models\Brand;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
@@ -18,9 +18,6 @@ class CompanyController extends Controller
         $this->middleware('auth');
     }
 
-    /**
-     *  Company List Page.
-     */
     public function index(Request $request)
     {
         if ($request->ajax() and $request->isMethod('get')) {
@@ -32,8 +29,8 @@ class CompanyController extends Controller
             // Pagination Parameters
             $datatable = new DataTableHelper();
             $params = $datatable->paginateParams($data);
-            $data['data'] = Company::where($conditions)->orderBy($params['orderColumn'], $params['orderDirection'])->limit($params['perpage'])->offset($params['offset'])->get();
-            $data['recordsFiltered'] = $data['recordsTotal'] = Company::where($conditions)->count();
+            $data['data'] = CatalogCompany::where($conditions)->orderBy($params['orderColumn'], $params['orderDirection'])->limit($params['perpage'])->offset($params['offset'])->get();
+            $data['recordsFiltered'] = $data['recordsTotal'] = CatalogCompany::where($conditions)->count();
             $data['offset'] = $params['offset'];
 
             return response($data, 200, []);
@@ -41,13 +38,15 @@ class CompanyController extends Controller
 
         $data['user_id'] = auth()->user()->id;
 
-        $companies = Company::orderBy('name')->get();
+//        $companies = CatalogCompany::orderBy('name')->get();
+
+        $companies = CatalogCompany::with('primaryEmail')
+            ->orderBy('name')
+            ->get();
+
         return view('admin.company.index', compact('companies'));
     }
 
-    /**
-     *  Company Store.
-     */
     public function store(Request $request)
     {
         if ($request->isMethod('post')) {
@@ -60,12 +59,12 @@ class CompanyController extends Controller
             if ($validator->fails()) {
                 return response()->json(['error' => $validator->errors()->first()], 200);
             }
-            $companyExists = Company::where([['name', $request->name]])->count();
+            $companyExists = CatalogCompany::where([['name', $request->name]])->count();
 
             if ($companyExists > 0) {
                 return response()->json(['error' => $request->name . ' company already exist!'], 200);
             }
-            $company = new Company();
+            $company = new CatalogCompany();
             $company->name = $data['name'];
             $company->website = $data['website'];
             $company->address = $data['address'];
@@ -86,19 +85,12 @@ class CompanyController extends Controller
     }
 
 
-    /**
-     *  Company Show.
-     */
-
     public function show(Request $request, $companyId)
     {
-        $company = Company::find($companyId);
+        $company = CatalogCompany::find($companyId);
         return view('admin.company.show', compact('company'));
     }
 
-    /**
-     *  Company Manage.
-     */
     public function manage(Request $request, $id)
     {
         if ($request->ajax() && isset($request->columns)) {
@@ -120,11 +112,11 @@ class CompanyController extends Controller
             if ($validator->fails()) {
                 return response()->json(['error' => $validator->errors()->first()], 200);
             }
-            $companyExists = Company::where([['name', $request->name]])->where('id', '!=', $id)->count();
+            $companyExists = CatalogCompany::where([['name', $request->name]])->where('id', '!=', $id)->count();
             if ($companyExists > 0) {
                 return response()->json(['error' => $request->name . ' company already exist!'], 200);
             }
-            $company = Company::find($id);
+            $company = CatalogCompany::find($id);
             $company->name = $data['name'];
             $company->website = $data['website'];
             $company->address = $data['address'];
@@ -140,23 +132,21 @@ class CompanyController extends Controller
                     'details' => 'Company id ' . $id . ' updated',
                 ]);
 
-                $company = Company::where('id', $company->id)->first();
+                $company = CatalogCompany::where('id', $company->id)->first();
                 return response()->json(['msg' => 'Company updated successfully!', 'data' => $company], 200);
             }
         }
 
-        $data['company'] = Company::find($id);
+        $data['company'] = CatalogCompany::find($id);
         $data['logs'] = ActionLog::with('user')->where('entityType', 'company')->where('item_id', $id)->orderBy('created_at', 'DESC')->get();
 
         return view('company.manage', $data);
     }
 
-    /**
-     *  Company Approve.
-     */
+
     public function approve(Request $request, $id)
     {
-        $company = Company::find($id);
+        $company = CatalogCompany::find($id);
         $company->approved_by = Auth::user()->id;
         $company->approval_status = 1;
         $approved = $company->save();
@@ -188,7 +178,7 @@ class CompanyController extends Controller
      */
     public function unapprove(Request $request, $id)
     {
-        $company = Company::find($id);
+        $company = CatalogCompany::find($id);
         $company->approved_by = 0;
         $company->approval_status = 0;
         $unapproved = $company->save();

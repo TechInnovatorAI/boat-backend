@@ -9,8 +9,8 @@ use App\Models\Result;
 use App\Models\ResultMasterAssay;
 use App\Models\DiagnosesIllness;
 use App\Models\MasterAssay;
-use App\Models\Unit;
-use App\Models\Company;
+use App\Models\CatalogUom;
+use App\Models\CatalogCompany;
 use App\Models\LanguageText;
 use App\Models\ProductCategory;
 use App\Models\SubscriptionsHistory;
@@ -40,12 +40,12 @@ class DashboardController extends Controller
 
         $user['product_count'] = Product::count();
         $user['brand_count'] = Brand::count();
-        $user['company_count'] = Company::count();
+        $user['company_count'] = CatalogCompany::count();
         $user['product_categories_count'] = ProductCategory::count();
 
         $user['illness_count'] = DiagnosesIllness::count();
         $user['assay_count'] = MasterAssay::count();
-        $user['unit_count'] = Unit::count();
+        $user['unit_count'] = CatalogUom::count();
         $user['unit_conversion_count'] = UnitConversion::count();
 
         $user['user_subscriptions_count'] = UserSubscriptions::count();
