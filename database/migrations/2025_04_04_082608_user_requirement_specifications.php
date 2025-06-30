@@ -8,7 +8,7 @@ return new class extends Migration {
 
     public function up(): void
     {
-        Schema::create('user_requirement_specification', function (Blueprint $table) {
+        Schema::create('user_requirement_specifications', function (Blueprint $table) {
             $table->unsignedBigInteger('requirementItemable_id');
             $table->string('requirementItemable_type');
             $table->index(['requirementItemable_type', 'requirementItemable_id'], 'reqable_index');
@@ -28,7 +28,7 @@ return new class extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('user_requirement_specification');
+        Schema::dropIfExists('user_requirement_specifications');
     }
 };
 

@@ -26,7 +26,9 @@
                             <tr>
                                 <th class="thl">Id</th>
                                 <th class="thl w-xl">Name</th>
+                                <th class="thl w-xl">Description</th>
                                 <th class="thl">Address</th>
+                                <th class="thl">Email (Primary)</th>
                                 <th class="thl">Website</th>
                                 <th class="thc">Approval</th>
                                 <th class="thc">Action</th>
@@ -39,7 +41,11 @@
                                 <tr>
                                     <td class="tdc">{{ $company->id }}</td>
                                     <td class="tdl">{{ $company->name }}</td>
+                                    <td class="tdl">{{ $company->description }}</td>
+
+
                                     <td class="tdl">{{ $company->address }}</td>
+                                    <td class="tdl">{{ $company->primaryEmail->email ?? '-' }}</td>
                                     <td class="tdl">{{ $company->website }}</td>
                                     <td>{{ $company->approval_status ? 'Approved' : 'Pending' }}</td>
                                     <td class="px-6 py-4">

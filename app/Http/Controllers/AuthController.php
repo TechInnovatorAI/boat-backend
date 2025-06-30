@@ -425,7 +425,7 @@ class AuthController extends Controller
             $userCount = User::where([['email', '=', $request->email]])->get();
 
             if (empty($userCount) || count($userCount) === 0) {
-                $apiMessage = trans('Incorrect details. Please try again.');
+                $apiMessage = trans('Incorrect details email. Please try again.');
 
                 return $this->api_response([], false, $apiMessage, 422, 'invalidCredential');
             }
@@ -438,8 +438,9 @@ class AuthController extends Controller
                 return $this->api_response([], false, $apiMessage, 422, 'ssoAccountExist');
             }
 
-            if ($user->password !== bcrypt($request->password)) {
-                $apiMessage = trans('Incorrect details. Please try again.');
+//            if ($user->password !== bcrypt($request->password)) {
+            if (!\Illuminate\Support\Facades\Hash::check($request->password, $user->password)) {
+                $apiMessage = trans('Incorrect pw details. Please try again.');
 
                 return $this->api_response([], false, $apiMessage, 422, 'invalidCredential');
             }

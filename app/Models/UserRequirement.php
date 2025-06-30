@@ -17,10 +17,9 @@ class UserRequirement extends Model
         'status_id',
     ];
 
-    // Define the polymorphic relationship
-    public function requirementable(): MorphTo
+    public function userRequirementSpecifications()
     {
-        return $this->morphTo();
+        return $this->morphMany(UserRequirementSpecification::class, 'requirementItemable');
     }
 
     public function user()

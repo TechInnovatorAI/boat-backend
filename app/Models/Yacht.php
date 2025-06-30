@@ -40,7 +40,6 @@ class Yacht extends Model
         return $this->belongsTo(CatalogItem::class, 'item_id');
     }
 
-    // Define the relationship with the Country model
     public function country()
     {
         return $this->belongsTo(Country::class);
@@ -59,5 +58,10 @@ class Yacht extends Model
     public function specSystem()
     {
         return $this->hasMany(UserSystemNode::class);
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(CatalogDocument::class, 'documentable');
     }
 }

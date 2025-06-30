@@ -12,17 +12,14 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('companies', function (Blueprint $table) {
+        Schema::create('catalog_uoms', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 255);
-            $table->string('description', 510)->nullable();
-            $table->string('sector', 255);
-            $table->string('type', 255);
-            $table->string('website', 255)->nullable();
-            $table->string('address', 255)->nullable();
-            $table->integer('created_by')->default(1);
+            $table->string('symbol', 50)->unique(); // e.g. 'μg/mL'
+            $table->enum('quantity_kind', ['concentration', 'displacement', 'length', 'nautical', 'other'])->nullable();
+            $table->enum('system', ['si', 'imperial', 'nautical', 'other']);
+            $table->string('description', 255)->nullable();
             $table->tinyInteger('approval_status')->default(0);
-            $table->integer('approved_by')->default(0);
+            $table->integer('approved_by')->nullable();
             $table->timestamps();
         });
     }
@@ -34,6 +31,6 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::dropIfExists('companies');
+        Schema::dropIfExists('catalog_uoms');
     }
 };

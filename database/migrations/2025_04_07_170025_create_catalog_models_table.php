@@ -12,7 +12,7 @@ return new class extends Migration {
     {
         Schema::create('catalog_models', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('company_id')->nullable()->constrained('companies')->onDelete('set null');
+            $table->foreignId('company_id')->nullable()->constrained('catalog_companies')->onDelete('set null');
             $table->foreignId('make_id')->constrained('catalog_makes')->onDelete('cascade');
             $table->string('name')->nullable(); // optional additional detail
             $table->string('type_id')->constrained('catalog_types')->onDelete('cascade'); // optional additional detail

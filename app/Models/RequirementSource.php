@@ -42,7 +42,7 @@ class RequirementSource extends Model
 
     public function company()
     {
-        return $this->belongsTo(Company::class);
+        return $this->belongsTo(CatalogCompany::class);
     }
 
     public function category()

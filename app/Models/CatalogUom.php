@@ -5,8 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Unit extends Model {
-	use HasFactory;
+class CatalogUom extends Model
+{
+    use HasFactory;
 
-	protected $table = 'units';
+    protected $table = 'catalog_uoms';
 }

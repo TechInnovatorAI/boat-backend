@@ -110,4 +110,36 @@ class User extends Authenticatable
     {
         return $this->hasMany(YachtUser::class);
     }
+
+    public function contacts()
+    {
+        return $this->morphedByMany(User::class, 'contactable', 'user_contacts')
+            ->withTimestamps();
+    }
+
+    public function companyContacts()
+    {
+        return $this->morphedByMany(CatalogCompany::class, 'contactable', 'user_contacts')
+            ->withTimestamps();
+    }
+
+    public function addedByUsers()
+    {
+        return $this->morphToMany(User::class, 'contactable', 'user_contacts');
+    }
+
+    public function getDisplayNameAttribute(): string
+    {
+        return "{$this->first_name} {$this->last_name}";
+    }
+
+    public function getContactTypeAttribute(): string
+    {
+        return 'Person';
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(CatalogDocument::class, 'documentable');
+    }
 }

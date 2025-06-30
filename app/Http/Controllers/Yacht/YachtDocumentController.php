@@ -1,38 +1,37 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Yacht;
 
+use App\Models\CatalogCompany;
+use App\Models\CatalogMake;
+use App\Models\CatalogModel;
 use App\Models\Country;
 use App\Models\UserSystemNode;
 use App\Models\Yacht;
-use App\Models\CatalogMake;
-use App\Models\CatalogModel;
-use App\Models\Company;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
-use Spatie\Permission\Models\Role;
 
-class UserYachtController extends Controller
+class YachtDocumentController extends Controller
 {
-    public function index()
+    public function index($id)
     {
         $userId = auth()->id();
 
-        // Find yachts belonging to the logged-in user
-        $yachts = Yacht::where('user_id', $userId)
-            ->orderBy('name', 'asc')
-            ->paginate(10);
+        // Get the yacht with documents, only if it belongs to the current user
+        $yacht = Yacht::with('documents')
+            ->where('id', $id)
+            ->where('user_id', $userId)
+            ->firstOrFail();
 
-        return view('user.yacht.index', [
-            'yachts' => $yachts
+        // Return only the documents
+        return view('yacht.document.index', [
+            'documents' => $yacht->documents,
         ]);
     }
 
     public function create()
     {
-        $companies = Company::select('id', 'name')->get();
+        $companies = CatalogCompany::select('id', 'name')->get();
         $countries = Country::select('id', 'name')->get();
 
         $yachtMakes = CatalogMake::select('id', 'name')
@@ -85,6 +84,9 @@ class UserYachtController extends Controller
             'manufacturer' => optional($yacht->catalogItem->catalogModel->catalogMake->company)->name,
             'country' => optional($yacht->country)->name,
 
+
+            // This has been replaced by the specifications section of the database
+            /*
             'systems' => $yacht->yachtSystems->map(function ($system) {
                 return [
                     'name' => optional($system->catalogSystem)->name,
@@ -97,7 +99,7 @@ class UserYachtController extends Controller
                     })->toArray(),
                 ];
             })->toArray(),
-
+            */
             'crewList' => $yacht->yachtCrew->map(function ($crewList) {
                 return [
                     'id' => optional($crewList->user)->id,
@@ -118,6 +120,61 @@ class UserYachtController extends Controller
             'yacht' => $yachtObject,
             'userId' => $userId,
             'rootNodes' => $rootNodes,
+        ]);
+    }
+
+    public function showSystem($id)
+    {
+        $languageId = 1; // English language
+        $userId = auth()->id();
+
+        $yacht = Yacht::select(['id', 'name'])->findOrFail($id);
+
+        $yachtData = [
+            'id' => $yacht->id,
+            'name' => $yacht->name,
+        ];
+
+        $rootNodes = UserSystemNode::with([
+            'children.children.children',
+            'item',
+            'domain'
+        ])
+            ->where('yacht_id', $yacht->id)
+            ->whereNull('parent_id')
+            ->get();
+
+        $yachtObject = json_decode(json_encode($yachtData));
+
+        return view('yacht.system.show', [
+            'yacht' => $yachtObject,
+            'userId' => $userId,
+            'rootNodes' => $rootNodes,
+        ]);
+    }
+
+    public function showCrew($id)
+    {
+        $languageId = 1; // English language
+        $userId = auth()->id();
+        $yacht = Yacht::select(['id', 'name'])->findOrFail($id);
+
+        $yachtData = [
+            'id' => $yacht->id,
+            'name' => $yacht->name,
+            'crewList' => $yacht->yachtCrew->map(function ($crewList) {
+                return [
+                    'id' => optional($crewList->user)->id,
+                    'name' => optional($crewList->user)->first_name,
+                ];
+            })->toArray(),
+        ];
+
+        $yachtObject = json_decode(json_encode($yachtData));
+
+        return view('yacht.crew.show', [
+            'yacht' => $yachtObject,
+            'userId' => $userId,
         ]);
     }
 

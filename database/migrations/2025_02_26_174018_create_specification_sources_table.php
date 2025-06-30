@@ -18,7 +18,7 @@ return new class extends Migration {
             $table->foreignId('specification_category_id')->constrained('specification_categories')->onDelete('cascade');
             $table->foreignId('language_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('country_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('company_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('catalog_company_id')->nullable()->constrained()->onDelete('cascade');
 
             $table->string('reference');
             $table->string('name');

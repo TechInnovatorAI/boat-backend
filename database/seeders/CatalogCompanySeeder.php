@@ -4,9 +4,9 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\Company;
+use App\Models\CatalogCompany;
 
-class CompanyTableSeeder extends Seeder
+class CatalogCompanySeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -18,7 +18,7 @@ class CompanyTableSeeder extends Seeder
         // Disable foreign key checks
         \DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-        Company::truncate();
+        CatalogCompany::truncate();
 
         $companies = [
             [
@@ -85,10 +85,29 @@ class CompanyTableSeeder extends Seeder
                 'website' => 'https://beringyachts.com/',
                 'address' => '4J-4K Sparrow Way, Lakesview Int’l Business Park, Hersden, Canterbury, Kent CT3 4JH, England, UK'
             ],
+            [
+                'id' => '8',
+                'name' => 'Will Ayres Shipwright',
+                'sector' => 'Private',
+                'type' => 'Supplier',
+                'description' => 'Fine Carpentry & Yacht Refurbishing.',
+                'website' => '',
+                'address' => '+4407842709642'
+            ],
+            [
+                'id' => '9',
+                'name' => 'Elliot Acastra',
+                'sector' => 'Private',
+                'type' => 'Supplier',
+                'description' => 'Yacht Carpentry.',
+                'website' => null,
+                'address' => '+4401405766181'
+            ],
+
         ];
 
         foreach ($companies as $key => $value) {
-            Company::create($value);
+            CatalogCompany::create($value);
         }
 
         // Re-enable foreign key checks

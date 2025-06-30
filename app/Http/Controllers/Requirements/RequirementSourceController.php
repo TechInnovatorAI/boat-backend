@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Requirements;
 
 use App\Models\Clause;
-use App\Models\Company;
+use App\Models\CatalogCompany;
 use App\Models\DocumentNode;
 use App\Models\RequirementCategory;
 use App\Models\RequirementText;
@@ -65,7 +65,7 @@ class RequirementSourceController extends Controller
     {
         $countries = Country::all();
         $languages = Language::all();
-        $companies = Company::all();
+        $companies = CatalogCompany::all();
 
         return view('admin.requirement.source.create', [
             'requirementSourceId' => $requirementCategoryId,

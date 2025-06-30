@@ -1,13 +1,5 @@
 <?php
 
-use App\Http\Controllers\Requirements\RequirementSourceController;
-use App\Http\Controllers\Requirements\RequirementTextController;
-use App\Http\Controllers\Specifications\SpecificationCategoryController;
-use App\Http\Controllers\Specifications\SpecificationDomainController;
-use App\Http\Controllers\Specifications\SpecificationSourceController;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\ActionLogController;
 use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\AppController;
@@ -16,7 +8,7 @@ use App\Http\Controllers\AssayTemplateController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrandController;
-use App\Http\Controllers\ClauseController;
+use App\Http\Controllers\CatalogYachtModelController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\ConsentController;
 use App\Http\Controllers\ConsentNoAuthController;
@@ -38,9 +30,14 @@ use App\Http\Controllers\RegionController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\Requirements\RegulationController;
 use App\Http\Controllers\Requirements\RequirementCategoryController;
+use App\Http\Controllers\Requirements\RequirementSourceController;
+use App\Http\Controllers\Requirements\RequirementTextController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\ResultMasterAssayController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\Specifications\SpecificationCategoryController;
+use App\Http\Controllers\Specifications\SpecificationDomainController;
+use App\Http\Controllers\Specifications\SpecificationSourceController;
 use App\Http\Controllers\SubregionController;
 use App\Http\Controllers\SubscriptionsHistoryController;
 use App\Http\Controllers\SwitchTeamController;
@@ -48,14 +45,17 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\UnitConversionController;
+use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\User\UserDashboardController;
+use App\Http\Controllers\UserContactController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserRegulationController;
 use App\Http\Controllers\UserRequirementController;
 use App\Http\Controllers\UserSubscriptionsController;
-use App\Http\Controllers\User\ProfileController;
-use App\Http\Controllers\User\UserDashboardController;
-use App\Http\Controllers\UserYachtController;
-use App\Http\Controllers\CatalogYachtModelController;
+use App\Http\Controllers\Yacht\YachtDocumentController;
+use App\Http\Controllers\Yacht\YachtOwnerController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 
 #region Guest
@@ -209,13 +209,6 @@ Route::any('/brand/manage/{brandId}', [BrandController::class, 'manage'])->name(
 Route::get('/brand/approve/{brandId}', [BrandController::class, 'approve'])->name('BrandApprove');
 Route::get('/brand/unapprove/{brandId}', [BrandController::class, 'unapprove'])->name('BrandUnapprove');
 
-// Company Routes
-Route::get('/companies/list', [CompanyController::class, 'index'])->name('admin.company.index');
-Route::post('/company/store', [CompanyController::class, 'store'])->name('CompanyStore');
-Route::any('/company/{companyId}', [CompanyController::class, 'show'])->name('admin.company.show');
-
-Route::get('/company/approve/{companyId}', [CompanyController::class, 'approve']);
-Route::get('/company/unapprove/{companyId}', [CompanyController::class, 'unapprove']);
 
 // Product Routes
 Route::get('/products/list', [ProductController::class, 'index'])->name('ProductList');
@@ -265,7 +258,7 @@ Route::any('/assay-template/manage/{templateId}', [AssayTemplateController::clas
 Route::get('/assay-template/column/delete/{templateId}', [AssayTemplateController::class, 'columnDelete'])->name('AssayTemplateColumnDelete');
 ##endregion // Products - Diagnostic
 
-#region Requirements
+#region Catalog Requirements
 #region Categories
 Route::group(['middleware' => 'auth', 'prefix' => 'requirement_category'], function () {
     // Regulations
@@ -299,7 +292,7 @@ Route::post('/requirement-text/edit/{id}', [RequirementTextController::class, 'e
 
 #endregion // end requirements
 
-#region Specifications
+#region Catalog Specifications
 #region Categories
 Route::group(['middleware' => 'auth', 'prefix' => 'specification_category'], function () {
     Route::get('/', [SpecificationCategoryController::class, 'index'])->name('specification.category.index');
@@ -336,15 +329,16 @@ Route::group(['middleware' => 'auth', 'prefix' => 'specification_domain'], funct
 #endregion
 #endregion // end specifications
 
-#region UOM Routes
-// Unit routes
+#region UOM
+#region UOM Units
 Route::get('/units/list', [UnitController::class, 'index'])->name('UnitList');
 Route::post('/unit/store', [UnitController::class, 'store'])->name('UnitStore');
 Route::any('/unit/manage/{unitId}', [UnitController::class, 'manage'])->name('UnitManage');
 Route::get('/unit/approve/{unitId}', [UnitController::class, 'approve'])->name('UnitApprove');
 Route::get('/unit/unapprove/{unitId}', [UnitController::class, 'unapprove'])->name('UnitUnapprove');
+#endregion
 
-// Unit conversions
+#region UOM Unit conversions
 Route::get('/unit-conversions/list', [UnitConversionController::class, 'index'])->name('UnitConversionList');
 Route::get('/unit-conversions/list/{unitId}', [UnitConversionController::class, 'getUnitConversionFrom'])->name('UnitConversionFrom');
 Route::post('/unit-conversions/store', [UnitConversionController::class, 'store'])->name('UnitConversionStore');
@@ -352,6 +346,7 @@ Route::any('/unit-conversions/manage/{unitId}', [UnitConversionController::class
 Route::get('/unit-conversions/approve/{unitId}', [UnitConversionController::class, 'approve'])->name('UnitConversionApprove');
 Route::get('/unit-conversions/unapprove/{unitId}', [UnitConversionController::class, 'unapprove'])->name('UnitConversionUnapprove');
 #endregion
+#endregion // end UOM
 
 #region Consent
 Route::get('/consent/list', [ConsentController::class, 'getConsentList'])->name('ConsentList');
@@ -383,7 +378,17 @@ Route::get('/user-subscriptions/{id}', [UserSubscriptionsController::class, 'man
 #endregion
 
 #region Master Data
-#region Country Routes
+
+#region Catalog Companies
+Route::get('/companies/list', [CompanyController::class, 'index'])->name('admin.company.index');
+Route::post('/company/store', [CompanyController::class, 'store'])->name('CompanyStore');
+Route::any('/company/{companyId}', [CompanyController::class, 'show'])->name('admin.company.show');
+
+Route::get('/company/approve/{companyId}', [CompanyController::class, 'approve']);
+Route::get('/company/unapprove/{companyId}', [CompanyController::class, 'unapprove']);
+#endregion
+
+#region Country
 Route::get('/country/list', [CountryController::class, 'index'])->name('CountryList');
 
 // Subregion Routes
@@ -391,7 +396,9 @@ Route::get('/subregion/list', [SubregionController::class, 'index'])->name('Subr
 
 // Region Routes
 Route::get('/region/list', [RegionController::class, 'index'])->name('RegionList');
+#endregion
 
+#region Language
 // Language Routes
 Route::get('/language/list', [LanguageController::class, 'index'])->name('LanguageList');
 Route::get('/language/approve/{languageId}', [LanguageController::class, 'approve']);
@@ -442,6 +449,15 @@ Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('user.prof
 Route::put('/profile/edit', [ProfileController::class, 'update'])->name('user.profile.update');
 #endregion
 
+#region Contacts
+Route::group(['middleware' => 'auth', 'prefix' => 'user/contact'], function () {
+    Route::get('/', [UserContactController::class, 'index'])->name('user.contact.index');
+    Route::get('/{id}', [UserContactController::class, 'show'])->name('user.contact.show');
+    Route::get('/edit', [UserContactController::class, 'edit'])->name('user.contact.edit');
+    Route::put('/edit', [UserContactController::class, 'update'])->name('user.contact.update');
+});
+#endregion
+
 #region Requirements
 Route::get('/user/requirements', [UserRequirementController::class, 'index'])->name('user.requirement.index');
 Route::get('/user/requirements/{id}', [UserRequirementController::class, 'show'])->name('user.requirement.show');
@@ -449,22 +465,54 @@ Route::get('user/requirement/create/', [UserRequirementController::class, 'creat
 Route::post('user/requirement/create/', [UserRequirementController::class, 'store'])->name('user.requirement.store');
 Route::get('/user/requirements/edit', [UserRequirementController::class, 'edit'])->name('user.profile.edit');
 Route::put('/user/requirements/edit', [UserRequirementController::class, 'update'])->name('user.profile.update');
+#endregion
 
-#region Regulations Select
+#region Regulations
 Route::get('/user/regulations', [UserRegulationController::class, 'index'])->name('user.regulation.index');
 Route::get('/user/regulations/{id}', [UserRegulationController::class, 'show'])->name('user.regulation.show');
 Route::get('/user/regulations/{id}/edit', [UserRegulationController::class, 'edit'])->name('user.regulation.edit');
 Route::put('/user/regulations/{id}/edit', [UserRegulationController::class, 'update'])->name('user.regulation.update');
 #endregion
+#endregion // end requirements
 
 #region Yacht
-Route::get('/user/yacht', [UserYachtController::class, 'index'])->name('user.yacht.index');
-Route::get('/user/yacht/create/', [UserYachtController::class, 'create'])->name('user.yacht.create');
-Route::post('/user/yacht/create/', [UserYachtController::class, 'store'])->name('user.yacht.store');
-Route::get('/user/yacht/{id}', [UserYachtController::class, 'show'])->name('user.yacht.show');
-Route::get('/user/yacht/{id}/edit', [UserYachtController::class, 'edit'])->name('user.yacht.edit');
-Route::put('/user/yacht/{id}/edit', [UserYachtController::class, 'update'])->name('user.yacht.update');
-#endregion
+#region Yacht Particulars
+Route::get('/user/yacht', [YachtOwnerController::class, 'index'])->name('user.yacht.index');
+Route::get('/user/yacht/create/', [YachtOwnerController::class, 'create'])->name('user.yacht.create');
+Route::post('/user/yacht/create/', [YachtOwnerController::class, 'store'])->name('user.yacht.store');
+Route::get('/user/yacht/{id}', [YachtOwnerController::class, 'show'])->name('user.yacht.show');
+Route::get('/user/yacht/{id}/edit', [YachtOwnerController::class, 'edit'])->name('user.yacht.edit');
+Route::put('/user/yacht/{id}/edit', [YachtOwnerController::class, 'update'])->name('user.yacht.update');
 #endregion
 
-#region Crew
+#region Yacht Systems
+Route::group(['middleware' => 'auth', 'prefix' => 'user/yacht/{id}/system'], function () {
+    // Route::get('', [UserYachtController::class, 'showSystem'])->name('user.yacht.index');
+    Route::get('/create/', [YachtOwnerController::class, 'createSystem'])->name('user.yacht.system.create');
+    Route::post('/create/', [YachtOwnerController::class, 'storeSystem'])->name('user.yacht.system.store');
+    Route::get('/', [YachtOwnerController::class, 'showSystem'])->name('yacht.system.show');
+    Route::get('/edit', [YachtOwnerController::class, 'edit'])->name('user.yacht.system.edit');
+    Route::put('/edit', [YachtOwnerController::class, 'update'])->name('user.yacht.system.update');
+});
+#endregion
+
+#region Yacht Crew
+Route::group(['middleware' => 'auth', 'prefix' => 'user/yacht/{id}/crew'], function () {
+    // Route::get('', [UserYachtController::class, 'showSystem'])->name('user.yacht.index');
+    Route::get('/create/', [YachtOwnerController::class, 'createCrew'])->name('user.yacht.crew.create');
+    Route::post('/create/', [YachtOwnerController::class, 'storeCrew'])->name('user.yacht.crew.store');
+    Route::get('/', [YachtOwnerController::class, 'showCrew'])->name('user.yacht.crew.show');
+    Route::get('/edit', [YachtOwnerController::class, 'editCrew'])->name('user.yacht.crew.edit');
+    Route::put('/edit', [YachtOwnerController::class, 'updateCrew'])->name('user.yacht.crew.update');
+});
+#endregion
+
+#region Yacht Documents
+Route::group(['middleware' => 'auth', 'prefix' => 'user/yacht/{id}/documents'], function () {
+    Route::get('/', [YachtDocumentController::class, 'index'])->name('user.yacht.document.index');
+
+});
+#endregion
+
+#endregion // end Yachts
+

@@ -73,6 +73,39 @@ class UserSystemNodeSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
+            [
+                'id' => 6,
+                'specification_domain_id' => 5, // Markings & Identification
+                'user_id' => 1,
+                'yacht_id' => 1,
+                'parent_id' => null,
+                'catalog_item_id' => null,
+                'node' => 'Markings',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'id' => 7,
+                'specification_domain_id' => 5, // Markings & Identification
+                'user_id' => 1,
+                'yacht_id' => 1,
+                'parent_id' => 6,
+                'catalog_item_id' => null,
+                'node' => 'Ship name',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'id' => 8,
+                'specification_domain_id' => 5, // Markings & Identification
+                'user_id' => 1,
+                'yacht_id' => 1,
+                'parent_id' => 6,
+                'catalog_item_id' => null,
+                'node' => 'Port of registry',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ];
 
         foreach ($userSystemNodes as $node) {

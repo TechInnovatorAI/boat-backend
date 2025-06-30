@@ -4,7 +4,7 @@
         <!-- Page Title + Actions -->
         <section class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">
             <div>
-                <h2 class="text-3xl font-bold text-gray-800 mb-2">My Yachts</h2>
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">My Contacts</h2>
                 @if (session('status'))
                     <div class="text-sm text-green-600 bg-green-100 rounded px-4 py-2 inline-block">
                         {{ session('status') }}

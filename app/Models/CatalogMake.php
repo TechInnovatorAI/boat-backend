@@ -16,7 +16,7 @@ class CatalogMake extends Model
      */
     public function company()
     {
-        return $this->belongsTo(Company::class, 'company_id', 'id');
+        return $this->belongsTo(CatalogCompany::class, 'company_id', 'id');
     }
 
     /**

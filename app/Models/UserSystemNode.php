@@ -43,7 +43,7 @@ class UserSystemNode extends Model
 
     public function domain()
     {
-        return $this->belongsTo(SpecificationDomain::class);
+        return $this->belongsTo(SpecificationDomain::class, 'specification_domain_id', 'id');
     }
 
     // create parent / child relationships in table

@@ -16,19 +16,19 @@ class CatalogMakeSeeder extends Seeder
         $catalogMakes = [
             [
                 'id' => 1,
-                'company_id' => 5,
+                'catalog_company_id' => 5,
                 'name' => 'Bering',
             ],
 
             [
                 'id' => 2,
-                'company_id' => 7,
+                'catalog_company_id' => 7,
                 'name' => 'Gardner',
             ],
 
             [
                 'id' => 3,
-                'company_id' => 1,
+                'catalog_company_id' => 1,
                 'name' => 'Custom',
             ],
         ];

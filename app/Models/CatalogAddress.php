@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Company extends Model
+class CatalogAddress extends Model
 {
     use HasFactory;
 
@@ -16,9 +16,9 @@ class Company extends Model
     /**
      * Get the yacht models associated with the company.
      */
-    public function yachtModels()
+    public function companies()
     {
-        return $this->hasMany(CatalogModel::class);
+        return $this->belongsTo(CatalogCompany::class);
     }
 
     /**
