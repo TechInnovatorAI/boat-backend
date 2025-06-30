@@ -17,7 +17,6 @@ use Illuminate\Database\Eloquent\Builder;
 class RequirementsController extends Controller
 {
 
-
     public function yachtRequirements(Request $request)
     {
         $requirementCategories = RequirementCategory::orderBy('name', 'asc')->paginate(100);
@@ -27,5 +26,3 @@ class RequirementsController extends Controller
         ]);
     }
 }
-
-
