@@ -37,7 +37,7 @@ class YachtOwnerController extends Controller
                 $query->select('id', 'make_id', 'name');
             }])->get();
 
-        return view('user.yacht.create', compact(
+        return view('yacht.create', compact(
             'companies',
             'countries',
             'yachtMakes'

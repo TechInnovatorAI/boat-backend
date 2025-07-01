@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\RequirementsController;
+use App\Http\Controllers\API\YachtController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -103,7 +104,7 @@ Route::get('/yacht-requirements', [RequirementsController::class, 'yachtRequirem
 #endregion
 
 #region Protected
-Route::group(['middleware' => ['api']], function () {
+Route::group(['middleware' => ['api', 'auth:api']], function () {
 
     #region AuthController
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -215,6 +216,10 @@ Route::group(['middleware' => ['api']], function () {
     Route::post('/contact-us', [UserController::class, 'contactUs']);
     #endregion
 
+    #region Yacht Controller
+    Route::post('/yacht-create', [YachtController::class, 'store']);
+
+    #endregion
 });
 #endregion
 
