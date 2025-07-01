@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\RequirementsController;
+use App\Http\Controllers\API\YachtController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -40,9 +41,6 @@ use App\Http\Controllers\API\UserController;
 use App\Http\Controllers\API\PubSubController;
 use App\Http\Controllers\API\GoogleInAppController;
 use App\Http\Controllers\API\StripeController;
-
-
-Route::get('/api/regulations/{regulationId}', [RegulationController::class, 'getRegulationJson']);
 
 
 // Route::get('/welcome', ['as' => 'welcome', 'uses' => 'App\Http\Controllers\ASDController@viewWelcome']);
@@ -106,7 +104,7 @@ Route::get('/yacht-requirements', [RequirementsController::class, 'yachtRequirem
 #endregion
 
 #region Protected
-Route::group(['middleware' => ['api']], function () {
+Route::group(['middleware' => ['api', 'auth:api']], function () {
 
     #region AuthController
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -218,6 +216,10 @@ Route::group(['middleware' => ['api']], function () {
     Route::post('/contact-us', [UserController::class, 'contactUs']);
     #endregion
 
+    #region Yacht Controller
+    Route::post('/yacht-create', [YachtController::class, 'store']);
+
+    #endregion
 });
 #endregion
 
