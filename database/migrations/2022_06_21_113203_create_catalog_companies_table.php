@@ -14,6 +14,7 @@ return new class extends Migration {
     {
         Schema::create('catalog_companies', function (Blueprint $table) {
             $table->id();
+
             $table->string('name', 255);
             $table->string('description', 510)->nullable();
             $table->string('sector', 255);
@@ -24,6 +25,7 @@ return new class extends Migration {
             $table->integer('created_by')->default(1);
             $table->tinyInteger('approval_status')->default(0);
             $table->integer('approved_by')->default(0);
+
             $table->timestamps();
         });
     }

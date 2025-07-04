@@ -13,12 +13,14 @@ return new class extends Migration {
 	public function up() {
 		Schema::create('app_versions', function (Blueprint $table) {
 			$table->id();
+
 			$table->string('version', 255);
 			$table->enum('type', ['iOS', 'Android']);
 			$table->text('release_notes', 255)->nullable();
 			$table->tinyInteger('default')->default(0);
 			$table->dateTime('dateTime')->nullable();
-			$table->timestamps();
+
+            $table->timestamps();
 		});
 	}
 

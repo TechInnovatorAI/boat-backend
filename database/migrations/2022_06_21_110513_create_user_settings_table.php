@@ -13,12 +13,14 @@ return new class extends Migration {
 	public function up() {
 		Schema::create('user_settings', function (Blueprint $table) {
 			$table->id();
+
 			$table->integer('user_id');
 			$table->integer('test_timer')->default(0);
 			$table->integer('unit')->nullable();
 			$table->integer('theme')->default(1);
 			$table->text('product_favourites')->nullable();
-			$table->timestamps();
+
+            $table->timestamps();
 		});
 	}
 

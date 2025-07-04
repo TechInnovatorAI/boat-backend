@@ -13,8 +13,10 @@ return new class extends Migration {
 
         Schema::create('catalog_systems', function (Blueprint $table) {
             $table->id();
+
             $table->string('name')->nullable(); // name of system
             $table->string('description')->nullable(); // description of system detail
+
             $table->timestamps();
         });
     }

@@ -14,7 +14,7 @@ return new class extends Migration {
 
         Schema::create('specification_domains', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+
             $table->foreignId('specification_source_id')->constrained('specification_sources')->onDelete('cascade');
             $table->foreignId('language_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('country_id')->nullable()->constrained()->onDelete('cascade');
@@ -27,6 +27,8 @@ return new class extends Migration {
             $table->string('deprecate_date')->nullable()->default(null);
             $table->boolean('current')->default(true);
             $table->text('url');
+
+            $table->timestamps();
         });
 
         DB::statement('SET FOREIGN_KEY_CHECKS = 1');

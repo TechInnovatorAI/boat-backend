@@ -14,6 +14,7 @@ return new class extends Migration {
     {
         Schema::create('catalog_emails', function (Blueprint $table) {
             $table->id();
+
             $table->string('email');
             $table->string('label')->nullable();
             $table->boolean('primary')->default(false);

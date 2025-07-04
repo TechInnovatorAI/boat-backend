@@ -14,9 +14,7 @@ return new class extends Migration {
             $table->id();
 
             $table->foreignId('requirement_source_id')->constrained('requirement_sources')->onDelete('cascade');
-
             $table->foreignId('parent_id')->nullable()->constrained('requirement_text_nodes')->onDelete('cascade');
-
             $table->text('node');
             $table->integer('sort_order')->default(0);
 

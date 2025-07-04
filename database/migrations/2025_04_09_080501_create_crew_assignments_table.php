@@ -9,10 +9,12 @@ return new class extends Migration {
     {
         Schema::create('yacht_crew_assignments', function (Blueprint $table) {
             $table->id();
+
             $table->unsignedBigInteger('yacht_user_id');
             $table->foreign('yacht_user_id')->references('user_id')->on('yacht_users')->onDelete('cascade');
             $table->foreignId('yacht_crews_id')->constrained('yacht_crews')->onDelete('cascade');
             $table->foreignId('status_id', 255)->nullable(); // application status
+
             $table->timestamps();
         });
     }

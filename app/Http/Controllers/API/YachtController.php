@@ -16,16 +16,59 @@ class YachtController extends BaseController
 
     public function create()
     {
-        $companies = CatalogCompany::select('id', 'name')->get();
-        $countries = Country::select('id', 'name')->get();
+
+        // to do - limit companies to yacht models / multilanguage country names / add country iso codes
+        // user users-session-language
+        
+        /*$companies = CatalogCompany::whereHas('yachtModels', function ($query) {
+            $query->where('catalog_type_id', 1);
+        })
+            ->select('id', 'name')
+            ->get()
+            ->map(function ($company) {
+                return [
+                    'id' => $company->id,
+                    'name' => $company->name,
+                ];
+            });*/
+
+        $companies2 = CatalogCompany::select('id', 'name')->get()->map(function ($company) {
+            return [
+                'id' => $company->id,
+                'name' => $company->name,
+            ];
+        });
+
+
+        $countries = Country::select('id', 'name')->get()->map(function ($country) {
+            return [
+                'id' => $country->id,
+                'name' => $country->name,
+            ];
+        });
 
         $yachtMakes = CatalogMake::select('id', 'name')
             ->with(['models' => function ($query) {
-                $query->select('id', 'make_id', 'name'); // TO DO > FILTER ON TYPE ID i.e. TYPE 1 = YACHT
-            }])->get();
+                $query->select('id', 'make_id', 'name', 'catalog_type_id')
+                    ->where('catalog_type_id', '=', 1); // 1 = Yacht
+            }])->get()
+            ->map(function ($make) {
+                return [
+                    'id' => $make->id,
+                    'name' => $make->name,
+                    'models' => $make->models->map(function ($model) {
+                        return [
+                            'id' => $model->id,
+                            'name' => $model->name,
+                            'make_id' => $model->make_id,
+                        ];
+                    })->values(),
+                ];
+            });
 
         return response()->json([
-            'companies' => $companies,
+            //'companies' => $companies,
+            'companies1' => $companies2,
             'countries' => $countries,
             'yacht_makes' => $yachtMakes,
         ]);

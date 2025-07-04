@@ -9,6 +9,7 @@ return new class extends Migration {
     {
         Schema::create('yacht_trips', function (Blueprint $table) {
             $table->id();
+
             $table->string('name');
             $table->date('start_date');
             $table->date('end_date');
@@ -17,6 +18,7 @@ return new class extends Migration {
             $table->string('departure_port')->nullable();
             $table->string('destination_port')->nullable();
             $table->text('notes')->nullable();
+
             $table->timestamps();
         });
     }

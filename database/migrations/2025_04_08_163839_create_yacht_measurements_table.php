@@ -12,10 +12,12 @@ return new class extends Migration {
     {
         Schema::create('yacht_measurements', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('yacht_id')->constrained()->onDelete('cascade');
             $table->foreignId('catalog_yacht_measure_id')->constrained()->onDelete('cascade');
             $table->foreignId('catalog_uom_id')->constrained()->onDelete('restrict'); // or 'cascade'
             $table->float('value');
+
             $table->timestamps();
 
             $table->unique(['yacht_id', 'catalog_yacht_measure_id']);
