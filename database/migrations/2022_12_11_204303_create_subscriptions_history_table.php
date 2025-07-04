@@ -13,6 +13,7 @@ return new class extends Migration {
 	public function up() {
 		Schema::create('subscriptions_history', function (Blueprint $table) {
 			$table->id();
+
 			$table->integer('user_id');
 			$table->integer('type');
 			$table->string('user_subscription_id', 255);
@@ -24,7 +25,8 @@ return new class extends Migration {
 			$table->string('currency', 255);
 			$table->string('transaction_time', 255);
 			$table->longText('transaction_response');
-			$table->timestamps();
+
+            $table->timestamps();
 		});
 	}
 

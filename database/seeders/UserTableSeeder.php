@@ -30,7 +30,8 @@ class UserTableSeeder extends Seeder
                 'verify_token' => base64_encode(Str::random(40)),
                 'created_at' => '2018-03-28 18:30:00',
                 'updated_at' => '2020-04-08 09:12:42',
-                'language_id' => 3
+                'language_id' => 3,
+                'email_verified_at' => '2018-03-28 18:30:00'
             ],
             [
                 'email' => 'user2@gmail.com',
@@ -44,7 +45,8 @@ class UserTableSeeder extends Seeder
                 'verify_token' => base64_encode(Str::random(40)),
                 'created_at' => '2018-08-08 06:36:43',
                 'updated_at' => '2019-01-14 05:40:44',
-                'language_id' => 2
+                'language_id' => 2,
+                'email_verified_at' => '2018-03-28 18:30:00'
             ],
             [
 
@@ -59,7 +61,8 @@ class UserTableSeeder extends Seeder
                 'verify_token' => base64_encode(Str::random(40)),
                 'created_at' => '2018-10-04 10:13:35',
                 'updated_at' => '2018-12-21 09:13:37',
-                'language_id' => 1
+                'language_id' => 1,
+                'email_verified_at' => '2018-03-28 18:30:00'
             ],
         ];
 

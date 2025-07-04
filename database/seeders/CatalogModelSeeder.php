@@ -22,7 +22,7 @@ class CatalogModelSeeder extends Seeder
                 'id' => '1',
                 'company_id' => '6', // Bering
                 'make_id' => 1, // Bering
-                'type_id' => 1, // Yacht
+                'catalog_type_id' => 1, // Yacht
                 'name' => '65',
             ],
 
@@ -30,7 +30,7 @@ class CatalogModelSeeder extends Seeder
                 'id' => '2',
                 'company_id' => '6', // Bering
                 'make_id' => 2, // Bering
-                'type_id' => 1, // Yacht
+                'catalog_type_id' => 1, // Yacht
                 'name' => '72',
             ],
 
@@ -38,7 +38,7 @@ class CatalogModelSeeder extends Seeder
                 'id' => '3',
                 'company_id' => '7', // Gardner
                 'make_id' => 1, // Gardner
-                'type_id' => 2, // Engine
+                'catalog_type_id' => 2, // Engine
                 'name' => '8L3B',
             ],
 
@@ -46,10 +46,9 @@ class CatalogModelSeeder extends Seeder
                 'id' => '4',
                 'company_id' => '1', // Custom
                 'make_id' => 3, // Custom
-                'type_id' => 1, // Yacht (CAN BE REMOVED FROM this table??)
+                'catalog_type_id' => 1, // Yacht (CAN BE REMOVED FROM this table??)
                 'name' => 'Custom Yacht',
             ],
-
         ];
 
         foreach ($catalogModels as $key => $catalogModel) {

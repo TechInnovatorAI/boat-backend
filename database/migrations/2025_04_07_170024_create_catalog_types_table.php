@@ -12,8 +12,10 @@ return new class extends Migration {
     {
         Schema::create('catalog_types', function (Blueprint $table) {
             $table->id();
+
             $table->string('name')->nullable(); // optional additional detail
             $table->string('description')->nullable(); // optional additional detail
+
             $table->timestamps();
         });
     }

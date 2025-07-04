@@ -15,4 +15,9 @@ class RequirementCategory extends Model
     {
         return $this->hasMany(RequirementSource::class, 'requirement_category_id');
     }
+
+    public function translations()
+    {
+        return $this->morphMany(CatalogLang::class, 'langable');
+    }
 }

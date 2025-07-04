@@ -12,10 +12,12 @@ return new class extends Migration {
     {
         Schema::create('yacht_crews', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('name')->nullable(); // Name of crew e.g. "Racing Crew"
             $table->foreignId('yacht_id', 255)->nullable(); // user defined boat name
             $table->foreignId('status_id', 255)->nullable(); // user defined boat name
+
             $table->timestamps();
         });
     }

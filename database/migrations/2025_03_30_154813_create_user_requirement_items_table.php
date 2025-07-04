@@ -12,6 +12,7 @@ return new class extends Migration {
 
         Schema::create('user_requirement_items', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Reference users table
             $table->foreignId('requirement_source_id')->constrained('requirement_sources')->onDelete('cascade');
 

@@ -3,15 +3,16 @@
 namespace Database\Seeders;
 
 use App\Models\CatalogItem;
+use App\Models\CatalogLang;
 use App\Models\RequirementSource;
 use App\Models\YachtSystemItem;
+use Database\Seeders\LanguageTableSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Database\Seeders\AppConfigurationTableSeeder;
 use Database\Seeders\CatalogCompanySeeder;
 use Database\Seeders\ConsentTextTableSeeder;
 use Database\Seeders\CountryTableSeeder;
-use Database\Seeders\LanguageTableSeeder;
 use Database\Seeders\CatalogUomSeeder;
 use Database\Seeders\MasterProductTableSeeder;
 use Database\Seeders\UserTableSeeder;
@@ -40,6 +41,8 @@ class DatabaseSeeder extends Seeder
             CountryTableSeeder::class,
             ConsentTextTableSeeder::class,
             LanguageTableSeeder::class,
+            LanguageTextTableSeeder::class,
+            CatalogLangSeeder::class,
             CatalogUomSeeder::class,
             // Requirements
             RequirementCategoriesSeeder::class,

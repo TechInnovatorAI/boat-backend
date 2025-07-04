@@ -15,6 +15,7 @@ return new class extends Migration {
 
             $table->foreignId('catalog_yacht_measure_id')->constrained()->onDelete('cascade');
             $table->foreignId('catalog_uom_id')->constrained()->onDelete('cascade');
+
             $table->timestamps();
 
             $table->unique(['catalog_yacht_measure_id', 'catalog_uom_id'], 'cy_measure_uom_unique');
