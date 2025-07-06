@@ -617,7 +617,8 @@ Best regards,
 
                 if ($request->apple_hidden) {
                     $user->email = $request->email;
-                    $user->social_temp_email = $request->email;
+                // TODO: delete social_temp_email from controller and delete from DB
+                //  $user->social_temp_email = $request->email;
                 } else {
                     $user->email = $request->email;
                 }
@@ -650,7 +651,7 @@ Best regards,
                 //     break;
                 // }
 
-                $user->password = bcrypt('dummypass');
+                $user->password = bcrypt('dummypass'); // TO DO: change to hash
 
                 $saveUser = $user->save();
 
