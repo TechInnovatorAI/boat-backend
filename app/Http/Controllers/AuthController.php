@@ -142,7 +142,7 @@ class AuthController extends Controller
             try {
                 $verify_token = base64_encode(Str::random(40));
 
-                /* Deprecated - no longer supported by firebase
+                /* Deprecated - no longer supported by firebase - REPLACE WITH NEW APPROACH
                 $shortLink = ResponseHelper::generateVerificationDeepLink($verify_token);
                 */
 
@@ -177,6 +177,7 @@ class AuthController extends Controller
                         $user->save();
                     }
                 }
+
                 Mail::to(trim($request->email))->send(new Verification($shortLink));
                 */
 
@@ -301,7 +302,7 @@ class AuthController extends Controller
      *     ),
      *     @OA\Response(
      *       response=422,
-     *       description="Invalid or expire token."
+     *       description="Invalid or expired token."
      *     ),
      * )
      */

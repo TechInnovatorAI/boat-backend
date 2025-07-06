@@ -54,9 +54,10 @@ use App\Http\Controllers\API\StripeController;
 Route::post('/check-email', [AuthController::class, 'checkEmail']);
 
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/resend-email-verification', [AuthController::class, 'resendEmailVerification']);
-Route::post('/login', [AuthController::class, 'login']);
 Route::post('/email-verify', [AuthController::class, 'emailVerify']);
+Route::post('/resend-email-verification', [AuthController::class, 'resendEmailVerification']);
+
+Route::post('/login', [AuthController::class, 'login']);
 Route::post('/login-sso', [AuthController::class, 'loginSSO']);
 
 Route::post('/forget-password', [AuthController::class, 'forgetPassword']);
