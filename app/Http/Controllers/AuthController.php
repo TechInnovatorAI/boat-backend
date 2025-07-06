@@ -142,7 +142,7 @@ class AuthController extends Controller
             try {
                 $verify_token = base64_encode(Str::random(40));
 
-                /* Deprecated - no longer supported by firebase
+                /* Deprecated - no longer supported by firebase - REPLACE WITH NEW APPROACH
                 $shortLink = ResponseHelper::generateVerificationDeepLink($verify_token);
                 */
 
@@ -180,8 +180,8 @@ class AuthController extends Controller
                  Mail::to(trim($request->email))->send(new Verification($shortLink));
                 */
                 $deepLink = ResponseHelper::generateVerificationDeepLink($verify_token);
- 
-// Send email with the deep link  
+
+// Send email with the deep link
 Mail::raw("
 Hello!
 
@@ -313,7 +313,7 @@ Best regards,
 {
     $token = $request->query('token');
     $screen = $request->query('screen', 'emailVerify');
-    
+
     if (!$token) {
         return Redirect::to(env("APP_WEB_URL") . "/verify/?verified=false&error=missing_token");
     }
@@ -370,7 +370,7 @@ Best regards,
      *     ),
      *     @OA\Response(
      *       response=422,
-     *       description="Invalid or expire token."
+     *       description="Invalid or expired token."
      *     ),
      * )
      */
@@ -948,7 +948,7 @@ Best regards,
                // Mail::to(trim($email))->send(new ForgotPassword($shortLink, $userName));
                       // Generate deep link using your ResponseHelper
         $deepLink = ResponseHelper::generateForgetPasswordDeepLink($reset_token);
-        
+
         // Send email with deep link (similar to verification email)
         Mail::raw("
 Hello!
