@@ -56,7 +56,9 @@ use App\Http\Controllers\Yacht\YachtDocumentController;
 use App\Http\Controllers\Yacht\YachtOwnerController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
+#temp solution for deeplink
+use Illuminate\Http\Request; 
+ 
 
 #region Guest
 Route::get('/', function () {
@@ -151,7 +153,20 @@ Route::get('/app/reset-password', [AuthController::class, 'appResetPassword']);
 Route::post('/app/store-password/', [AuthController::class, 'appStorePassword']);
 Route::get('/app/verify', [AuthController::class, 'verify']);
 #endregion
+#region Deeplinks 
+Route::get('/deeplink/{type}', function (Request $request, $type) {
+    $token = $request->query('token');
+    $screen = $request->query('screen');
 
+    $customScheme = "cat0app://$type?token=$token&screen=$screen";
+    $fallbackUrl = "https://cat0app.com/$type?token=$token&screen=$screen";
+
+    return response()->view('deeplink', [
+        'customScheme' => $customScheme,
+        'fallbackUrl' => $fallbackUrl
+    ]);
+});
+#endregion
 #region User Dashboard
 Route::controller(UserDashboardController::class)->group(function () {
     Route::get('/user/dashboard', 'index')->name("user.dashboard.index");

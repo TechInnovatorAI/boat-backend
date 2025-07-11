@@ -176,8 +176,30 @@ class AuthController extends Controller
                         $user->save();
                     }
                 }
-                Mail::to(trim($request->email))->send(new Verification($shortLink));
+                 Mail::to(trim($request->email))->send(new Verification($shortLink));
                 */
+                $deepLink = ResponseHelper::generateVerificationDeepLink($verify_token);
+ 
+// Send email with the deep link  
+Mail::raw("
+Hello!
+
+Welcome to " . env('APP_NAME', 'PURI') . "!
+
+Please verify your email address by clicking one of the links below:
+
+Mobile App: {$deepLink['custom_scheme']}
+
+Web Browser: {$deepLink['web_fallback']}
+
+This link will expire in 24 hours.
+
+Best regards,
+" . env('APP_NAME', 'PURI') . " Team
+", function ($message) use ($request) {
+    $message->to($request->email)
+            ->subject('Welcome! Please Verify Your Email - ' . env('APP_NAME', 'PURI'));
+});
 
             } catch (\Throwable $e) {
                 Log::error($e->getMessage() . " Line no:" . $e->getLine() . " File:" . $e->getFile());
@@ -254,10 +276,30 @@ class AuthController extends Controller
                 return $this->api_response([], false, $apiMessage, 200);
             }
             try {
-                $verify_token = $user->verify_token;
-                $shortLink = ResponseHelper::generateVerificationDeepLink($verify_token);
+               // $verify_token = $user->verify_token;
+               // $shortLink = ResponseHelper::generateVerificationDeepLink($verify_token);
+                 $verify_token = $user->verify_token;
+            $deepLink = ResponseHelper::generateVerificationDeepLink($verify_token);
 
-                Mail::to(trim($request->email))->send(new Verification($shortLink));
+            // Send raw email with deep link
+            Mail::raw("
+Hello!
+
+Please verify your email address by clicking one of the links below:
+
+Mobile App: {$deepLink['custom_scheme']}
+
+Web Browser: {$deepLink['web_fallback']}
+
+This link will expire in 24 hours.
+
+Best regards,
+" . env('APP_NAME', 'PURI') . " Team
+            ", function ($message) use ($request) {
+                $message->to($request->email)
+                        ->subject('Verify Your Email Address - ' . env('APP_NAME', 'PURI'));
+            });
+               // Mail::to(trim($request->email))->send(new Verification($shortLink));
             } catch (\Throwable $e) {
                 Log::error($e->getMessage() . " Line no:" . $e->getLine() . " File:" . $e->getFile());
                 return $this->api_response([], false, 'Internal error occurred. Please contact administrator.', 500);
@@ -266,25 +308,56 @@ class AuthController extends Controller
 
             unset($user->password);
 
-            return $this->api_response(['user' => $user], true, $apiMessage, 200);
+            return $this->api_response(['user' => $user,'deep_link' => $deepLink], true, $apiMessage, 200);
         }
     }
 
-    public function verify()
-    {
-        $token = $_GET['token'];
-        $user = User::where('verify_token', $token)->first();
-
-        if (!empty($user)) {
-            $user->verify_token = null;
-            $user->email_verified_at = now();
-            $user->save();
-
-            return Redirect::to(env("APP_WEB_URL") . "/verify/?verified=true");
-        }
-
-        return Redirect::to(env("APP_WEB_URL") . "/verify/?verified=false");
+   public function verify(Request $request)
+{
+    $token = $request->query('token');
+    $screen = $request->query('screen', 'emailVerify');
+    
+    if (!$token) {
+        return Redirect::to(env("APP_WEB_URL") . "/verify/?verified=false&error=missing_token");
     }
+
+    $user = User::where('verify_token', $token)->first();
+
+    if (!empty($user)) {
+        // Verify the user
+        $user->verify_token = null;
+        $user->email_verified_at = now();
+        $user->save();
+
+        // Instead of redirecting to web, serve deep link redirect page
+        $customScheme = "cat0app://verify?token=" . urlencode($token) . "&screen=" . urlencode($screen) . "&verified=true";
+        $fallbackUrl = env("APP_WEB_URL") . "/verify/?verified=true";
+
+        return response()->view('deeplink', [
+            'customScheme' => $customScheme,
+            'fallbackUrl' => $fallbackUrl,
+            'type' => 'verify',
+            'token' => $token,
+            'screen' => $screen,
+            'verified' => true,
+            'message' => 'Email verified successfully! Opening app...'
+        ]);
+    }
+
+    // Token invalid/expired - also serve deep link redirect page
+    $customScheme = "cat0app://verify?token=" . urlencode($token) . "&screen=" . urlencode($screen) . "&verified=false";
+    $fallbackUrl = env("APP_WEB_URL") . "/verify/?verified=false";
+
+    return response()->view('deeplink', [
+        'customScheme' => $customScheme,
+        'fallbackUrl' => $fallbackUrl,
+        'type' => 'verify',
+        'token' => $token,
+        'screen' => $screen,
+        'verified' => false,
+        'message' => 'Invalid or expired verification link. Please try again.'
+    ]);
+}
 
     /**
      * @OA\Post(
@@ -874,9 +947,33 @@ class AuthController extends Controller
                 }
 
                 // Send email with reset password link
-                $shortLink = ResponseHelper::generateForgetPasswordDeepLink($reset_token);
-                Mail::to(trim($email))->send(new ForgotPassword($shortLink, $userName));
+               // $shortLink = ResponseHelper::generateForgetPasswordDeepLink($reset_token);
+               // Mail::to(trim($email))->send(new ForgotPassword($shortLink, $userName));
+                      // Generate deep link using your ResponseHelper
+        $deepLink = ResponseHelper::generateForgetPasswordDeepLink($reset_token);
+        
+        // Send email with deep link (similar to verification email)
+        Mail::raw("
+Hello!
 
+You requested to reset your password for " . env('APP_NAME', 'PURI') . ".
+
+Please reset your password by clicking one of the links below:
+
+Mobile App: {$deepLink['custom_scheme']}
+
+Web Browser: {$deepLink['web_fallback']}
+
+This link will expire in 24 hours.
+
+If you didn't request this, please ignore this email.
+
+Best regards,
+" . env('APP_NAME', 'PURI') . " Team
+        ", function ($message) use ($request) {
+            $message->to($request->email)
+                    ->subject('Reset Your Password - ' . env('APP_NAME', 'PURI'));
+        });
                 $apiMessage = trans('Reset password link sent successfully on your email address.');
 
                 return $this->api_response([], true, $apiMessage, 200);
