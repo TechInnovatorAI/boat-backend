@@ -164,7 +164,7 @@ class AuthController extends Controller
                 $token = $user->createToken('API Register')->accessToken;
 
                 $userSettings = new UserSettings;
-                $userSettings->user_id = $user->ID;
+                $userSettings->user_id = $user->id;
                 $saveUserSettings = $userSettings->save();
 
                 /* deprecated - mailwizz server not implemented / mailing solution to be evaluated
@@ -187,9 +187,7 @@ Hello!
 Welcome to " . env('APP_NAME', 'PURI') . "!
 
 Please verify your email address by clicking one of the links below:
-
-Mobile App: {$deepLink['custom_scheme']}
-
+ 
 Web Browser: {$deepLink['web_fallback']}
 
 This link will expire in 24 hours.
@@ -286,8 +284,6 @@ Best regards,
 Hello!
 
 Please verify your email address by clicking one of the links below:
-
-Mobile App: {$deepLink['custom_scheme']}
 
 Web Browser: {$deepLink['web_fallback']}
 
@@ -529,7 +525,7 @@ Best regards,
             $user->device_token = $request->device_token;
             $user->save();
 
-            $user->medical_condition = Diagnose::where('user_id', $user->id)->get();
+         //   $user->medical_condition = Diagnose::where('user_id', $user->id)->get();
 
             if ($user->email_verified_at || $request->device_type === 'wordpress') {
                 unset($user->password);
@@ -959,8 +955,6 @@ Hello!
 You requested to reset your password for " . env('APP_NAME', 'PURI') . ".
 
 Please reset your password by clicking one of the links below:
-
-Mobile App: {$deepLink['custom_scheme']}
 
 Web Browser: {$deepLink['web_fallback']}
 
