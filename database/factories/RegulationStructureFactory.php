@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use app\Models\RequirementSource;
+use app\Models\ReqSpecItem;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Regulation_structure>
@@ -20,7 +20,7 @@ class RegulationStructureFactory extends Factory
         return [
             'level' => fake()->numberBetween(1, 3),
             'level_name' => fake()->word(),
-            'regulation_id' => RequirementSource::inRandomOrder()->first()->id,
+            'regulation_id' => ReqSpecItem::inRandomOrder()->first()->id,
         ];
     }
 }

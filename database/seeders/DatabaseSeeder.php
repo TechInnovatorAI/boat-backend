@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\CatalogItem;
 use App\Models\CatalogLang;
-use App\Models\RequirementSource;
+use App\Models\ReqSpecItem;
 use App\Models\YachtSystemItem;
 use Database\Seeders\LanguageTableSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -45,17 +45,17 @@ class DatabaseSeeder extends Seeder
             CatalogLangSeeder::class,
             CatalogUomSeeder::class,
             // Requirements
-            RequirementCategoriesSeeder::class,
-            RequirementSourceSeeder::class, // has foreign key dependency on Language
-            RequirementTextNodeSeeder::class,
-            RequirementTextSeeder::class, // has foreign key dependency on Language & Clause
+            ReqSpecGroupSeeder::class,
+            ReqSpecItemSeeder::class, // has foreign key dependency on Language
+            ReqSpecNodeSeeder::class,
+            ReqSpecNodeTextSeeder::class, // has foreign key dependency on Language & Clause
             // Specifications
             SpecificationCategoriesSeeder::class,
             SpecificationSourceSeeder::class,
             SpecificationDomainSeeder::class,
             SpecificationNodeSeeder::class,
-            //RequirementTextNodeSeeder::class,
-            //RequirementTextSeeder::class, // has foreign key dependency on Language & Clause
+            //ReqSpecNodeSeeder::class,
+            //ReqSpecNodeTextSeeder::class, // has foreign key dependency on Language & Clause
             //Status table
             StatusTableSeeder::class, // must be loaded before User Requirements as have foreign key dependency
             // --- SPATIE PERMISSIONS ---

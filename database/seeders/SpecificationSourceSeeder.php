@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\RequirementSource;
+use App\Models\ReqSpecItem;
 use App\Models\SpecificationSource;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;

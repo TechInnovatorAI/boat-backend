@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->id();
 
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Reference users table
-            $table->foreignId('requirement_source_id')->constrained('requirement_sources')->onDelete('cascade');
+            $table->foreignId('requirement_source_id')->constrained('req_spec_items')->onDelete('cascade');
 
             $table->unsignedBigInteger('requirementable_id');
             $table->string('requirementable_type', 100);

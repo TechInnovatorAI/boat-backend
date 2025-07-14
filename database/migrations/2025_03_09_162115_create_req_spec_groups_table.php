@@ -10,9 +10,10 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('requirement_categories', function (Blueprint $table) {
+        Schema::create('req_spec_groups', function (Blueprint $table) {
             $table->id();
 
+            $table->string('type');
             $table->string('name');
             $table->string('description');
 
@@ -25,6 +26,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('requirement_categories');
+        Schema::dropIfExists('req_spec_groups');
     }
 };

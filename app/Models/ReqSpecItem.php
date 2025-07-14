@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class RequirementSource extends Model
+class ReqSpecItem extends Model
 {
     protected $fillable = [
         'requirement_category_id',
@@ -47,7 +47,7 @@ class RequirementSource extends Model
 
     public function category()
     {
-        return $this->belongsTo(RequirementCategory::class, 'requirement_category_id', 'id');
+        return $this->belongsTo(ReqSpecGroup::class, 'requirement_category_id', 'id');
     }
 
     public function requirements()

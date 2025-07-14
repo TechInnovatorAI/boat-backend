@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\API;
 
-use App\Models\RequirementCategory;
+use App\Models\ReqSpecGroup;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Models\Language;
@@ -22,9 +22,9 @@ class RequirementsController extends Controller
         $language = Language::where('short_name', strtolower($locale))->first();
         $languageId = $language ? $language->id : 1; // fallback to default language id
 
-//        $requirementCategories = RequirementCategory::orderBy('name', 'asc')->paginate(100);
+//        $requirementCategories = ReqSpecGroup::orderBy('name', 'asc')->paginate(100);
 
-        $requirementCategories = RequirementCategory::with(['translations' => function ($query) use ($languageId) {
+        $requirementCategories = ReqSpecGroup::with(['translations' => function ($query) use ($languageId) {
             $query->where('language_id', $languageId);
         }])->orderBy('name', 'asc')->paginate(100);
 
