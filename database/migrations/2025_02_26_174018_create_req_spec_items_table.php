@@ -12,10 +12,10 @@ return new class extends Migration {
     {
         DB::statement('SET FOREIGN_KEY_CHECKS = 0');
 
-        Schema::create('requirement_sources', function (Blueprint $table) {
+        Schema::create('req_spec_items', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('requirement_category_id')->constrained('requirement_categories')->onDelete('cascade');
+            $table->foreignId('req_spec_group_id')->constrained('req_spec_groups')->onDelete('cascade');
             $table->foreignId('language_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('country_id')->nullable()->constrained()->onDelete('cascade');
             $table->foreignId('catalog_company_id')->nullable()->constrained()->onDelete('cascade');
@@ -39,6 +39,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('requirement_sources');
+        Schema::dropIfExists('req_spec_items');
     }
 };

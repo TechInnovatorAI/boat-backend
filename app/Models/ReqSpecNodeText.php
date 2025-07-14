@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class RequirementText extends Model
+class ReqSpecNodeText extends Model
 {
     protected $fillable = [
         'node_id',
@@ -20,7 +20,7 @@ class RequirementText extends Model
     // returns unique combination of reg clause & language and avoid indexing issues in document node.
     public function clauseFor($requirementId, $languageId)
     {
-        return $this->hasOne(RequirementText::class, 'id')
+        return $this->hasOne(ReqSpecNodeText::class, 'id')
             ->where('requirement_id', $requirementId)
             ->where('language_id', $languageId);
     }
@@ -37,17 +37,17 @@ class RequirementText extends Model
 
     public function translations()
     {
-        return $this->hasMany(RequirementText::class, 'source_id');
+        return $this->hasMany(ReqSpecNodeText::class, 'source_id');
     }
 
     public function original()
     {
-        return $this->belongsTo(RequirementText::class, 'source_id');
+        return $this->belongsTo(ReqSpecNodeText::class, 'source_id');
     }
 
     public function text()
     {
-        return $this->hasOne(RequirementText::class)->where('language_id', 1);
+        return $this->hasOne(ReqSpecNodeText::class)->where('language_id', 1);
     }
 
 

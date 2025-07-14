@@ -10,24 +10,24 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('requirement_text_nodes', function (Blueprint $table) {
+        Schema::create('req_spec_nodes', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('requirement_source_id')->constrained('requirement_sources')->onDelete('cascade');
-            $table->foreignId('parent_id')->nullable()->constrained('requirement_text_nodes')->onDelete('cascade');
+            $table->foreignId('req_spec_item_id')->constrained('req_spec_items')->onDelete('cascade');
+            $table->foreignId('parent_id')->nullable()->constrained('req_spec_nodes')->onDelete('cascade');
             $table->text('node');
             $table->integer('sort_order')->default(0);
 
             $table->timestamps();
 
             // Enforce one text per reg per clause per language
-            $table->unique(['requirement_source_id', 'node']);
+            $table->unique(['req_spec_item_id', 'node']);
 
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('requirement_text_nodes');
+        Schema::dropIfExists('req_spec_nodes');
     }
 };

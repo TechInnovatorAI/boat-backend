@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\RequirementSource;
-use App\Models\RequirementCategory;
+use App\Models\ReqSpecItem;
+use App\Models\ReqSpecGroup;
 use App\Models\SpecificationCategory;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -30,7 +30,7 @@ class SpecificationCategoriesSeeder extends Seeder
                 'id' => 2,
                 'name' => 'Certificates',
                 'description' => 'National Flat, Insurance and other certificates.',
-                // 'model_type' => 'App\Models\RequirementSource',
+                // 'model_type' => 'App\Models\ReqSpecItem',
                 'created_at' => '2018-03-28 18:30:00',
                 'updated_at' => '2020-04-08 09:12:42',
             ],

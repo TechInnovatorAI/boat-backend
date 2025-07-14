@@ -12,10 +12,10 @@ return new class extends Migration {
             $table->id();
 
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('requirement_source_id')->constrained('requirement_sources')->onDelete('cascade');
+            $table->foreignId('requirement_source_id')->constrained('req_spec_items')->onDelete('cascade');
             $table->boolean('in_scope')->default(false); // allows user to tag as compliant relevant
             $table->foreignId('status_id')->constrained('statuses')->onDelete('cascade');
-            $table->unique(['user_id', 'requirement_source_id'], 'user_requirement_source_unique'); //
+            $table->unique(['user_id', 'requirement_source_id'], 'user_req_spec_item_unique'); //
 
             $table->timestamps();
 

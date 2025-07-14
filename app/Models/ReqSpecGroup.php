@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class RequirementCategory extends Model
+class ReqSpecGroup extends Model
 {
     protected $fillable = [
         'name',
@@ -13,7 +13,7 @@ class RequirementCategory extends Model
 
     public function sources()
     {
-        return $this->hasMany(RequirementSource::class, 'requirement_category_id');
+        return $this->hasMany(ReqSpecItem::class, 'requirement_category_id');
     }
 
     public function translations()

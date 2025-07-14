@@ -2,18 +2,18 @@
 
 namespace Database\Seeders;
 
-use App\Models\RequirementText;
+use App\Models\ReqSpecNodeText;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class RequirementTextSeeder extends Seeder
+class ReqSpecNodeTextSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        RequirementText::truncate();
+        ReqSpecNodeText::truncate();
 
         $requirementTexts = [
             // German (language_id = 4)
@@ -92,11 +92,21 @@ class RequirementTextSeeder extends Seeder
             ['id' => 73, 'node_id' => 37, 'language_id' => 4, 'source_id' => null, 'text' => 'Die Jacht muss für die Fahrt auf See geeignet, entsprechend gebaut und ausgerüstet sein. Das Schweizerische Seeschifffahrtsamt kann eine Bescheinigung über die Seetüchtigkeit durch eine Behörde oder anerkannte Organisation verlangen. Es erlässt, nach Anhören der beteiligten Kreise, Richtlinien für die Ausrüstung der Jachten, die mindestens den Anforderungen entsprechen müssen, die für Sport- und Vergnügungsschiffe auf schweizerischen Binnengewässern vorgeschrieben sind.'],
             ['id' => 74, 'node_id' => 37, 'language_id' => 1, 'source_id' => 73, 'text' => 'The yacht must be suitable for voyages at sea, properly constructed, and equipped accordingly. The Swiss Maritime Navigation Office may require a certificate of seaworthiness issued by an authority or recognized organization. After consulting the parties involved, it issues guidelines for the equipment of yachts, which must at least meet the requirements prescribed for sports and pleasure vessels on Swiss inland waters.'],
             ['id' => 75, 'node_id' => 38, 'language_id' => 4, 'source_id' => null, 'text' => 'Für das Erstellen und Betreiben von Fernmeldeanlagen gelten die Vorschriften des Fernmelderechts.'],
-            ['id' => 76, 'node_id' => 38, 'language_id' => 1, 'source_id' => 75, 'text' => 'The provisions of telecommunications law apply to the installation and operation of radio communication systems.']
+            ['id' => 76, 'node_id' => 38, 'language_id' => 1, 'source_id' => 75, 'text' => 'The provisions of telecommunications law apply to the installation and operation of radio communication systems.'],
+
+            // swiss yacht equipment
+            ['id' => 77, 'node_id' => 39, 'language_id' => 1, 'source_id' => null, 'text' => 'A. Minimum equipment required (Pt. I. – V.)'],
+            ['id' => 78, 'node_id' => 40, 'language_id' => 1, 'source_id' => null, 'text' => 'I. Safety equipment'],
+            ['id' => 79, 'node_id' => 41, 'language_id' => 1, 'source_id' => null, 'text' => 'Device(s) for detection and rescue of persons over board'],
+            ['id' => 80, 'node_id' => 42, 'language_id' => 1, 'source_id' => null, 'text' => 'Three red pyrotechnic flares, three distress parachute rockets, two smoke signals'],
+            ['id' => 81, 'node_id' => 43, 'language_id' => 1, 'source_id' => null, 'text' => 'Signalling mirror'],
+            ['id' => 82, 'node_id' => 44, 'language_id' => 1, 'source_id' => null, 'text' => 'Distress horn and whistle'],
+            ['id' => 83, 'node_id' => 45, 'language_id' => 1, 'source_id' => null, 'text' => 'One or several life rafts designed for all persons aboard and tailored to the area of operation,type approved according to ISO 9650-1 (> 24h) easily accessible and deployable. The raft(s) must be examined and maintained according to the manufacturer’s specifications.'],
+
         ];
 
         foreach ($requirementTexts as $key => $requirementText) {
-            RequirementText::create($requirementText);
+            ReqSpecNodeText::create($requirementText);
 
         }
     }
