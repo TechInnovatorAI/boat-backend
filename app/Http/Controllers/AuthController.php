@@ -188,7 +188,7 @@ Welcome to " . env('APP_NAME', 'PURI') . "!
 
 Please verify your email address by clicking one of the links below:
  
-Web Browser: {$deepLink['web_fallback']}
+Web Browser: {$deepLink['deeplink_url']}
 
 This link will expire in 24 hours.
 
@@ -285,7 +285,7 @@ Hello!
 
 Please verify your email address by clicking one of the links below:
 
-Web Browser: {$deepLink['web_fallback']}
+Web Browser: {$deepLink['deeplink_url']}
 
 This link will expire in 24 hours.
 
@@ -956,7 +956,7 @@ You requested to reset your password for " . env('APP_NAME', 'PURI') . ".
 
 Please reset your password by clicking one of the links below:
 
-Web Browser: {$deepLink['web_fallback']}
+Web Browser: {$deepLink['deeplink_url']}
 
 This link will expire in 24 hours.
 

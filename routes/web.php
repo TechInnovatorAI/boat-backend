@@ -154,21 +154,33 @@ Route::post('/app/store-password/', [AuthController::class, 'appStorePassword'])
 Route::get('/app/verify', [AuthController::class, 'verify']);
 #endregion
 #region Deeplinks 
-Route::get('/reset-password', function () {
-    return view('reset-password-deeplink'); // or deeplink page
-});
-Route::get('/deeplink/{type}', function (Request $request, $type) {
-    $token = $request->query('token');
-    $screen = $request->query('screen');
+ 
+Route::get('/deeplink/{path}', function (Request $request, $path) {
 
-    $customScheme = "cat0app://$type?token=$token&screen=$screen";
-    $fallbackUrl = "https://cat0app.com/$type?token=$token&screen=$screen";
+    // Get query params as key=value string
+    $queryParams = $request->query();
+    $queryString = http_build_query($queryParams);
+
+    // custom scheme -> cat0app://path?param1=...&param2=...
+    $customScheme = "cat0app://" . ltrim($path, '/');
+    if (!empty($queryString)) {
+        $customScheme .= '?' . $queryString;
+    }
+
+    // fallback URL -> https://cat0app.com/path?param1=...&param2=...
+    //$fallbackUrl = rtrim(env('APP_URL'), '/') . '/' . ltrim($path, '/');
+    $fallbackUrl = rtrim('http://192.168.1.46:9000/', '/') . '/' . ltrim($path, '/');
+    if (!empty($queryString)) {
+        $fallbackUrl .= '?' . $queryString;
+    }
 
     return response()->view('deeplink', [
         'customScheme' => $customScheme,
-        'fallbackUrl' => $fallbackUrl
+        'fallbackUrl'  => $fallbackUrl,
+        'path'         => $path,
+        'params'       => $queryParams
     ]);
-});
+})->where('path', '.*');
 #endregion
 #region User Dashboard
 Route::controller(UserDashboardController::class)->group(function () {
