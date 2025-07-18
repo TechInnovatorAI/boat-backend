@@ -42,7 +42,6 @@ use App\Http\Controllers\API\PubSubController;
 use App\Http\Controllers\API\GoogleInAppController;
 use App\Http\Controllers\API\StripeController;
 
-
 // Route::get('/welcome', ['as' => 'welcome', 'uses' => 'App\Http\Controllers\ASDController@viewWelcome']);
 // Route::get('/user_not_logged', ['as' => 'user_not_logged', 'uses' => 'App\Http\Controllers\ASDController@userNotLogged']);
 

@@ -9,7 +9,7 @@ use Illuminate\Routing\Controller;
 use Spatie\Permission\Models\Role;
 
 
-class RequirementCategoryController extends Controller
+class RequirementGroupController extends Controller
 {
     public function __construct()
     {
@@ -18,7 +18,10 @@ class RequirementCategoryController extends Controller
 
     public function index(Request $request)
     {
-        $requirementCategories = ReqSpecGroup::orderBy('name', 'asc')->paginate(100);
+        $requirementCategories = ReqSpecGroup::whereNull('parent_id')
+            ->where('type', 'requirement')
+            ->orderBy('sort_order', 'asc')
+            ->paginate(100);
 
         return view('admin.requirement.category.index', [
             'requirementCategories' => $requirementCategories,
@@ -50,7 +53,7 @@ class RequirementCategoryController extends Controller
     {
         $requirementCategory = ReqSpecGroup::findOrFail($id);
 
-        $requirementSources = $requirementCategory->Sources;
+        $requirementSources = $requirementCategory->children;
 
         return view('admin.requirement.category.show', [
                 'requirementCategory' => $requirementCategory,

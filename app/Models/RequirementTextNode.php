@@ -50,7 +50,7 @@ class RequirementTextNode extends Model
 
     public function texts()
     {
-        return $this->hasMany(ReqSpecNodeText::class, 'node_id', 'id');
+        return $this->hasMany(ReqSpecText::class, 'node_id', 'id');
     }
 
     // In RequirementTextNode

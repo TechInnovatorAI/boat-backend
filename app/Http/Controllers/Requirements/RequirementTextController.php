@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Requirements;
 
 
 use App\Models\ReqSpecGroup;
-use App\Models\ReqSpecNodeText;
+use App\Models\ReqSpecText;
 use App\Models\Country;
 use App\Models\Language;
 use App\Models\ReqSpecItem;
@@ -18,11 +18,6 @@ use Spatie\Permission\Models\Role;
 class RequirementTextController extends Controller
 {
     public function __construct()
-    {
-    }
-
-    public function index()
-        // not used as index of a requirement's text is the show function in the requirement source controller
     {
     }
 
@@ -40,11 +35,6 @@ class RequirementTextController extends Controller
             'requirementSourceId' => $parent->requirement_source_id,
             'languageId' => $languageId,
         ]);
-    }
-
-    public function show($requirementId)
-    {
-
     }
 
     public function storeChild(Request $request)
@@ -74,7 +64,7 @@ class RequirementTextController extends Controller
             ]);
 
             // Step 3: Add the text for this node in the user's language
-            ReqSpecNodeText::create([
+            ReqSpecText::create([
                 'node_id' => $node->id,
                 'language_id' => $request->language_id,
                 'text' => $request->text,
@@ -87,21 +77,20 @@ class RequirementTextController extends Controller
 
     }
 
-
     public function edit($regulationId)
     {
         return view('admin.requirement.regulation.edit', compact('regulationId'));
     }
 
     // Regulation Text Controllers
-    public function createRegulationText($regulationId)
+    public function createReqText($regulationId)
     {
         return view('admin.requirement.regulation.edit', compact('regulationId'));
     }
 
-    public function storeRegulationText(Request $request)
+    public function storeReqText(Request $request)
     {
-        $clause = ReqSpecNodeText::create([
+        $clause = ReqSpecText::create([
             'regulation_id' => $request->input('regulation_id'),
             'language_id' => $request->input('language_id'),
             'parent_id' => $request->input('parent_id'),
@@ -113,9 +102,9 @@ class RequirementTextController extends Controller
         return response()->json(['success' => true, 'clause' => $clause]);
     }
 
-    public function editRegulationText(Request $request, $id)
+    public function editReqText(Request $request, $id)
     {
-        $clause = ReqSpecNodeText::findOrFail($id);
+        $clause = ReqSpecText::findOrFail($id);
         $clause->update([
             'reference' => $request->input('reference'),
             'text' => $request->input('text'),
