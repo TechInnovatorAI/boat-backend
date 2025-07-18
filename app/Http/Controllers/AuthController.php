@@ -321,9 +321,9 @@ Best regards,
 
     if (!empty($user)) {
         // Verify the user
-        $user->verify_token = null;
-        $user->email_verified_at = now();
-        $user->save();
+        // $user->verify_token = null;
+        // $user->email_verified_at = now();
+        // $user->save();
 
         // Instead of redirecting to web, serve deep link redirect page
         $customScheme = "cat0app://verify?token=" . urlencode($token) . "&screen=" . urlencode($screen) . "&verified=true";

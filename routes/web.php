@@ -154,6 +154,9 @@ Route::post('/app/store-password/', [AuthController::class, 'appStorePassword'])
 Route::get('/app/verify', [AuthController::class, 'verify']);
 #endregion
 #region Deeplinks 
+Route::get('/reset-password', function () {
+    return view('reset-password-deeplink'); // or deeplink page
+});
 Route::get('/deeplink/{type}', function (Request $request, $type) {
     $token = $request->query('token');
     $screen = $request->query('screen');

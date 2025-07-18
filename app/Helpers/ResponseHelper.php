@@ -27,7 +27,7 @@ class ResponseHelper {
     $httpsLink = "https://cat0app.com/reset-password?token=" . $token . "&screen=resetPassword";
     
     // Web fallback URL  
-    $webFallbackUrl = env("APP_URL"). '/app/reset-password?token=' . $token . '&screen=resetPassword';
+    $webFallbackUrl = env("APP_URL"). '/reset-password?token=' . $token . '&screen=resetPassword';
     
     return [
         'custom_scheme' => $customSchemeLink,
