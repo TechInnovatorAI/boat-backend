@@ -5,11 +5,10 @@
     @endif
 
     <div class="px-2 flex justify-between mt-3 h-8">
-        <h2>Available {{ $requirementCategory->name  }} Requirement</h2>
+        <h2>Available {{ $requirementCategory->name  }} Requirements</h2>
         <a href="{{ route('requirement.source.create', ['requirementCategoryId' => $requirementCategory->id]) }}"
            class="btn-yt1">Create New Source</a>
     </div>
-
 
     <ul>
         @foreach($requirementSources as $requirement)
@@ -18,8 +17,8 @@
                         href="{{ route('requirement.show', $requirement['id']) }}"
                         :highlight="$requirement['title']">
                     <div>
-                        <h3 class="p-2">{{ $requirement['title'] }}</h3>
-                        <p class="p-2">Version: {{ $requirement['version'] }}, Issue
+                        <h3 class="p-2">{{ $requirement['name'] }}</h3>
+                        <p class="p-2">Version: {{ $requirement['description'] }}, Issue
                             Date: {{ $requirement['issue_date'] }}</p>
                     </div>
                 </x-card>

@@ -10,13 +10,13 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('req_spec_node_texts', function (Blueprint $table) {
+        Schema::create('req_spec_texts', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('node_id')->constrained('req_spec_nodes')->onDelete('cascade');
             $table->foreignId('language_id')->constrained()->onDelete('cascade');
 
-            $table->foreignId('source_id')->nullable()->constrained('req_spec_node_texts')->onDelete('cascade');
+            $table->foreignId('source_id')->nullable()->constrained('req_spec_texts')->onDelete('cascade');
 
             // $table->foreignId('parent_id')->nullable()->constrained('requirement_texts')->onDelete('cascade');
             // $table->integer('sort_order')->default(0);
@@ -34,6 +34,6 @@ return new class extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('req_spec_node_texts');
+        Schema::dropIfExists('req_spec_texts');
     }
 };

@@ -13,9 +13,12 @@ return new class extends Migration {
         Schema::create('req_spec_groups', function (Blueprint $table) {
             $table->id();
 
+            $table->foreignId('parent_id')->nullable()->constrained('req_spec_groups')->onDelete('cascade');
             $table->string('type');
             $table->string('name');
             $table->string('description');
+
+            $table->integer('sort_order')->default(0);
 
             $table->timestamps();
         });

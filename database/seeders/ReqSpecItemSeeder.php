@@ -20,7 +20,7 @@ class ReqSpecItemSeeder extends Seeder
         $reqSpecItems = [
             [
                 'id' => 1,
-                'req_spec_group_id' => 1,
+                'req_spec_group_id' => 2,
                 'reference' => '747.321.7',
                 'title' => 'Verordnung über die schweizerischen Jachten zur See (Jachtenverordnung)',
                 'language_id' => 1,
@@ -36,7 +36,7 @@ class ReqSpecItemSeeder extends Seeder
             ],
             [
                 'id' => 2,
-                'req_spec_group_id' => 1, // Regulations
+                'req_spec_group_id' => 3, // Regulations
                 'language_id' => 1,
                 'country_id' => 216, // Switzerland
                 'catalog_company_id' => 4,
@@ -50,7 +50,7 @@ class ReqSpecItemSeeder extends Seeder
             ],
             [
                 'id' => 3,
-                'req_spec_group_id' => 1,
+                'req_spec_group_id' => 4,
                 'reference' => '',
                 'title' => 'The Workboat Code',
                 'language_id' => 1,

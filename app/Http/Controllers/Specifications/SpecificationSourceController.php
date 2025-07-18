@@ -6,7 +6,7 @@ use App\Models\Clause;
 use App\Models\CatalogCompany;
 use App\Models\DocumentNode;
 use App\Models\ReqSpecGroup;
-use App\Models\ReqSpecNodeText;
+use App\Models\ReqSpecText;
 use App\Models\Country;
 use App\Models\Language;
 use App\Models\ReqSpecItem;
@@ -173,7 +173,7 @@ class SpecificationSourceController extends Controller
 
     public function storeRegulationText(Request $request)
     {
-        $clause = ReqSpecNodeText::create([
+        $clause = ReqSpecText::create([
             'regulation_id' => $request->input('regulation_id'),
             'language_id' => $request->input('language_id'),
             'parent_id' => $request->input('parent_id'),
@@ -187,7 +187,7 @@ class SpecificationSourceController extends Controller
 
     public function editRegulationText(Request $request, $id)
     {
-        $clause = ReqSpecNodeText::findOrFail($id);
+        $clause = ReqSpecText::findOrFail($id);
         $clause->update([
             'reference' => $request->input('reference'),
             'text' => $request->input('text'),

@@ -35,7 +35,8 @@
                                 <a href="{{ url('requirements/'.$requirementCategory->id.'/edit') }}" class="">Edit</a>
                                 <a href="{{ url('requirements/'.$requirementCategory->id.'/delete') }}"
                                    class="">Delete</a>
-                                <a href="{{ url('requirement_category/'.$requirementCategory->id) }}" class="">View</a>
+                                <a href="{{ route('requirement.category.show', $requirementCategory->id) }}" class="">View</a>
+
                                 <div>
                         </td>
                     </tr>
