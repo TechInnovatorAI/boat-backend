@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\ReqSpecItem;
+use App\Models\ReqItem;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class ReqSpecItemSeeder extends Seeder
+class ReqItemSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -81,7 +81,7 @@ class ReqSpecItemSeeder extends Seeder
         ];
 
         foreach ($reqSpecItems as $reqSpecItem) {
-            ReqSpecItem::create($reqSpecItem);
+            ReqItem::create($reqSpecItem);
 
         }
     }

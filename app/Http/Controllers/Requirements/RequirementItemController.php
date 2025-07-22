@@ -5,11 +5,11 @@ namespace App\Http\Controllers\Requirements;
 use App\Models\Clause;
 use App\Models\CatalogCompany;
 use App\Models\DocumentNode;
-use App\Models\ReqSpecGroup;
-use App\Models\ReqSpecText;
+use App\Models\ReqGroup;
+use App\Models\ReqText;
 use App\Models\Country;
 use App\Models\Language;
-use App\Models\ReqSpecItem;
+use App\Models\ReqItem;
 use App\Models\RequirementTextNode;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -30,10 +30,10 @@ class RequirementItemController extends Controller
         $language_id = 1;
 
         // returns category meta info
-        $category = ReqSpecGroup::select(['name', 'description'])->findOrFail($id);
+        $category = ReqGroup::select(['name', 'description'])->findOrFail($id);
 
         // Get requirement sources + eager-load only top-level nodes with texts (filtered by language)
-        $sources = ReqSpecItem::where('req_spec_group_id', $id)
+        $sources = ReqItem::where('req_spec_group_id', $id)
             ->with(['nodes' => function ($query) use ($language_id) {
                 $query->whereNull('parent_id')
                     ->with(['texts' => function ($query) use ($language_id) {
@@ -91,7 +91,7 @@ class RequirementItemController extends Controller
             'url' => 'required|string|max:255',
         ]);
 
-        ReqSpecItem::create($validated);
+        ReqItem::create($validated);
 
         return redirect()->route('requirement.category.show', ['id' => $validated['requirement_category_id']]);
 
@@ -102,8 +102,8 @@ class RequirementItemController extends Controller
     {
         $languageId = 1;
 
-        $item = ReqSpecGroup::findOrFail($requirementId)->items->first();
-        $itemNodes = ReqSpecGroup::findOrFail($requirementId)->nodes->first();
+        $item = ReqGroup::findOrFail($requirementId)->items->first();
+        $itemNodes = ReqGroup::findOrFail($requirementId)->nodes->first();
 
         dd($itemNodes);
         $titlezzz = $item
@@ -171,7 +171,7 @@ class RequirementItemController extends Controller
 
     public function storeRegulationText(Request $request)
     {
-        $clause = ReqSpecText::create([
+        $clause = ReqText::create([
             'regulation_id' => $request->input('regulation_id'),
             'language_id' => $request->input('language_id'),
             'parent_id' => $request->input('parent_id'),
@@ -185,7 +185,7 @@ class RequirementItemController extends Controller
 
     public function editRegulationText(Request $request, $id)
     {
-        $clause = ReqSpecText::findOrFail($id);
+        $clause = ReqText::findOrFail($id);
         $clause->update([
             'reference' => $request->input('reference'),
             'text' => $request->input('text'),

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Requirements;
 
-use App\Models\ReqSpecGroup;
+use App\Models\ReqGroup;
 use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -18,7 +18,7 @@ class RequirementGroupController extends Controller
 
     public function index(Request $request)
     {
-        $requirementCategories = ReqSpecGroup::whereNull('parent_id')
+        $requirementCategories = ReqGroup::whereNull('parent_id')
             ->where('type', 'requirement')
             ->orderBy('sort_order', 'asc')
             ->paginate(100);
@@ -40,7 +40,7 @@ class RequirementGroupController extends Controller
             'description' => 'required|string'
         ]);
 
-        ReqSpecGroup::create([
+        ReqGroup::create([
             'name' => $request->name,
             'description' => $request->description,
         ]);
@@ -51,7 +51,7 @@ class RequirementGroupController extends Controller
 
     public function show($id)
     {
-        $requirementCategory = ReqSpecGroup::findOrFail($id);
+        $requirementCategory = ReqGroup::findOrFail($id);
 
         $requirementSources = $requirementCategory->children;
 

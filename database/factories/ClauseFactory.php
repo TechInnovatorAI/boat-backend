@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use app\Models\ReqSpecItem;
+use app\Models\ReqItem;
 use app\Models\RegulationStructure;
 
 /**
@@ -21,7 +21,7 @@ class ClauseFactory extends Factory
         return [
             'clause_ref' => fake()->numberBetween(1, 100),
             'clause_text' => fake()->realText(220),
-            'regulation_id' => ReqSpecItem::inRandomOrder()->first()->id,
+            'regulation_id' => ReqItem::inRandomOrder()->first()->id,
             'regulation_structure_id' => RegulationStructure::inRandomOrder()->first()->id,
         ];
     }

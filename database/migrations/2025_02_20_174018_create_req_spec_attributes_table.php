@@ -7,10 +7,10 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('req_spec_attributes', function (Blueprint $table) {
+        Schema::create('req_attributes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('req_spec_group_id')
-                ->constrained('req_spec_groups')
+            $table->foreignId('req_group_id')
+                ->constrained('req_groups')
                 ->onDelete('cascade');
             $table->foreignId('attribute_id')
                 ->constrained('catalog_attributes')
@@ -22,7 +22,7 @@ return new class extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('req_spec_attributes');
+        Schema::dropIfExists('req_attributes');
     }
 };
 

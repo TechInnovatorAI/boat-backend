@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Clause;
-use App\Models\ReqSpecItem;
+use App\Models\ReqItem;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -23,7 +23,7 @@ class ClauseController extends Controller
 
     public function create($id)
     {
-        $regulation = ReqSpecItem::findOrFail($id);
+        $regulation = ReqItem::findOrFail($id);
         return view('clauses.create', ["regulation" => $regulation]);
     }
 

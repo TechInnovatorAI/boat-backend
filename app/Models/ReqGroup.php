@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class ReqSpecGroup extends Model
+class ReqGroup extends Model
 {
     protected $fillable = [
         'name',
@@ -13,12 +13,12 @@ class ReqSpecGroup extends Model
 
     public function items()
     {
-        return $this->hasMany(ReqSpecItem::class, 'req_spec_group_id');
+        return $this->hasMany(ReqItem::class, 'req_spec_group_id');
     }
 
     public function nodes()
     {
-        return $this->hasMany(ReqSpecNode::class, 'req_spec_item_id');
+        return $this->hasMany(ReqNode::class, 'req_item_id');
     }
 
     public function children()
