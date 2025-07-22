@@ -2,18 +2,18 @@
 
 namespace Database\Seeders;
 
-use App\Models\ReqSpecText;
+use App\Models\ReqText;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class ReqSpecTextSeeder extends Seeder
+class ReqTextSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        ReqSpecText::truncate();
+        ReqText::truncate();
 
         $requirementTexts = [
             // German (language_id = 4)
@@ -106,7 +106,7 @@ class ReqSpecTextSeeder extends Seeder
         ];
 
         foreach ($requirementTexts as $key => $requirementText) {
-            ReqSpecText::create($requirementText);
+            ReqText::create($requirementText);
 
         }
     }

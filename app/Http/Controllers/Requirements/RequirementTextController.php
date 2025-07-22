@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Requirements;
 
 
-use App\Models\ReqSpecGroup;
-use App\Models\ReqSpecText;
+use App\Models\ReqGroup;
+use App\Models\ReqText;
 use App\Models\Country;
 use App\Models\Language;
-use App\Models\ReqSpecItem;
+use App\Models\ReqItem;
 use App\Models\RequirementTextNode;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -64,7 +64,7 @@ class RequirementTextController extends Controller
             ]);
 
             // Step 3: Add the text for this node in the user's language
-            ReqSpecText::create([
+            ReqText::create([
                 'node_id' => $node->id,
                 'language_id' => $request->language_id,
                 'text' => $request->text,
@@ -90,7 +90,7 @@ class RequirementTextController extends Controller
 
     public function storeReqText(Request $request)
     {
-        $clause = ReqSpecText::create([
+        $clause = ReqText::create([
             'regulation_id' => $request->input('regulation_id'),
             'language_id' => $request->input('language_id'),
             'parent_id' => $request->input('parent_id'),
@@ -104,7 +104,7 @@ class RequirementTextController extends Controller
 
     public function editReqText(Request $request, $id)
     {
-        $clause = ReqSpecText::findOrFail($id);
+        $clause = ReqText::findOrFail($id);
         $clause->update([
             'reference' => $request->input('reference'),
             'text' => $request->input('text'),

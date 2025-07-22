@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Clause;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use App\Models\ReqSpecItem;
+use App\Models\ReqItem;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 
@@ -13,7 +13,7 @@ class UserRegulationController
 {
     public function index()
     {
-        $regulations = ReqSpecItem::orderBy('country_id', 'asc')->paginate(10);
+        $regulations = ReqItem::orderBy('country_id', 'asc')->paginate(10);
 
         return view('user.requirement.regulation.index', [
             'regulations' => $regulations
@@ -24,7 +24,7 @@ class UserRegulationController
     {
         $languageId = 1; // English language
         $userId = auth()->user()->id;
-        $regulation = ReqSpecItem::findOrFail($id);
+        $regulation = ReqItem::findOrFail($id);
 
         /*
         $clauses = DB::table('clauses')
@@ -58,7 +58,7 @@ class UserRegulationController
     {
         $languageId = 1; // English language
         $userId = auth()->user()->id;
-        $regulation = ReqSpecItem::findOrFail($id);
+        $regulation = ReqItem::findOrFail($id);
 
         /*
         $clauses = DB::table('clauses')
@@ -116,7 +116,7 @@ class UserRegulationController
 
         $languageId = 1; // English language
 
-        $regulation = ReqSpecItem::findOrFail($id);
+        $regulation = ReqItem::findOrFail($id);
         $clauses = DB::table('clauses')
             ->where('regulation_id', $id)
             ->where('language_id', $languageId)

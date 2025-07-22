@@ -5,21 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ReqSpecItem extends Model
+class ReqNode extends Model
 {
     protected $fillable = [
-        'requirement_category_id',
-        'reference',
-        'title',
-        'company_id',
-        'language_id',
-        'country_id',
-        'company_id',
-        'version',
-        'issue_date',
-        'deprecate_date',
-        'current',
-        'url'
+        'req_spec_item_id',
+        'parent_id',
+        'node',
+        'sort_order',
     ];
 
     /** @use HasFactory<\Database\Factories\RegulationFactory> */
@@ -30,9 +22,9 @@ class ReqSpecItem extends Model
         $this->belongsTo(Language::class);
     }
 
-    public function nodes()
+    public function item()
     {
-        return $this->hasMany(RequirementTextNode::class);
+        return $this->belongsTo(ReqGroup::class);
     }
 
     public function country()
@@ -47,7 +39,7 @@ class ReqSpecItem extends Model
 
     public function category()
     {
-        return $this->belongsTo(ReqSpecGroup::class, 'requirement_category_id', 'id');
+        return $this->belongsTo(ReqGroup::class, 'requirement_category_id', 'id');
     }
 
     public function requirements()

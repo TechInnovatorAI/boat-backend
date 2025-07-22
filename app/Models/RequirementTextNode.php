@@ -45,12 +45,12 @@ class RequirementTextNode extends Model
 
     public function requirementSource()
     {
-        return $this->belongsTo(ReqSpecItem::class, 'requirement_source_id');
+        return $this->belongsTo(ReqItem::class, 'requirement_source_id');
     }
 
     public function texts()
     {
-        return $this->hasMany(ReqSpecText::class, 'node_id', 'id');
+        return $this->hasMany(ReqText::class, 'node_id', 'id');
     }
 
     // In RequirementTextNode

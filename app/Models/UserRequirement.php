@@ -39,7 +39,7 @@ class UserRequirement extends Model
 
     public function requirementCategory()
     {
-        return $this->belongsToMany(ReqSpecGroup::class, 'requirement_category');
+        return $this->belongsToMany(ReqGroup::class, 'requirement_category');
     }
 
 }

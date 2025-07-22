@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Specifications;
 
 use App\Models\CatalogCompany;
-use App\Models\ReqSpecGroup;
-use App\Models\ReqSpecText;
+use App\Models\ReqGroup;
+use App\Models\ReqText;
 use App\Models\Country;
 use App\Models\Language;
-use App\Models\ReqSpecItem;
+use App\Models\ReqItem;
 use App\Models\RequirementTextNode;
 use App\Models\SpecificationCategory;
 use App\Models\SpecificationDomain;
@@ -69,7 +69,7 @@ class SpecificationDomainController extends Controller
             'url' => 'required|string|max:255',
         ]);
 
-        ReqSpecItem::create($validated);
+        ReqItem::create($validated);
 
         return redirect()->route('requirement.category.show', ['id' => $validated['requirement_category_id']]);
 
@@ -80,7 +80,7 @@ class SpecificationDomainController extends Controller
     {
         $languageId = 1;
 
-        $requirementCategory = ReqSpecItem::with('category')->findOrFail($requirementId)->category?->only(['name',
+        $requirementCategory = ReqItem::with('category')->findOrFail($requirementId)->category?->only(['name',
             'description']);
 
         $title = RequirementTextNode::whereNull('parent_id')
@@ -149,7 +149,7 @@ class SpecificationDomainController extends Controller
 
     public function storeRegulationText(Request $request)
     {
-        $clause = ReqSpecText::create([
+        $clause = ReqText::create([
             'regulation_id' => $request->input('regulation_id'),
             'language_id' => $request->input('language_id'),
             'parent_id' => $request->input('parent_id'),
@@ -163,7 +163,7 @@ class SpecificationDomainController extends Controller
 
     public function editRegulationText(Request $request, $id)
     {
-        $clause = ReqSpecText::findOrFail($id);
+        $clause = ReqText::findOrFail($id);
         $clause->update([
             'reference' => $request->input('reference'),
             'text' => $request->input('text'),

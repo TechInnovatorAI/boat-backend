@@ -10,14 +10,14 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('req_spec_groups', function (Blueprint $table) {
+        Schema::create('req_groups', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('parent_id')->nullable()->constrained('req_spec_groups')->onDelete('cascade');
+            $table->foreignId('parent_id')->nullable()->constrained('req_groups')->onDelete('cascade');
             $table->string('type');
             $table->string('name');
             $table->string('description');
-
+            $table->boolean('can_select');
             $table->integer('sort_order')->default(0);
 
             $table->timestamps();
@@ -29,6 +29,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('req_spec_groups');
+        Schema::dropIfExists('req_groups');
     }
 };
