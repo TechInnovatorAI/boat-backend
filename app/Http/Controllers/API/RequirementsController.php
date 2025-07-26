@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 class RequirementsController extends Controller
 {
 
+
     public function yachtRequirements(Request $request)
     {
 //        $locale = $request->user()->locale ?? app()->getLocale();
@@ -32,3 +33,5 @@ class RequirementsController extends Controller
         ]);
     }
 }
+
+

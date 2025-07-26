@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->foreignId('language_id')->constrained()->onDelete('cascade');
             $table->string('identifier')->nullable(); // <-- NEW FIELD: e.g. "Art." / "Article" / "Artikel"
             $table->text('text');
-            $table->boolean('is_translation')->default(false);
+            $table->boolean('is_translation')->default(false)->nullable();
 
             $table->timestamps();
 

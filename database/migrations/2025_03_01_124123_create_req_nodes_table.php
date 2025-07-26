@@ -22,7 +22,7 @@ return new class extends Migration {
             $table->timestamps();
 
             // Enforce one text per reg per clause per language
-            $table->unique(['req_item_id', 'node']);
+        //    $table->unique(['req_group_id', 'node']);
 
         });
     }
