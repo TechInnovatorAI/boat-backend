@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Requirements;
 
 use App\Models\ReqGroup;
-use App\Models\Team;
+use App\Services\ReqGroupService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Spatie\Permission\Models\Role;
@@ -16,12 +16,9 @@ class RequirementGroupController extends Controller
         $this->middleware('auth');
     }
 
-    public function index(Request $request)
+    public function index(Request $request, ReqGroupService $service)
     {
-        $requirementCategories = ReqGroup::whereNull('parent_id')
-            ->where('type', 'requirement')
-            ->orderBy('sort_order', 'asc')
-            ->paginate(100);
+        $requirementCategories = $service->getParentReqCategories();
 
         return view('admin.requirement.category.index', [
             'requirementCategories' => $requirementCategories,
