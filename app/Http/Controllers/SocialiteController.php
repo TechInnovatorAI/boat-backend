@@ -90,11 +90,11 @@ class SocialiteController extends Controller
         $client_id = 'com.cat0app';
 
         if ($data['device_type'] === 'iOS') {
-            $client_id = 'com.cat0.app';
+            $client_id = 'com.cat0app';
         }
 
         if ($data['device_type'] === 'Web') {
-            $client_id = 'app.web.cat0app';
+            $client_id = 'com.cat0app';
             config(['services.apple.redirect' => env('APP_WEBAPP_URL')]);
         }
 
