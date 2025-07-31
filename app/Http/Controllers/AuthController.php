@@ -685,7 +685,7 @@ Best regards,
                 } */
 
                 $userSettings = new UserSettings;
-                $userSettings->user_id = $user->ID;
+                $userSettings->user_id = $user->id;
                 $saveUserSettings = $userSettings->save();
 
                 if (isset($saveUser) && isset($saveUserSettings)) {

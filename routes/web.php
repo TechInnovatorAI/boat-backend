@@ -169,7 +169,7 @@ Route::get('/deeplink/{path}', function (Request $request, $path) {
 
     // fallback URL -> https://cat0app.com/path?param1=...&param2=...
     //$fallbackUrl = rtrim(env('APP_URL'), '/') . '/' . ltrim($path, '/');
-    $fallbackUrl = rtrim('http://192.168.1.46:9000/', '/') . '/' . ltrim($path, '/');
+    $fallbackUrl = rtrim('http://192.168.1.33:9000/', '/') . '/' . ltrim($path, '/');
     if (!empty($queryString)) {
         $fallbackUrl .= '?' . $queryString;
     }

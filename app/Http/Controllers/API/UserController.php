@@ -321,7 +321,7 @@ class UserController extends BaseController
      */
     public function getUserProfile()
     {
-        $currentUserId = auth('api')->user()->ID;
+        $currentUserId = auth('api')->user()->id;
 
         $userData = User::find($currentUserId);
 
@@ -340,7 +340,7 @@ class UserController extends BaseController
         $userData->medical_condition = Diagnose::where('user_id', $currentUserId)->get();
         $userData->country_data = Country::find($userData->country);
         $userData->profile_img_data = Image::find($userData->profile_img);
-        $userData->favourite_language_data = Language::find($userData->favourite_language);
+        $userData->language_id = Language::find($userData->language_id);
 
         $userData->tests_count = Result::where('user_id', $currentUserId)->count();
 
@@ -443,7 +443,7 @@ class UserController extends BaseController
      */
     public function updateUserProfile(Request $request)
     {
-        $currentUserId = auth('api')->user()->ID;
+        $currentUserId = auth('api')->user()->id;
 
         $userData = User::find($currentUserId);
 
@@ -522,11 +522,11 @@ class UserController extends BaseController
             }
         }
 
-        $userLanguage = $userData->favourite_language;
+        $userLanguage = $userData->language_id;
 
         if ($request->has('language')) {
             $userLanguage = $request->language;
-            $userData->favourite_language = $userLanguage;
+            $userData->language_id = $userLanguage;
         }
 
         $userDataSave = $userData->save();
@@ -614,7 +614,7 @@ class UserController extends BaseController
         $userData->medical_condition = Diagnose::where('user_id', $currentUserId)->get();
         $userData->country_data = Country::find($userData->country);
         $userData->profile_img_data = Image::find($userData->profile_img);
-        $userData->favourite_language_data = Language::find($userData->favourite_language);
+        $userData->language_id = Language::find($userData->language_id);
 
         if (isset($userDataSave)) {
             $apiMessage = trans('User updated');
@@ -647,7 +647,7 @@ class UserController extends BaseController
      */
     public function deleteUserProfile()
     {
-        $currentUserId = auth('api')->user()->ID;
+        $currentUserId = auth('api')->user()->id;
 
         $userData = User::find($currentUserId);
 

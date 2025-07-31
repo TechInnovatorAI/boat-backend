@@ -87,26 +87,26 @@ class SocialiteController extends Controller
     {
         $data = $request->all();
 
-        $client_id = 'com.android.puriapp';
+        $client_id = 'com.cat0app';
 
         if ($data['device_type'] === 'iOS') {
-            $client_id = 'com.puriapp';
+            $client_id = 'com.cat0.app';
         }
 
         if ($data['device_type'] === 'Web') {
-            $client_id = 'app.web.purihealthapp';
-            config(['services.apple.redirect' => 'https://purihealthapp.web.app']);
+            $client_id = 'app.web.cat0app';
+            config(['services.apple.redirect' => 'https://cat0app.com']);
         }
 
         config(['services.apple.client_id' => $client_id]);
 
-        $private_key = File::get(storage_path('app/AuthKey_734FLVTYHX.p8'));
+        $private_key = File::get(storage_path('app/AuthKey_7WPY94F38Q.p8'));
 
         // $keyfile="app/AuthKey_734FLVTYHX.p8";
         // $private_key = openssl_pkey_get_private($keyfile);
 
         $teamId = 'N97ZBF5Z28';
-        $kid = '734FLVTYHX';
+        $kid = '7WPY94F38Q';
 
         $payload = [
             "iss" => $teamId,
@@ -130,7 +130,7 @@ class SocialiteController extends Controller
         $apple_jwk_keys = json_decode(file_get_contents("https://appleid.apple.com/auth/keys"), null, 512, JSON_OBJECT_AS_ARRAY);
 
         $public_key = (JWK::parseKeySet($apple_jwk_keys))[$kid];
-        $parsed_id_token = JWT::decode($idToken, $public_key, ['RS256']);
+        $parsed_id_token = JWT::decode($idToken, $public_key );
 
         return $parsed_id_token;
     }
