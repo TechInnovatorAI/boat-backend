@@ -143,6 +143,6 @@ class SocialiteController extends Controller
         $code = $request->code;
         $token = $request->id_token;
 
-        return Redirect::to("intent://callback?code=" . $code . "&id_token=" . $token . "#Intent;package=com.cat0app;scheme=signinwithapple;end", 307);
+        return Redirect::to("intent://callback?code=" . $code . "&id_token=" . $token . "#Intent;package=com.puriapp;scheme=signinwithapple;end", 307);
     }
 }
