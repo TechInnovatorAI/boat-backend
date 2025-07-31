@@ -13,6 +13,7 @@ use Illuminate\Routing\Controller;
 use \Firebase\JWT\JWT;
 use \Firebase\JWT\JWK;
 use Illuminate\Support\Facades\Log;
+
 class SocialiteController extends Controller
 {
     /**
@@ -86,17 +87,19 @@ class SocialiteController extends Controller
     public function handleApple(Request $request)
     {
         $data = $request->all();
-       Log::info('Apple auth request', request()->all());
-        $client_id = 'com.cat0app';
+        Log::info('Apple auth request', request()->all());
+
 
         if ($data['device_type'] === 'iOS') {
-            $client_id = 'com.cat0app';
-        }
-
-        if ($data['device_type'] === 'Web') {
-            $client_id = 'com.cat0app';
+            $client_id = 'com.cat0.app';
+        } else {
+            $client_id = 'com.cat0app'; // e.g., com.cat0app.web (Service ID)
             config(['services.apple.redirect' => env('APP_WEBAPP_URL')]);
         }
+        // if ($data['device_type'] === 'Web') {
+        //     $client_id = 'com.cat0app';
+        //     config(['services.apple.redirect' => env('APP_WEBAPP_URL')]);
+        // }
 
         config(['services.apple.client_id' => $client_id]);
 
@@ -105,7 +108,7 @@ class SocialiteController extends Controller
         // $keyfile="app/AuthKey_734FLVTYHX.p8";
         // $private_key = openssl_pkey_get_private($keyfile);
 
-        $teamId = env('APPLE_PRIVATE_KEY');
+        $teamId = env('APPLE_TEAM_ID');
         $kid = env('APPLE_KEY_ID');
 
         $payload = [
@@ -130,7 +133,7 @@ class SocialiteController extends Controller
         $apple_jwk_keys = json_decode(file_get_contents("https://appleid.apple.com/auth/keys"), null, 512, JSON_OBJECT_AS_ARRAY);
 
         $public_key = (JWK::parseKeySet($apple_jwk_keys))[$kid];
-        $parsed_id_token = JWT::decode($idToken, $public_key );
+        $parsed_id_token = JWT::decode($idToken, $public_key);
 
         return $parsed_id_token;
     }
@@ -142,5 +145,4 @@ class SocialiteController extends Controller
 
         return Redirect::to("intent://callback?code=" . $code . "&id_token=" . $token . "#Intent;package=com.cat0.app;scheme=signinwithapple;end", 307);
     }
-
 }
