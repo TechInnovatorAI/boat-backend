@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\Routing\Controller;
 use \Firebase\JWT\JWT;
 use \Firebase\JWT\JWK;
-
+use Illuminate\Support\Facades\Log;
 class SocialiteController extends Controller
 {
     /**
@@ -86,7 +86,7 @@ class SocialiteController extends Controller
     public function handleApple(Request $request)
     {
         $data = $request->all();
-
+       Log::info('Apple auth request', request()->all());
         $client_id = 'com.cat0app';
 
         if ($data['device_type'] === 'iOS') {
