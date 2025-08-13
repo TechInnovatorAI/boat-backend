@@ -8,38 +8,30 @@ use Illuminate\Database\Eloquent\Model;
 class ReqNode extends Model
 {
     protected $fillable = [
-        'req_spec_item_id',
+        'req_group_id',
         'parent_id',
         'node',
         'sort_order',
     ];
 
-    /** @use HasFactory<\Database\Factories\RegulationFactory> */
-    use HasFactory;
-
-    public function language()
+    public function parent()
     {
-        $this->belongsTo(Language::class);
+        return $this->belongsTo(self::class, 'parent_id');
     }
 
-    public function item()
+    public function children()
     {
-        return $this->belongsTo(ReqGroup::class);
+        return $this->hasMany(self::class, 'parent_id')->orderBy('sort_order');
     }
 
-    public function country()
+    public function group()
     {
-        return $this->belongsTo(Country::class);
+        return $this->belongsTo(ReqGroup::class, 'req_group_id', 'id');
     }
 
-    public function company()
+    public function texts()
     {
-        return $this->belongsTo(CatalogCompany::class);
-    }
-
-    public function category()
-    {
-        return $this->belongsTo(ReqGroup::class, 'requirement_category_id', 'id');
+        return $this->hasMany(ReqText::class, 'req_node_id');
     }
 
     public function requirements()

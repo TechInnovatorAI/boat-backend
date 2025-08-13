@@ -72,7 +72,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 8,
                     "req_group_id" => 2,
-                    "parent_id" => 7,
+                    "parent_id" => 2,
                     "node" => "2",
                     "sort_order" => 7,
                     "can_link" => 0
@@ -104,7 +104,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 12,
                     "req_group_id" => 2,
-                    "parent_id" => 8,
+                    "parent_id" => 2,
                     "node" => "3",
                     "sort_order" => 11,
                     "can_link" => 0
@@ -112,7 +112,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 13,
                     "req_group_id" => 2,
-                    "parent_id" => 8,
+                    "parent_id" => 12,
                     "node" => "3.1",
                     "sort_order" => 12,
                     "can_link" => 0
@@ -120,7 +120,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 14,
                     "req_group_id" => 2,
-                    "parent_id" => 8,
+                    "parent_id" => 12,
                     "node" => "3.2",
                     "sort_order" => 13,
                     "can_link" => 0
