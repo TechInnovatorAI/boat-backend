@@ -18,7 +18,7 @@ class ReqGroup extends Model
 
     public function nodes()
     {
-        return $this->hasMany(ReqNode::class, 'req_item_id');
+        return $this->hasMany(ReqNode::class, 'req_group_id');
     }
 
     public function children()

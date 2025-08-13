@@ -6,6 +6,7 @@ use App\Models\Clause;
 use App\Models\CatalogCompany;
 use App\Models\DocumentNode;
 use App\Models\ReqGroup;
+use App\Models\ReqNode;
 use App\Models\ReqText;
 use App\Models\Country;
 use App\Models\Language;
@@ -102,20 +103,9 @@ class RequirementItemController extends Controller
     {
         $languageId = 1;
 
-        $item = ReqGroup::findOrFail($requirementId)->items->first();
-        $itemNodes = ReqGroup::findOrFail($requirementId)->nodes->first();
-
-        dd($itemNodes);
-        $titlezzz = $item
-            ->with(['texts' => function ($query) use ($languageId) {
-                $query->where('language_id', $languageId);
-            }])
-            ->orderBy('sort_order')
-            ->get();
-
         // Load top-level nodes with their children and texts in the given language
-        $rootNodes = RequirementTextNode::whereNull('parent_id')
-            ->where('requirement_source_id', $requirementId)
+        $rootNodes = ReqNode::whereNull('parent_id')
+            ->where('req_group_id', $requirementId)
             ->with([
                 'texts' => fn($query) => $query->where('language_id', $languageId),
                 'children.texts' => fn($query) => $query->where('language_id', $languageId),
@@ -127,35 +117,40 @@ class RequirementItemController extends Controller
             ->get();
 
         // Convert to structured array
-        $structured = $rootNodes->map(fn($node) => $this->buildNode($node));
-        // dd($structured);
+        $structured = $rootNodes->map(fn(ReqNode $node) => $this->buildNode($node))->all();
+
+        // Provide defined values for view (adjust to your schema)
+        $requirementCategory = ReqGroup::findOrFail($requirementId);
+        $title = $requirementCategory->name ?? ('Requirement #' . $requirementCategory->id);
+        // $title2 = ReqNode::findOrFail($requirementId)->Parent->texts => fn($q) => $q->where('language_id', $languageId);
+
         return view('admin.requirement.source.show', [
-            'requirementCategory' => $requirementCategory,
-            'regulationTitle' => $title,
-            'regulationId' => $requirementId,
-            'languageId' => $languageId,
-            'structure' => $structured,
+            'requirementCategory'   => $requirementCategory,
+            'regulationTitle'       => $title,
+            'regulationId'          => $requirementId,
+            'languageId'            => $languageId,
+            'structure'             => $structured,
         ]);
     }
-
-    protected function buildNode(RequirementTextNode $node)
+    protected function buildNode(ReqNode $node): array
     {
         return [
-            'id' => $node->id,
-            'node' => $node->node,
-            'texts' => $node->texts->map(function ($text) {
-                return [
-                    'id' => $text->id,
-                    'reference' => $text->node ?? null,
+            'id'    => $node->id,
+            'node'  => $node->node,
+            'texts' => $node->texts->map(fn ($text) => [
+                    'id'        => $text->id,
+                   // 'reference' => $text->node ?? null,
                     'text' => $text->text,
-                ];
-            }),
+        'language'  => $text->language_id,
+                ])->values()->all(),
             'children' => $node->children
                 ->sortBy('sort_order')
                 ->values()
-                ->map(fn($child) => $this->buildNode($child)),
+                ->map(fn(ReqNode $child) => $this->buildNode($child))
+                ->all(),
         ];
     }
+
 
 
     public function edit($regulationId)

@@ -8,16 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class ReqText extends Model
 {
     protected $fillable = [
-        'node_id',
+        'req_node_id',
         'language_id',
+        'text',
+        'is_translation',
         'source_id',
         'text',
     ];
 
-    /** @use HasFactory<\Database\Factories\ClausesTextFactory> */
-    use HasFactory;
-
-    // returns unique combination of reg clause & language and avoid indexing issues in document node.
     public function clauseFor($requirementId, $languageId)
     {
         return $this->hasOne(ReqText::class, 'id')
@@ -27,7 +25,7 @@ class ReqText extends Model
 
     public function node()
     {
-        return $this->belongsTo(RequirementTextNode::class, 'node_id');
+        return $this->belongsTo(ReqNode::class, 'node_id');
     }
 
     public function language()
