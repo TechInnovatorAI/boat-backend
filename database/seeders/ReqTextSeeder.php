@@ -47,7 +47,7 @@ class ReqTextSeeder extends Seeder
                     "language_id" => 1,
                     "is_translation" => 1,
                     "identifier" => "Section",
-                    "text" => "To do"
+                    "text" => "Registration of Swiss yachts at sea Swiss yachts"
                 ],
                 [
                     "id" => 5,
@@ -1014,7 +1014,7 @@ class ReqTextSeeder extends Seeder
                     "req_node_id" => 63,
                     "language_id" => 4,
                     "is_translation" => null,
-                    "identifier" => null,
+                    "identifier" => "Klausel",
                     "text" => "1bis Er kann beantragen, dass der Versicherungsschutz durch eine Versicherungsge-sellschaft mit Sitz im Ausland ausnahmsweise vom Schweizerischen Seeschifffahrts-amt als gleichwertig anerkannt wird, wenn:"
                 ],
                 [
@@ -1022,7 +1022,7 @@ class ReqTextSeeder extends Seeder
                     "req_node_id" => 63,
                     "language_id" => 1,
                     "is_translation" => 1,
-                    "identifier" => null,
+                    "identifier" => "Clause",
                     "text" => "1bis The owner may apply to have liability coverage provided by a foreign insurance company exceptionally recognized as equivalent by the Swiss Maritime Navigation Office, provided that:"
                 ],
                 [
