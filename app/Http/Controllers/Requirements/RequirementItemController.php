@@ -111,6 +111,8 @@ class RequirementItemController extends Controller
                 'children.texts' => fn($query) => $query->where('language_id', $languageId),
                 'children.children.texts' => fn($query) => $query->where('language_id', $languageId),
                 'children.children.children.texts' => fn($query) => $query->where('language_id', $languageId),
+                'children.children.children.children.texts' => fn($query) => $query->where('language_id', $languageId),
+                'children.children.children.children.children.texts' => fn($query) => $query->where('language_id', $languageId),
                 // repeat as deep as needed
             ])
             ->orderBy('sort_order')
@@ -134,23 +136,50 @@ class RequirementItemController extends Controller
     }
     protected function buildNode(ReqNode $node): array
     {
+        $blocked = ['Efordnis', 'Requirement'];
+//        $hasReq  = $this->hasReqDesc($node, $blocked);
+
+        // immediate children contain a Requirement?
+        $hasReqChild = $node->children->contains(
+            fn ($c) => $this->isRequirementNode($c, $blocked)
+        );
+
+        $visibleChildren = $node->children
+            ->sortBy('sort_order')
+            ->reject(fn ($c) => $this->isRequirementNode($c, $blocked)) // hide req children
+            ->values();
+
         return [
-            'id'    => $node->id,
-            'node'  => $node->node,
+            'id'            => $node->id,
+            'node'          => $node->node,
+            'has_requirements_child' => $hasReqChild,
+//            'has_requirements' => $this->hasReqDesc($node, $blocked),
             'texts' => $node->texts->map(fn ($text) => [
-                    'id'        => $text->id,
-                   // 'reference' => $text->node ?? null,
-                    'text' => $text->text,
-        'language'  => $text->language_id,
+                    'id'            => $text->id,
+                    'identifier'    => $text->identifier,
+                    'text'          => $text->text,
+                    'language'      => $text->language_id,
                 ])->values()->all(),
-            'children' => $node->children
-                ->sortBy('sort_order')
-                ->values()
+            'children' => $visibleChildren
                 ->map(fn(ReqNode $child) => $this->buildNode($child))
                 ->all(),
         ];
     }
 
+    protected function hasReqDesc(ReqNode $node, array $blocked): bool
+    {
+        foreach ($node->children as $c) {
+            if ($this->isRequirementNode($c, $blocked) || $this->hasReqDesc($c, $blocked)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    protected function isRequirementNode(ReqNode $n, array $blocked): bool
+    {
+        return $n->texts->contains(fn ($t) => in_array(trim($t->identifier), $blocked, true));
+    }
 
 
     public function edit($regulationId)
@@ -189,4 +218,47 @@ class RequirementItemController extends Controller
         return response()->json(['success' => true]);
     }
 
+}
+
+public function showRequirements(int $nodeId)
+{
+    $languageId = 1;
+    // include both spellings just in case
+    $requirementIds = ['Requirement', 'Erfordnis', 'Erfordernis'];
+
+    $clause = ReqNode::with([
+        // clause texts
+        'texts' => fn ($q) => $q->where('language_id', $languageId),
+
+        // only children that are requirements
+        'children' => fn ($q) => $q->whereHas('texts', fn ($t) =>
+        $t->whereIn('identifier', $requirementIds)
+        )->orderBy('sort_order'),
+
+        // texts for those requirement-children
+        'children.texts' => fn ($q) => $q->where('language_id', $languageId),
+    ])->findOrFail($nodeId);
+
+    // shape data for the Blade
+    $data = [
+        'id'    => $clause->id,
+        'node'  => $clause->node,
+        'texts' => $clause->texts->map(fn ($t) => [
+            'id'        => $t->id,
+            'text'      => $t->text,
+            'language'  => $t->language_id,
+        ])->values()->all(),
+        'requirements' => $clause->children->map(fn (ReqNode $child) => [
+            'id'    => $child->id,
+            'node'  => $child->node,
+            'texts' => $child->texts->map(fn ($t) => [
+                'id'         => $t->id,
+                'identifier' => $t->identifier,
+                'text'       => $t->text,
+                'language'   => $t->language_id,
+            ])->values()->all(),
+        ])->values()->all(),
+    ];
+
+    return view('admin.requirement.source.requirements', ['clause' => $data]);
 }

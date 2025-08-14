@@ -25,7 +25,7 @@ class ReqNodeSeeder extends Seeder
                     "id" => 2,
                     "req_group_id" => 2,
                     "parent_id" => 1,
-                    "node" => "1",
+                    "node" => "",
                     "sort_order" => 1,
                     "can_link" => 0
                 ],
@@ -33,7 +33,7 @@ class ReqNodeSeeder extends Seeder
                     "id" => 3,
                     "req_group_id" => 2,
                     "parent_id" => 2,
-                    "node" => "",
+                    "node" => "1",
                     "sort_order" => 2,
                     "can_link" => 0
                 ],
@@ -72,7 +72,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 8,
                     "req_group_id" => 2,
-                    "parent_id" => 2,
+                    "parent_id" => 7,
                     "node" => "2",
                     "sort_order" => 7,
                     "can_link" => 0
@@ -104,7 +104,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 12,
                     "req_group_id" => 2,
-                    "parent_id" => 2,
+                    "parent_id" => 7,
                     "node" => "3",
                     "sort_order" => 11,
                     "can_link" => 0
@@ -352,7 +352,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 43,
                     "req_group_id" => 2,
-                    "parent_id" => 14,
+                    "parent_id" => 12,
                     "node" => "3.3",
                     "sort_order" => 42,
                     "can_link" => 0
@@ -505,7 +505,7 @@ class ReqNodeSeeder extends Seeder
                     "id" => 62,
                     "req_group_id" => 2,
                     "parent_id" => 61,
-                    "node" => "1",
+                    "node" => "8.1",
                     "sort_order" => 61,
                     "can_link" => 0
                 ],
@@ -513,7 +513,7 @@ class ReqNodeSeeder extends Seeder
                     "id" => 63,
                     "req_group_id" => 2,
                     "parent_id" => 61,
-                    "node" => "1 bis",
+                    "node" => "8.1 bis",
                     "sort_order" => 62,
                     "can_link" => 0
                 ],
@@ -1184,7 +1184,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 147,
                     "req_group_id" => 2,
-                    "parent_id" => 145,
+                    "parent_id" => 146,
                     "node" => "21",
                     "sort_order" => 141,
                     "can_link" => 0
@@ -1192,7 +1192,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 148,
                     "req_group_id" => 2,
-                    "parent_id" => 146,
+                    "parent_id" => 147,
                     "node" => "21.1",
                     "sort_order" => 140,
                     "can_link" => 0
@@ -1200,7 +1200,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 149,
                     "req_group_id" => 2,
-                    "parent_id" => 146,
+                    "parent_id" => 147,
                     "node" => "21.2",
                     "sort_order" => 141,
                     "can_link" => 0
@@ -1208,7 +1208,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 150,
                     "req_group_id" => 2,
-                    "parent_id" => 145,
+                    "parent_id" => 146,
                     "node" => "22",
                     "sort_order" => 142,
                     "can_link" => 0
@@ -1216,7 +1216,7 @@ class ReqNodeSeeder extends Seeder
                 [
                     "id" => 151,
                     "req_group_id" => 2,
-                    "parent_id" => 145,
+                    "parent_id" => 146,
                     "node" => "23",
                     "sort_order" => 143,
                     "can_link" => 0
