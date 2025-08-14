@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\Routing\Controller;
 use \Firebase\JWT\JWT;
 use \Firebase\JWT\JWK;
+use Illuminate\Support\Facades\Log;
 
 class SocialiteController extends Controller
 {
@@ -86,27 +87,29 @@ class SocialiteController extends Controller
     public function handleApple(Request $request)
     {
         $data = $request->all();
+        Log::info('Apple auth request', request()->all());
 
-        $client_id = 'com.android.puriapp';
 
         if ($data['device_type'] === 'iOS') {
-            $client_id = 'com.puriapp';
+            $client_id = 'com.cat0.app';
+        } else {
+            $client_id = 'com.cat0app'; // e.g., com.cat0app.web (Service ID)
+            config(['services.apple.redirect' => env('APP_WEBAPP_URL')]);
         }
-
-        if ($data['device_type'] === 'Web') {
-            $client_id = 'app.web.purihealthapp';
-            config(['services.apple.redirect' => 'https://purihealthapp.web.app']);
-        }
+        // if ($data['device_type'] === 'Web') {
+        //     $client_id = 'com.cat0app';
+        //     config(['services.apple.redirect' => env('APP_WEBAPP_URL')]);
+        // }
 
         config(['services.apple.client_id' => $client_id]);
 
-        $private_key = File::get(storage_path('app/AuthKey_734FLVTYHX.p8'));
+        $private_key = str_replace("\\n", "\n", env('APPLE_PRIVATE_KEY'));
 
         // $keyfile="app/AuthKey_734FLVTYHX.p8";
         // $private_key = openssl_pkey_get_private($keyfile);
 
-        $teamId = 'N97ZBF5Z28';
-        $kid = '734FLVTYHX';
+        $teamId = env('APPLE_TEAM_ID');
+        $kid = env('APPLE_KEY_ID');
 
         $payload = [
             "iss" => $teamId,
@@ -130,7 +133,7 @@ class SocialiteController extends Controller
         $apple_jwk_keys = json_decode(file_get_contents("https://appleid.apple.com/auth/keys"), null, 512, JSON_OBJECT_AS_ARRAY);
 
         $public_key = (JWK::parseKeySet($apple_jwk_keys))[$kid];
-        $parsed_id_token = JWT::decode($idToken, $public_key, ['RS256']);
+        $parsed_id_token = JWT::decode($idToken, $public_key);
 
         return $parsed_id_token;
     }
@@ -140,7 +143,6 @@ class SocialiteController extends Controller
         $code = $request->code;
         $token = $request->id_token;
 
-        return Redirect::to("intent://callback?code=" . $code . "&id_token=" . $token . "#Intent;package=com.puriapp;scheme=signinwithapple;end", 307);
+        return Redirect::to("intent://callback?code=" . $code . "&id_token=" . $token . "#Intent;package=com.cat0app;scheme=signinwithapple;end", 307);
     }
-
 }

@@ -56,7 +56,9 @@ use App\Http\Controllers\Yacht\YachtDocumentController;
 use App\Http\Controllers\Yacht\YachtOwnerController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
+#temp solution for deeplink
+use Illuminate\Http\Request; 
+ 
 
 #region Guest
 Route::get('/', function () {
@@ -151,7 +153,35 @@ Route::get('/app/reset-password', [AuthController::class, 'appResetPassword']);
 Route::post('/app/store-password/', [AuthController::class, 'appStorePassword']);
 Route::get('/app/verify', [AuthController::class, 'verify']);
 #endregion
+#region Deeplinks 
+ 
+Route::get('/deeplink/{path}', function (Request $request, $path) {
 
+    // Get query params as key=value string
+    $queryParams = $request->query();
+    $queryString = http_build_query($queryParams);
+
+    // custom scheme -> cat0app://path?param1=...&param2=...
+    $customScheme = "cat0app://" . ltrim($path, '/');
+    if (!empty($queryString)) {
+        $customScheme .= '?' . $queryString;
+    }
+
+    // fallback URL -> https://cat0app.com/path?param1=...&param2=...
+    //$fallbackUrl = rtrim(env('APP_URL'), '/') . '/' . ltrim($path, '/');
+    $fallbackUrl = rtrim('http://192.168.1.33:9000/', '/') . '/' . ltrim($path, '/');
+    if (!empty($queryString)) {
+        $fallbackUrl .= '?' . $queryString;
+    }
+
+    return response()->view('deeplink', [
+        'customScheme' => $customScheme,
+        'fallbackUrl'  => $fallbackUrl,
+        'path'         => $path,
+        'params'       => $queryParams
+    ]);
+})->where('path', '.*');
+#endregion
 #region User Dashboard
 Route::controller(UserDashboardController::class)->group(function () {
     Route::get('/user/dashboard', 'index')->name("user.dashboard.index");

@@ -74,6 +74,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'reset_hash_expiry' => 'datetime',
     ];
 
     public function country()
