@@ -218,7 +218,7 @@ class RequirementItemController extends Controller
         return response()->json(['success' => true]);
     }
 
-}
+
 
 public function showRequirements(int $nodeId)
 {
@@ -261,4 +261,6 @@ public function showRequirements(int $nodeId)
     ];
 
     return view('admin.requirement.source.requirements', ['clause' => $data]);
+}
+
 }
