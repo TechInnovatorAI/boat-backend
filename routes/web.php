@@ -30,7 +30,7 @@ use App\Http\Controllers\RegionController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\Requirements\RegulationController;
 use App\Http\Controllers\Requirements\RequirementGroupController;
-use App\Http\Controllers\Requirements\RequirementItemController;
+use App\Http\Controllers\Requirements\RequirementNodeController;
 use App\Http\Controllers\Requirements\RequirementTextController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\ResultMasterAssayController;
@@ -259,28 +259,20 @@ Route::get('/assay-template/column/delete/{templateId}', [AssayTemplateControlle
 ##endregion // Products - Diagnostic
 
 #region Catalog Requirements
-#region Categories
-Route::group(['middleware' => 'auth', 'prefix' => 'requirements'], function () {
-    // Regulations
-    Route::get('/', [RequirementGroupController::class, 'index'])->name('requirement.category.index');
-    Route::get('/create', [RequirementGroupController::class, 'create'])->name('requirement.category.create');
-    Route::post('', [RequirementGroupController::class, 'store'])->name('requirement.category.store');
-    Route::get('/{id}', [RequirementGroupController::class, 'show'])->name('requirement.category.show');
-});
-#endregion
+#region Groups
+Route::group(['middleware' => 'auth', 'prefix' => 'requirement-groups'], function () {
+    Route::get('/', [RequirementGroupController::class, 'index'])->name('requirement.group.index');
+    Route::get('/create', [RequirementGroupController::class, 'create'])->name('requirement.group.create');
+    Route::post('', [RequirementGroupController::class, 'store'])->name('requirement.group.store');
+    Route::get('/{id}', [RequirementGroupController::class, 'children'])->name('requirement.group.children');
+    Route::get('/{id}/create-child', [RequirementGroupController::class, 'createChild'])->name('requirement.group.create.child');
+    Route::post('', [RequirementGroupController::class, 'storeChild'])->name('requirement.group.store.child');
+    Route::get('/{id}/nodes', [RequirementNodeController::class, 'index'])->name('requirement.group.nodes.index');
+    Route::post('', [RequirementNodeController::class, 'store'])->name('requirement.source.store');
+ //   Route::get('/{requirementCategoryId}/create', [RequirementNodeController::class, 'create'])->name('requirement.source.create');
 
-#region Sources
-Route::group(['middleware' => 'auth', 'prefix' => 'requirements/show'], function () {
-    Route::post('', [RequirementItemController::class, 'store'])->name('requirement.source.store');
-    Route::get('/{requirementCategoryId}/create', [RequirementItemController::class, 'create'])->name('requirement.source.create');
-
-//    Route::get('/{id}', [RequirementItemController::class, 'index'])->name('requirements.index');
-
-    Route::get('/{id}', [RequirementItemController::class, 'show'])->name('requirement.show');
-    Route::get('/{id}/edit', [RequirementItemController::class, 'edit'])->name('requirement.edit');
-    Route::get('/{id}/editText', [RequirementItemController::class, 'edit'])->name('regulationText.edit');
-    Route::get('/create_child', [RequirementItemController::class, 'createChild'])->name('regulation.create_child');
-
+    Route::get('/{id}/edit', [RequirementNodeController::class, 'edit'])->name('requirement.edit');
+    Route::get('/{id}/editText', [RequirementNodeController::class, 'edit'])->name('regulationText.edit');
 });
 #endregion
 

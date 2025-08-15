@@ -28,7 +28,7 @@
                 <details class="block p-2 rounded-md border border-gray-300 shadow-md">
                     <summary class="text-gray-800">Design</summary>
                     <ul class="nav-second-level">
-                        <li><a href={{ route('requirement.category.index') }} class="">&#8226; Requirements</a></li>
+                        <li><a href={{ route('requirement.group.index') }} class="">&#8226; Requirements</a></li>
                     </ul>
                     <ul class="nav-second-level">
                         <li><a href={{ route('specification.category.index') }} class="">&#8226; Specifications</a></li>

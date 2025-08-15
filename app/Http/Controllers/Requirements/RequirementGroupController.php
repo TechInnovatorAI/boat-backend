@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Requirements;
 
+use App\Models\CatalogCompany;
+use App\Models\Country;
+use App\Models\Language;
 use App\Models\ReqGroup;
-use App\Services\ReqGroupService;
+use App\Services\Requirements\ReqGroupService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Spatie\Permission\Models\Role;
 
 
 class RequirementGroupController extends Controller
@@ -20,14 +22,14 @@ class RequirementGroupController extends Controller
     {
         $requirementCategories = $service->getParentReqCategories();
 
-        return view('admin.requirement.category.index', [
+        return view('admin.requirement.groups.index', [
             'requirementCategories' => $requirementCategories,
         ]);
     }
 
     public function create()
     {
-        return view('admin.requirement.category.create');
+        return view('admin.requirement.groups.create');
     }
 
     public function store(Request $request)
@@ -46,16 +48,52 @@ class RequirementGroupController extends Controller
             ->with('status', 'Requirement category successfully created');
     }
 
-    public function show($id)
+    public function children($id)
     {
         $requirementCategory = ReqGroup::findOrFail($id);
 
         $requirementSources = $requirementCategory->children;
 
-        return view('admin.requirement.category.show', [
+        return view('admin.requirement.groups.children', [
                 'requirementCategory' => $requirementCategory,
                 'requirementSources' => $requirementSources,
             ]
         );
+    }
+    public function createChild(ReqGroup $id)
+    {
+        $countries = Country::all();
+        $languages = Language::all();
+        $companies = CatalogCompany::all();
+
+        return view('admin.requirement.groups.createChild', [
+            'reqGroupId' => $id->id,
+            'reqGroupType' => $id->type,
+            'languages' => $languages,
+            'countries' => $countries,
+            'companies' => $companies,
+        ]);
+    }
+
+    public function storeChild(Request $request)
+    {
+        $request->validate([
+            'parent_id' => 'required|exists:req_groups,id',
+            'name' => 'required|string',
+            'type' => 'required|string',
+            'description' => 'required|string',
+            'can_select' => 'required|boolean',
+        ]);
+
+        ReqGroup::create([
+            'parent_id' => $request->requirementGroupId,
+            'name' => $request->name,
+            'type' => $request->type,
+            'can_select' => $request->can_select,
+            'description' => $request->description,
+        ]);
+
+        return redirect()->route('requirement.group.index')
+            ->with('status', 'Requirement category successfully created');
     }
 }

@@ -1,37 +1,39 @@
 <x-admin-layout>
     <h2 class="flex items-center justify-center">Create New Requirement Source</h2>
     <section class="flex items-center justify-center">
-        <form class="w-full max-w-xl" action="{{ route('requirement.source.store') }}" method="POST">
+        <form class="w-full max-w-xl" action="{{ route('requirement.group.store.child') }}" method="POST">
             @csrf
 
             <!-- Requirement Source Id -->
-            <input type="hidden" name="requirement_category_id" value="{{ $requirementSourceId }}">
+            <input type="hidden" name="parent_id" value="{{ $reqGroupId }}">
+            <input type="hidden" name="type" value="{{ $reqGroupType }}">
+            <input type="hidden" name="can_select" value="1">
 
             <!-- Regulation Title -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="title">Title:</label>
+                    <label for="title">Name:</label>
                 </div>
                 <div class="flex-grow">
-                    <input type="text" id="title" name="title" value="{{ old('title') }}" required/>
+                    <input type="text" id="name" name="name" value="{{ old('name') }}" required/>
                 </div>
             </div>
 
             <!-- Reg Reference -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="reference">Reference:</label>
+                    <label for="reference">Description:</label>
                 </div>
                 <div class="flex-grow">
-                    <input class="input-gray" type="text" id="reference" name="reference" value="{{ old('reference') }}"
-                           placeholder="Enter the regulation's official reference." required>
+                    <input class="input-gray" type="text" id="description" name="description" value="{{ old('description') }}"
+                           placeholder="Enter the regulation's official name." required>
                 </div>
             </div>
 
             <!-- select a language -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="regulation_structure_id">Language:</label>
+                    <label for="regulation_structure_id">Language Attribute (not used):</label>
                 </div>
                 <div class="flex-grow">
                     <select type="integer" id="language_id" name="language_id"
@@ -50,7 +52,7 @@
             <!-- select a country -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="country_id">Country:</label>
+                    <label for="country_id">Country Attribute (Not used):</label>
                 </div>
                 <div class="flex-grow">
                     <select type="integer" id="country_id" name="country_id" value="{{ old('country_id') }}" required>
@@ -65,7 +67,7 @@
             <!-- Regulator -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="company_id">Regulator:</label>
+                    <label for="company_id">Regulator Attribute (not used):</label>
                 </div>
                 <div class="flex-grow">
                     <select type="integer" id="company_id" name="company_id" value="{{ old('company_id') }}" required>
@@ -80,7 +82,7 @@
             <!-- Version -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="version">Version:</label>
+                    <label for="version">Version Attribute (not used):</label>
                 </div>
                 <div class="flex-grow">
                     <input type="text" id="version" name="version" value="{{ old('version') }}" required>
@@ -90,7 +92,7 @@
             <!-- Issue Date -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="issue_date">Issue Date:</label>
+                    <label for="issue_date">Issue Date (not used):</label>
                 </div>
                 <div class="flex-grow">
                     <input type="text" id="issue_date" name="issue_date" value="{{ old('issue_date') }}" required>
@@ -100,7 +102,7 @@
             <!-- Deprecate Date -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="deprecate_date">Deprecate Date:</label>
+                    <label for="deprecate_date">Deprecate Date Attribute (Not used):</label>
                 </div>
                 <div class="flex-grow">
                     <input type="text" id="deprecate_date" name="deprecate_date" value="{{ old('deprecate_date') }}"
@@ -110,7 +112,7 @@
             <!-- Current -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="current">Current:</label>
+                    <label for="current">Current Attribute (not used):</label>
                 </div>
                 <div class="flex-grow">
                     <input type="boolean" id="current" name="current" value="{{ old('current') }}" required>
@@ -120,7 +122,7 @@
             <!-- URL -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="url">URL: </label>
+                    <label for="url">URL Attribute (not used): </label>
                 </div>
                 <div class="flex-grow">
                     <input type="text" id="url" name="url" value="{{ old('url') }}" required>

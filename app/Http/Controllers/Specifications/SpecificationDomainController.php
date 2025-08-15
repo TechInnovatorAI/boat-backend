@@ -45,7 +45,7 @@ class SpecificationDomainController extends Controller
         $languages = Language::all();
         $companies = CatalogCompany::all();
 
-        return view('admin.requirement.source.create', [
+        return view('admin.requirement.source.createChild', [
             'requirementSourceId' => $requirementCategoryId,
             'languages' => $languages,
             'countries' => $countries,

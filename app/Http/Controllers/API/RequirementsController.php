@@ -2,14 +2,10 @@
 
 namespace App\Http\Controllers\API;
 
-use App\Models\ReqGroup;
-use App\Services\ReqGroupService;
+use App\Services\Requirements\ReqGroupService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Models\Language;
-use Illuminate\Support\Facades\Validator;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Builder;
+use App\Services\Requirements\RequirementTreeService;
 
 class RequirementsController extends Controller
 {
@@ -32,6 +28,23 @@ class RequirementsController extends Controller
 
         return response()->json([
             'data' => $requirementCategories
+        ]);
+    }
+
+
+    public function show(RequirementTreeService $svc, int $requirementId)
+    {
+        $languageId = 1;
+        return response()->json([
+            'data' => $svc->treeForGroup($requirementId, $languageId)
+        ]);
+    }
+
+    public function clauseRequirements(RequirementTreeService $svc, int $nodeId)
+    {
+        $languageId = 1;
+        return response()->json([
+            'data' => $svc->clauseWithChildRequirements($nodeId, $languageId)
         ]);
     }
 }

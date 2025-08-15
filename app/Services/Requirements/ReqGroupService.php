@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Requirements;
 
 use App\Models\ReqGroup;
 
