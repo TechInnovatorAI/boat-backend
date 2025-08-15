@@ -6,7 +6,7 @@
             <ul class="space-y-2">
                 <ul class="space-y-2">
                     @foreach ($structure as $node)
-                        @include('admin.requirement.source.partials.node', ['node' => $node])
+                        @include('admin.requirement.nodes.partials.node', ['node' => $node])
                     @endforeach
                 </ul>
 

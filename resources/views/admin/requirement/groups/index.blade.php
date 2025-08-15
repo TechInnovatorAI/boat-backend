@@ -7,8 +7,8 @@
             @endif
 
             <div class="px-2 flex justify-between mt-3 h-8">
-                <h3 class="py-1">Requirement Categories </h3>
-                <a href="{{ route('requirement.category.create') }}" class="btn-yt1">Create Category</a>
+                <h3 class="py-1">Requirement Groups </h3>
+                <a href="{{ route('requirement.group.create') }}" class="btn-yt1">Create Group</a>
             </div>
     </section>
     <section>
@@ -35,7 +35,7 @@
                                 <a href="{{ url('requirements/'.$requirementCategory->id.'/edit') }}" class="">Edit</a>
                                 <a href="{{ url('requirements/'.$requirementCategory->id.'/delete') }}"
                                    class="">Delete</a>
-                                <a href="{{ route('requirement.category.show', $requirementCategory->id) }}" class="">View</a>
+                                <a href="{{ route('requirement.group.children', $requirementCategory->id) }}" class="">View</a>
 
                                 <div>
                         </td>

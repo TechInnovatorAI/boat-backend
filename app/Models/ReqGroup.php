@@ -9,6 +9,9 @@ class ReqGroup extends Model
     protected $fillable = [
         'name',
         'description',
+        'parent_id',
+        'type',
+        'can_select'
     ];
 
     public function items()
