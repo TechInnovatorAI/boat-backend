@@ -12,6 +12,11 @@ class ReqNode extends Model
         'parent_id',
         'node',
         'sort_order',
+        'can_link',
+    ];
+
+    protected $casts = [
+        'can_link' => 'boolean',
     ];
 
     public function parent()

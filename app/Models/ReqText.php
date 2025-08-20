@@ -10,10 +10,9 @@ class ReqText extends Model
     protected $fillable = [
         'req_node_id',
         'language_id',
+        'identifier',
         'text',
         'is_translation',
-        'source_id',
-        'text',
     ];
 
     public function clauseFor($requirementId, $languageId)
@@ -31,16 +30,6 @@ class ReqText extends Model
     public function language()
     {
         return $this->belongsTo(Language::class, 'language_id');
-    }
-
-    public function translations()
-    {
-        return $this->hasMany(ReqText::class, 'source_id');
-    }
-
-    public function original()
-    {
-        return $this->belongsTo(ReqText::class, 'source_id');
     }
 
     public function text()

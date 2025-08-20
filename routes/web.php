@@ -1,6 +1,25 @@
 <?php
 
 use App\Http\Controllers\ActionLogController;
+use App\Http\Controllers\Admin\ReqGroups\ReqGroupChildCreate;
+use App\Http\Controllers\Admin\ReqGroups\ReqGroupChildCreateStore;
+use App\Http\Controllers\Admin\ReqGroups\ReqGroupChildren;
+use App\Http\Controllers\Admin\ReqGroups\ReqGroupCreate;
+use App\Http\Controllers\Admin\ReqGroups\ReqGroupCreateStore;
+use App\Http\Controllers\Admin\ReqGroups\ReqGroupEdit;
+use App\Http\Controllers\Admin\ReqGroups\ReqGroupEditUpdate;
+use App\Http\Controllers\Admin\ReqGroups\ReqGroupIndex;
+use App\Http\Controllers\Admin\ReqNodes\ReqNodeChildCreate;
+use App\Http\Controllers\Admin\ReqNodes\ReqNodeChildCreateStore;
+use App\Http\Controllers\Admin\ReqNodes\ReqNodeEdit;
+use App\Http\Controllers\Admin\ReqNodes\ReqNodeEditStore;
+use App\Http\Controllers\Admin\ReqNodes\ReqNodeParentCreate;
+use App\Http\Controllers\Admin\ReqNodes\ReqNodeParentCreateStore;
+use App\Http\Controllers\Admin\ReqNodes\ReqNodeShow;
+use App\Http\Controllers\Admin\ReqNodes\ReqNodesIndex;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupChildren;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupIndex;
+use App\Http\Controllers\Admin\SpcGroups\SpecificationCategoryController;
 use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\AppVersionController;
@@ -29,13 +48,9 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RegionController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\Requirements\RegulationController;
-use App\Http\Controllers\Requirements\RequirementGroupController;
-use App\Http\Controllers\Requirements\RequirementNodeController;
-use App\Http\Controllers\Requirements\RequirementTextController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\ResultMasterAssayController;
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\Specifications\SpecificationCategoryController;
 use App\Http\Controllers\Specifications\SpecificationDomainController;
 use App\Http\Controllers\Specifications\SpecificationSourceController;
 use App\Http\Controllers\SubregionController;
@@ -45,20 +60,23 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\UnitConversionController;
-use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\User\UserContactController;
+use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\UserDashboardController;
-use App\Http\Controllers\UserContactController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\User\UserProfileController;
+use App\Http\Controllers\User\UserSubscriptionsController;
 use App\Http\Controllers\UserRegulationController;
-use App\Http\Controllers\UserRequirementController;
-use App\Http\Controllers\UserSubscriptionsController;
-use App\Http\Controllers\Yacht\YachtDocumentController;
-use App\Http\Controllers\Yacht\YachtOwnerController;
+use App\Http\Controllers\Yacht\Web\YachtDocumentController;
+use App\Http\Controllers\Yacht\Web\YachtOwnerController;
+use App\Http\Controllers\Yacht\Web\YachtRequirementController1;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
+// use App\Http\Controllers\Admin\ReqGroups\ReqGroupController;
+
 #temp solution for deeplink
-use Illuminate\Http\Request; 
- 
+
 
 #region Guest
 Route::get('/', function () {
@@ -69,7 +87,7 @@ Route::controller(ConsentNoAuthController::class)->group(function () {
     Route::get('/terms', 'index')->name('public.terms');
 });
 
-// Test Admin Middleware
+// Test admin Middleware
 Route::get('/1', function () {
     return view('teamAdmin.index');
 });
@@ -188,7 +206,7 @@ Route::controller(UserDashboardController::class)->group(function () {
 });
 #endregion
 
-#region Admin Dashboard
+#region admin Dashboard
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 #endregion
 
@@ -289,44 +307,49 @@ Route::get('/assay-template/column/delete/{templateId}', [AssayTemplateControlle
 ##endregion // Products - Diagnostic
 
 #region Catalog Requirements
-#region Groups
+#region ReqGroups
 Route::group(['middleware' => 'auth', 'prefix' => 'requirement-groups'], function () {
-    Route::get('/', [RequirementGroupController::class, 'index'])->name('requirement.group.index');
-    Route::get('/create', [RequirementGroupController::class, 'create'])->name('requirement.group.create');
-    Route::post('', [RequirementGroupController::class, 'store'])->name('requirement.group.store');
-    Route::get('/{id}', [RequirementGroupController::class, 'children'])->name('requirement.group.children');
-    Route::get('/{id}/create-child', [RequirementGroupController::class, 'createChild'])->name('requirement.group.create.child');
-    Route::post('', [RequirementGroupController::class, 'storeChild'])->name('requirement.group.store.child');
-    Route::get('/{id}/nodes', [RequirementNodeController::class, 'index'])->name('requirement.group.nodes.index');
-    Route::post('', [RequirementNodeController::class, 'store'])->name('requirement.source.store');
- //   Route::get('/{requirementCategoryId}/create', [RequirementNodeController::class, 'create'])->name('requirement.source.create');
-
-    Route::get('/{id}/edit', [RequirementNodeController::class, 'edit'])->name('requirement.edit');
-    Route::get('/{id}/editText', [RequirementNodeController::class, 'edit'])->name('regulationText.edit');
+    Route::get('/', ReqGroupIndex::class)->name('requirement.group.index');
+    Route::get('/create', ReqGroupCreate::class)->name('requirement.group.create');
+    Route::post('', ReqGroupCreateStore::class)->name('requirement.group.store');
+    Route::get('/{group}', ReqGroupChildren::class)->name('requirement.group.children');
+    Route::get('/{group}/edit', ReqGroupEdit::class)->name('requirement.group.edit');
+    Route::put('/{group}', ReqGroupEditUpdate::class)->name('requirement.group.update');
+    Route::get('/{group}/create-child', ReqGroupChildCreate::class)->name('requirement.group.child.create');
+    Route::post('/{group}/create-child', ReqGroupChildCreateStore::class)->name('requirement.group.child.save');
 });
 #endregion
 
-#region Texts
-Route::get('/requirement-text/create/{parentId}', [RequirementTextController::class, 'createChild'])->name('requirement.text.create');
-Route::post('/requirement-text/store', [RequirementTextController::class, 'storeChild'])->name('requirement.text.store');
-Route::post('/requirement-text/edit/{id}', [RequirementTextController::class, 'edit'])->name('requirement.text.edit');
+#region ReqNodes
+Route::group(['middleware' => 'auth', 'prefix' => 'requirement-groups/{group}/nodes'], function () {
+    Route::get('/', ReqNodesIndex::class)->name('requirement.nodes.index');
+    Route::get('/create', ReqNodeParentCreate::class)->name('requirement.node.parent.create');
+    Route::post('', ReqNodeParentCreateStore::class)->name('requirement.node.parent.store');
+    Route::get('/{node}', ReqNodeShow::class)->name('requirement.node.show');
+    Route::get('/{node}/edit', ReqNodeEdit::class)->name('requirement.node.edit');
+    Route::post('/{node}', ReqNodeEditStore::class)->name('requirement.node.update');
+    Route::get('/{node}/create-child', ReqNodeChildCreate::class)->name('requirement.node.child.create');
+    Route::post('/{node}/create-child', ReqNodeChildCreateStore::class)->name('requirement.node.child.store');
+});
 #endregion
-
 #endregion // end requirements
 
-#region Catalog Specifications
-#region Categories
-Route::group(['middleware' => 'auth', 'prefix' => 'specification_category'], function () {
-    Route::get('/', [SpecificationCategoryController::class, 'index'])->name('specification.category.index');
+#region Catalog SpecGroup
+#region SpecGroup
+Route::group(['middleware' => 'auth', 'prefix' => 'specification-groups'], function () {
+    Route::get('/', SpcGroupIndex::class)->name('specification.group.index');
+    Route::get('/{group}', SpcGroupChildren::class)->name('specification.group.children');
+
+   // Route::get('/', [SpecificationCategoryController::class, 'index'])->name('specification.group.index');
     Route::get('/create', [SpecificationCategoryController::class, 'create'])->name('specification.category.create');
     Route::post('', [SpecificationCategoryController::class, 'store'])->name('specification.category.store');
-    Route::get('/{id}', [SpecificationCategoryController::class, 'show'])->name('specification.category.show');
+   // Route::get('/{id}', [SpecificationCategoryController::class, 'show'])->name('specification.category.show');
 });
 #endregion
 #region Sources
 Route::group(['middleware' => 'auth', 'prefix' => 'specifications'], function () {
     Route::post('', [SpecificationSourceController::class, 'store'])->name('specification.source.store');
-    Route::get('/{specificationCategoryId}/create', [SpecificationSourceController::class, 'create'])->name('specification.source.create');
+    Route::get('/{group}/create', [SpecificationSourceController::class, 'create'])->name('specification.source.create');
 
     Route::get('/{id}', [SpecificationSourceController::class, 'index'])->name('specification.index');
 
@@ -454,7 +477,7 @@ Auth::routes();
 Route::get('/get-yacht-models/{makeId}', [CatalogYachtModelController::class, 'getByMake']);
 #endregion
 
-#region Yacht Models - Admin
+#region Yacht Models - admin
 Route::get('/yacht', [CatalogYachtModelController::class, 'index'])->name('admin.yacht.index');
 Route::get('/yacht/create/', [CatalogYachtModelController::class, 'create'])->name('admin.yacht.create');
 Route::post('/yacht/create/', [CatalogYachtModelController::class, 'store'])->name('yacht.store');
@@ -466,9 +489,9 @@ Route::put('/yacht/{id}/edit', [CatalogYachtModelController::class, 'update'])->
 
 #region Users
 #region Profile
-Route::get('/profile', [ProfileController::class, 'show'])->name('user.profile.show');
-Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('user.profile.edit');
-Route::put('/profile/edit', [ProfileController::class, 'update'])->name('user.profile.update');
+Route::get('/profile', [UserProfileController::class, 'show'])->name('user.profile.show');
+Route::get('/profile/edit', [UserProfileController::class, 'edit'])->name('user.profile.edit');
+Route::put('/profile/edit', [UserProfileController::class, 'update'])->name('user.profile.update');
 #endregion
 
 #region Contacts
@@ -481,20 +504,16 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/contact'], function () {
 #endregion
 
 #region Requirements
-Route::get('/user/requirements', [UserRequirementController::class, 'index'])->name('user.requirement.index');
-Route::get('/user/requirements/{id}', [UserRequirementController::class, 'show'])->name('user.requirement.show');
-Route::get('user/requirement/create/', [UserRequirementController::class, 'create'])->name('user.requirement.create');
-Route::post('user/requirement/create/', [UserRequirementController::class, 'store'])->name('user.requirement.store');
-Route::get('/user/requirements/edit', [UserRequirementController::class, 'edit'])->name('user.profile.edit');
-Route::put('/user/requirements/edit', [UserRequirementController::class, 'update'])->name('user.profile.update');
+Route::get('/user/requirements', [YachtRequirementController1::class, 'index'])->name('user.requirement.index');
+Route::get('/user/requirements/{id}', [YachtRequirementController1::class, 'show'])->name('user.requirement.show');
+Route::get('user/requirement/create/', [YachtRequirementController1::class, 'create'])->name('user.requirement.create');
+Route::post('user/requirement/create/', [YachtRequirementController1::class, 'store'])->name('user.requirement.store');
+Route::get('/user/requirements/edit', [YachtRequirementController1::class, 'edit'])->name('user.profile.edit');
+Route::put('/user/requirements/edit', [YachtRequirementController1::class, 'update'])->name('user.profile.update');
 #endregion
 
-#region Regulations
-Route::get('/user/regulations', [UserRegulationController::class, 'index'])->name('user.regulation.index');
-Route::get('/user/regulations/{id}', [UserRegulationController::class, 'show'])->name('user.regulation.show');
-Route::get('/user/regulations/{id}/edit', [UserRegulationController::class, 'edit'])->name('user.regulation.edit');
-Route::put('/user/regulations/{id}/edit', [UserRegulationController::class, 'update'])->name('user.regulation.update');
-#endregion
+
+
 #endregion // end requirements
 
 #region Yacht

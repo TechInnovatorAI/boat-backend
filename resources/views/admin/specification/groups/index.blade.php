@@ -35,7 +35,7 @@
                                class="mr-4">Edit</a>
                             <a href="{{ url('specifications/'.$specificationCategory->id.'/delete') }}"
                                class="mr-4">Delete</a>
-                            <a href="{{ url('specification_category/'.$specificationCategory->id) }}"
+                            <a href="{{ url('specification-groups/'.$specificationCategory->id) }}"
                                class="">View</a>
                         </td>
                     </tr>

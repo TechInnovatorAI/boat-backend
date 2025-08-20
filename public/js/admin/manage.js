@@ -1,9 +1,9 @@
 function setRole(role) {
 	switch (role) {
 		case 0:
-			return 'Global Admin';
+			return 'Global admin';
 		case 1:
-			return 'Admin';
+			return 'admin';
 		case 2:
 			return 'Editor';
 		case 3:

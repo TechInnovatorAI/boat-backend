@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\API;
+namespace App\Http\Controllers\Yacht\Api;
 
 use App\Http\Controllers\BaseController;
 use App\Models\CatalogCompany;
@@ -8,7 +8,6 @@ use App\Models\CatalogMake;
 use App\Models\Country;
 use App\Models\Yacht;
 use Illuminate\Http\Request;
-use App\Models\CatalogUom;
 
 class YachtController extends BaseController
 {

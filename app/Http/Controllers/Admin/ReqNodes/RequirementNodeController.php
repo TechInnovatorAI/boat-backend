@@ -1,16 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\Requirements;
+namespace App\Http\Controllers\Admin\ReqNodes;
 
-use App\Models\CatalogCompany;
 use App\Models\ReqGroup;
+use App\Models\ReqItem;
 use App\Models\ReqNode;
 use App\Models\ReqText;
-use App\Models\Country;
-use App\Models\Language;
-use App\Models\ReqItem;
 use App\Services\Requirements\RequirementTreeService;
-use App\Models\RequirementTextNode;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -19,32 +15,6 @@ class RequirementNodeController extends Controller
     public function __construct()
     {
     }
-
-    public function index(RequirementTreeService $svc, int $requirementId)
-    {
-        $languageId = 1;
-
-        $structured = $svc->treeForGroup($requirementId, $languageId);
-
-        $requirementCategory = ReqGroup::findOrFail($requirementId);
-        $title = $requirementCategory->name ?? ('Requirement #'.$requirementCategory->id);
-
-        return view('admin.requirement.nodes.show', [
-            'requirementCategory' => $requirementCategory,
-            'regulationTitle'     => $title,
-            'regulationId'        => $requirementId,
-            'languageId'          => $languageId,
-            'structure'           => $structured,
-        ]);
-    }
-
-    public function nodeRequirements(RequirementTreeService $svc, int $nodeId)
-    {
-        $languageId = 1;
-        $clause = $svc->clauseWithChildRequirements($nodeId, $languageId);
-        return view('admin.requirement.source.requirements', ['clause' => $clause]);
-    }
-
 
     public function store(Request $request)
     {
@@ -93,6 +63,13 @@ class RequirementNodeController extends Controller
 
         return response()->json(['success' => true, 'clause' => $clause]);
     }
+
+    /*
+    public function nodeRequirements(ReqGroup $group, ReqNode $node)
+    {
+        // show requirements for this node in this group
+    }
+    */
 
     public function editRegulationText(Request $request, $id)
     {

@@ -1,8 +1,31 @@
 <?php
 
+use App\Http\Controllers\API\AppController;
+use App\Http\Controllers\API\AppVersionController;
+use App\Http\Controllers\API\AssayController;
+use App\Http\Controllers\API\BrandController;
+use App\Http\Controllers\API\CompanyController;
+use App\Http\Controllers\API\ConsentController;
+use App\Http\Controllers\API\ConsentNoAuthController;
+use App\Http\Controllers\API\CountryController;
+use App\Http\Controllers\API\DiagnoseController;
+use App\Http\Controllers\API\GoogleInAppController;
+use App\Http\Controllers\API\ImageController;
+use App\Http\Controllers\API\JiraController;
+use App\Http\Controllers\API\LanguageController;
+use App\Http\Controllers\API\ProductController;
+use App\Http\Controllers\API\ProductNoAuthController;
+use App\Http\Controllers\API\PubSubController;
+use App\Http\Controllers\API\ReportsController;
 use App\Http\Controllers\API\RequirementsController;
-use App\Http\Controllers\API\YachtController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\API\ResultController;
+use App\Http\Controllers\API\StripeController;
+use App\Http\Controllers\API\ThemeController;
+use App\Http\Controllers\API\UnitController;
+use App\Http\Controllers\API\UserController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SocialiteController;
+use App\Http\Controllers\Yacht\Api\YachtController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,32 +38,6 @@ use Illuminate\Support\Facades\Route;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\SocialiteController;
-
-use App\Http\Controllers\API\AppController;
-use App\Http\Controllers\API\AppVersionController;
-use App\Http\Controllers\API\AssayController;
-use App\Http\Controllers\API\BrandController;
-use App\Http\Controllers\API\CompanyController;
-use App\Http\Controllers\API\ConsentController;
-use App\Http\Controllers\API\ConsentNoAuthController;
-use App\Http\Controllers\API\CountryController;
-use App\Http\Controllers\API\DiagnoseController;
-use App\Http\Controllers\API\ImageController;
-use App\Http\Controllers\API\JiraController;
-use App\Http\Controllers\API\LanguageController;
-use App\Http\Controllers\API\ProductController;
-use App\Http\Controllers\API\ProductNoAuthController;
-use App\Http\Controllers\API\ReportsController;
-use App\Http\Controllers\API\ResultController;
-use App\Http\Controllers\API\ThemeController;
-use App\Http\Controllers\API\UnitController;
-use App\Http\Controllers\API\UserController;
-use App\Http\Controllers\API\PubSubController;
-use App\Http\Controllers\API\GoogleInAppController;
-use App\Http\Controllers\API\StripeController;
 
 // Route::get('/welcome', ['as' => 'welcome', 'uses' => 'App\Http\Controllers\ASDController@viewWelcome']);
 // Route::get('/user_not_logged', ['as' => 'user_not_logged', 'uses' => 'App\Http\Controllers\ASDController@userNotLogged']);

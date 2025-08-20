@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\User;
 
-use App\Models\UserSubscriptions;
-use App\Models\SubscriptionsHistory;
 use App\Helpers\DataTableHelper;
+use App\Models\SubscriptionsHistory;
+use App\Models\UserSubscriptions;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 

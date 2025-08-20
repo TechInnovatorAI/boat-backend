@@ -17,7 +17,7 @@ class RequirementTreeService
 
     public function treeForGroup(int $reqGroupId, int $languageId = 1): array
     {
-        $rootNodes = ReqNode::select('id','node','parent_id','req_group_id','sort_order')
+        $rootNodes = ReqNode::select('id','node','parent_id','req_group_id','sort_order', 'can_link')
             ->whereNull('parent_id')
             ->where('req_group_id', $reqGroupId)
             ->with([
@@ -36,7 +36,8 @@ class RequirementTreeService
 
     public function clauseWithChildRequirements(int $nodeId, int $languageId = 1): array
     {
-        $clause = ReqNode::with([
+
+        $node = ReqNode::with([
             'texts'          => fn($q) => $q->where('language_id', $languageId),
             'children'       => fn($q) => $q->whereHas('texts', fn($t) => $t->whereIn('identifier', $this->blocked))
                 ->orderBy('sort_order'),
@@ -44,16 +45,26 @@ class RequirementTreeService
         ])->findOrFail($nodeId);
 
         return [
-            'id'    => $clause->id,
-            'node'  => $clause->node,
-            'texts' => $clause->texts->map(fn($t) => [
-                'id' => $t->id, 'text' => $t->text, 'language' => $t->language_id,
+            'id'    => $node->id,
+            'node'  => $node->node,
+            'can_link' => $node->can_link,
+            'texts' => $node->texts->map(fn($t) => [
+                'id'        => $t->id,
+                'identifier' => $t->identifier,
+                'text'      => $t->text,
+                'language'  => $t->language_id,
             ])->values()->all(),
-            'requirements' => $clause->children->map(fn(ReqNode $child) => [
+
+            // children of the nodes in this controller are the requirement checklist
+            'children' => $node->children->map(fn(ReqNode $child) => [
                 'id'    => $child->id,
                 'node'  => $child->node,
+                'can_link' => $child->can_link,
                 'texts' => $child->texts->map(fn($t) => [
-                    'id' => $t->id, 'identifier' => $t->identifier, 'text' => $t->text, 'language' => $t->language_id,
+                    'id'            => $t->id,
+                    'identifier'    => $t->identifier,
+                    'text'          => $t->text,
+                    'language'      => $t->language_id,
                 ])->values()->all(),
             ])->values()->all(),
         ];

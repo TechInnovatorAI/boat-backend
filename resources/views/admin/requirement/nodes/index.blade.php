@@ -1,19 +1,33 @@
 <x-admin-layout>
-    <h2>Availablefff {{}}</h2>
+    <div>
 
-    <ul>
-        @foreach($regulations as $regulation)
-            <li class="mb-3 p-2">
-                <x-card class="" href="{{ route('regulations.show', $regulation->id) }}"
-                        :highlight="$regulation->title > 70">
-                    <div>
-                        <h3 class="p-2">{{ $regulation->title }}</h3>
-                        <p class="p-2">Version: {{ $regulation->version }}, Issue
-                            Date: {{ $regulation->issue_date }}</p>
-                    </div>
-                </x-card>
-            </li>
-        @endforeach
-    </ul>
+        <!-- Breadcrumb -->
+        <div class="py-1">
+            <a href="{{ route('requirement.group.index') }}">Requirement Groups</a> &#62;
+            <a href="{{ route('requirement.group.children', ['group' =>$reqGroup->id]) }}">{{ $reqGroup->name  }}</a>
+            &#62;
+
+
+            <div class="px-2 flex justify-between mt-3 h-8">
+                <a href="{{ route('requirement.node.parent.create', ['group' => $reqGroup->id]) }}"
+                   class="btn-yt1">Create Parent Node</a>
+            </div>
+
+        </div>
+
+        <div class="max-w-6xl p-6 bg-white shadow rounded">
+            <h1 class="text-2xl font-bold mb-4">Requirement Nodes</h1>
+
+            <ul class="space-y-2">
+                <ul class="space-y-2">
+                    @foreach ($structure as $node)
+                        @include('admin.requirement.nodes.partials.node', ['node' => $node])
+                    @endforeach
+                </ul>
+
+            </ul>
+        </div>
+
+    </div>
 
 </x-admin-layout>

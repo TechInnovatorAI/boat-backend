@@ -1,7 +1,7 @@
 <x-admin-layout>
     <h2 class="flex items-center justify-center">Create New Requirement Source</h2>
     <section class="flex items-center justify-center">
-        <form class="w-full max-w-xl" action="{{ route('requirement.group.store.child') }}" method="POST">
+        <form class="w-full max-w-xl" action="{{ route('requirement.group.child.save', ['group' => $reqGroupId]) }}" method="POST">
             @csrf
 
             <!-- Requirement Source Id -->

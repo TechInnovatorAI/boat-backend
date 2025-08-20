@@ -32,7 +32,8 @@
                         <td class="tdl flex-1">{{ $requirementCategory->description }}</td>
                         <td class="tdc">
                             <div class="flex space-x-2">
-                                <a href="{{ url('requirements/'.$requirementCategory->id.'/edit') }}" class="">Edit</a>
+                                <a href="{{ route('requirement.group.edit', $requirementCategory->id) }}"
+                                   class="text-blue-600 hover:underline">Edit</a>
                                 <a href="{{ url('requirements/'.$requirementCategory->id.'/delete') }}"
                                    class="">Delete</a>
                                 <a href="{{ route('requirement.group.children', $requirementCategory->id) }}" class="">View</a>

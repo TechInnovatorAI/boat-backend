@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\User;
 
-use App\Helpers\DataTableHelper;
 use App\Models\Country;
 use App\Models\Language;
 use App\Models\Team;
@@ -11,8 +10,6 @@ use App\Models\UserContact;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Role;
 
 class UserContactController extends Controller

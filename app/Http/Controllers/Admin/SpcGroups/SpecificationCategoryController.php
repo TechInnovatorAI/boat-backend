@@ -1,27 +1,16 @@
 <?php
 
-namespace App\Http\Controllers\Specifications;
+namespace App\Http\Controllers\Admin\SpcGroups;
 
 use App\Models\SpecificationCategory;
-use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Spatie\Permission\Models\Role;
 
 class SpecificationCategoryController extends Controller
 {
     public function __construct()
     {
         $this->middleware('auth');
-    }
-
-    public function index(Request $request)
-    {
-        $specificationCategories = SpecificationCategory::orderBy('name', 'asc')->paginate(100);
-
-        return view('admin.specification.category.index', [
-            'specificationCategories' => $specificationCategories,
-        ]);
     }
 
     public function create()

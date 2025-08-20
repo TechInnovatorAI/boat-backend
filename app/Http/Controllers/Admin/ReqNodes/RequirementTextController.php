@@ -1,40 +1,18 @@
 <?php
 
-namespace App\Http\Controllers\Requirements;
+namespace App\Http\Controllers\Admin\ReqNodes;
 
 
-use App\Models\ReqGroup;
 use App\Models\ReqText;
-use App\Models\Country;
-use App\Models\Language;
-use App\Models\ReqItem;
 use App\Models\RequirementTextNode;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Redirect;
-use Spatie\Permission\Models\Role;
 
 class RequirementTextController extends Controller
 {
     public function __construct()
     {
-    }
-
-    public function createChild($parentId)
-    {
-        $languageId = 1;
-        $parent = RequirementTextNode::findOrFail($parentId);
-        $siblings = RequirementTextNode::where('parent_id', $parentId)
-            ->orderBy('sort_order')
-            ->get();
-
-        return view('admin.requirement.text.create', [
-            'parent' => $parent,
-            'siblings' => $siblings,
-            'requirementSourceId' => $parent->requirement_source_id,
-            'languageId' => $languageId,
-        ]);
     }
 
     public function storeChild(Request $request)

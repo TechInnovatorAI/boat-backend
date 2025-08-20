@@ -31,7 +31,7 @@
                         <li><a href={{ route('requirement.group.index') }} class="">&#8226; Requirements</a></li>
                     </ul>
                     <ul class="nav-second-level">
-                        <li><a href={{ route('specification.category.index') }} class="">&#8226; Specifications</a></li>
+                        <li><a href={{ route('specification.group.index') }} class="">&#8226; Specifications</a></li>
                     </ul>
                 </details>
 

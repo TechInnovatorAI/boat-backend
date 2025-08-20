@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Yacht\Web;
 
 use App\Models\Clause;
 use App\Models\UserRequirement;
 
-class UserRequirementController
+class YachtRequirementController1
 {
     public function index()
     {

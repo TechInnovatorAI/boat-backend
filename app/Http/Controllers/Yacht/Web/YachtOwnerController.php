@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Yacht;
+namespace App\Http\Controllers\Yacht\Web;
 
 use App\Models\CatalogCompany;
 use App\Models\CatalogMake;
