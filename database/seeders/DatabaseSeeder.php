@@ -46,16 +46,12 @@ class DatabaseSeeder extends Seeder
             CatalogUomSeeder::class,
             // Requirements
             ReqGroupSeeder::class,
-            ReqItemSeeder::class, // has foreign key dependency on Language
             ReqNodeSeeder::class,
             ReqTextSeeder::class, // has foreign key dependency on Language & Clause
             // Specifications
-            SpecificationCategoriesSeeder::class,
-            SpecificationSourceSeeder::class,
-            SpecificationDomainSeeder::class,
-            SpecificationNodeSeeder::class,
-            //ReqNodeSeeder::class,
-            //ReqTextSeeder::class, // has foreign key dependency on Language & Clause
+            SpcGroupSeeder::class,
+            SpcNodeSeeder::class,
+            SpcTextSeeder::class,
             //Status table
             StatusTableSeeder::class, // must be loaded before User Requirements as have foreign key dependency
             // --- SPATIE PERMISSIONS ---

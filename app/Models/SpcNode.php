@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class SpcNode extends Model
+{
+    protected $fillable = [
+        'soc_group_id',
+        'parent_id',
+        'node',
+        'sort_order',
+        'can_link',
+    ];
+
+    protected $casts = [
+        'can_link' => 'boolean',
+    ];
+
+    public function parent()
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    public function children()
+    {
+        return $this->hasMany(self::class, 'parent_id')->orderBy('sort_order');
+    }
+
+    public function group()
+    {
+        return $this->belongsTo(SpcGroup::class, 'spc_group_id', 'id');
+    }
+
+   public function texts()
+    {
+        return $this->hasMany(SpcText::class, 'spc_node_id');
+    }
+
+  /*  public function specifications()
+    {
+        return $this->morphMany(UserRequirement::class, 'App/Regulation', 'requirementable');
+    } */
+}

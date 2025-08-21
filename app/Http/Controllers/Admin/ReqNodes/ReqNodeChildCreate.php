@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin\ReqNodes;
 
 use App\Models\ReqGroup;
 use App\Models\ReqNode;
-use App\Services\Requirements\ReqGroupService;
-use App\Services\Requirements\RequirementTreeService;
+use App\Services\Requirements\SpcGroupService;
+use App\Services\Requirements\SpecificationTreeService;
 use Illuminate\Http\Request;
 
 class ReqNodeChildCreate

@@ -24,19 +24,19 @@
                 </thead>
                 <tbody class="">
 
-                @foreach ($requirementCategories as $requirementCategory)
+                @foreach ($reqGroups as $reqGroup)
 
                     <tr class="hover:bg-stone-100">
-                        <td class="tdc" name="id">{{ $requirementCategory->id }}</td>
-                        <td class="tdl">{{ $requirementCategory->name }}</td>
-                        <td class="tdl flex-1">{{ $requirementCategory->description }}</td>
+                        <td class="tdc" name="id">{{ $reqGroup->id }}</td>
+                        <td class="tdl">{{ $reqGroup->name }}</td>
+                        <td class="tdl flex-1">{{ $reqGroup->description }}</td>
                         <td class="tdc">
                             <div class="flex space-x-2">
-                                <a href="{{ route('requirement.group.edit', $requirementCategory->id) }}"
+                                <a href="{{ route('requirement.group.edit', $reqGroup->id) }}"
                                    class="text-blue-600 hover:underline">Edit</a>
-                                <a href="{{ url('requirements/'.$requirementCategory->id.'/delete') }}"
+                                <a href="{{ url('requirements/'.$reqGroup->id.'/delete') }}"
                                    class="">Delete</a>
-                                <a href="{{ route('requirement.group.children', $requirementCategory->id) }}" class="">View</a>
+                                <a href="{{ route('requirement.group.children', $reqGroup->id) }}" class="">View</a>
 
                                 <div>
                         </td>

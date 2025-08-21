@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers\Admin\ReqGroups;
 
-use Illuminate\Http\Request;
 use App\Services\Requirements\ReqGroupService;
+use Illuminate\Http\Request;
 
 class ReqGroupIndex
 {
     public function __invoke(Request $request, ReqGroupService $service)
     {
-        $requirementCategories = $service->getParentReqCategories();
+        $reqGroups = $service->getParentReqCategories();
 
         return view('admin.requirement.groups.index', [
-            'requirementCategories' => $requirementCategories,
+            'reqGroups' => $reqGroups,
         ]);
     }
 }

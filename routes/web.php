@@ -17,9 +17,19 @@ use App\Http\Controllers\Admin\ReqNodes\ReqNodeParentCreate;
 use App\Http\Controllers\Admin\ReqNodes\ReqNodeParentCreateStore;
 use App\Http\Controllers\Admin\ReqNodes\ReqNodeShow;
 use App\Http\Controllers\Admin\ReqNodes\ReqNodesIndex;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupChildCreate;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupChildCreateStore;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupChildren;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupCreate;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupCreateStore;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupEdit;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupEditUpdate;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupGrandchildCreate;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupGrandchildCreateStore;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupGrandChildren;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupIndex;
-use App\Http\Controllers\Admin\SpcGroups\SpecificationCategoryController;
+use App\Http\Controllers\Admin\SpcNodes\SpcNodeParentCreate;
+use App\Http\Controllers\Admin\SpcNodes\SpcNodesIndex;
 use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\AppVersionController;
@@ -338,25 +348,27 @@ Route::group(['middleware' => 'auth', 'prefix' => 'requirement-groups/{group}/no
 #region SpecGroup
 Route::group(['middleware' => 'auth', 'prefix' => 'specification-groups'], function () {
     Route::get('/', SpcGroupIndex::class)->name('specification.group.index');
+    Route::get('/create', SpcGroupCreate::class)->name('specification.group.create');
+    Route::post('', SpcGroupCreateStore::class)->name('specification.group.store');
     Route::get('/{group}', SpcGroupChildren::class)->name('specification.group.children');
-
-   // Route::get('/', [SpecificationCategoryController::class, 'index'])->name('specification.group.index');
-    Route::get('/create', [SpecificationCategoryController::class, 'create'])->name('specification.category.create');
-    Route::post('', [SpecificationCategoryController::class, 'store'])->name('specification.category.store');
-   // Route::get('/{id}', [SpecificationCategoryController::class, 'show'])->name('specification.category.show');
+    Route::get('/{group}/edit', SpcGroupEdit::class)->name('specification.group.edit');
+    Route::put('/{group}', SpcGroupEditUpdate::class)->name('specification.group.update');
+    Route::get('/{group}/create-child', SpcGroupChildCreate::class)->name('specification.group.child.create');
+    Route::post('/{group}/create-child', SpcGroupChildCreateStore::class)->name('specification.group.child.save');
+    Route::get('/{group}/{group2}', SpcGroupGrandChildren::class)->name('specification.group.grandchildren');
+    Route::get('/{group}/{group2}/create-child', SpcGroupGrandchildCreate::class)->name('specification.group.grandchild.create');
+    Route::post('/{group}/{group2}/create-child', SpcGroupGrandChildCreateStore::class)->name('specification.group.grandchild.save');
 });
 #endregion
-#region Sources
-Route::group(['middleware' => 'auth', 'prefix' => 'specifications'], function () {
-    Route::post('', [SpecificationSourceController::class, 'store'])->name('specification.source.store');
-    Route::get('/{group}/create', [SpecificationSourceController::class, 'create'])->name('specification.source.create');
+#region SpcNodes
+Route::group(['middleware' => 'auth', 'prefix' => 'specifications-groups/{group}/nodes'], function () {
+    Route::get('/', SpcNodesIndex::class)->name('specification.nodes.index');
+    Route::get('/create', SpcNodeParentCreate::class)->name('specification.node.parent.create');
 
-    Route::get('/{id}', [SpecificationSourceController::class, 'index'])->name('specification.index');
 
-    Route::get('/xx/{id}', [SpecificationSourceController::class, 'show'])->name('specification.show');
-    Route::get('/{id}/edit', [SpecificationSourceController::class, 'edit'])->name('specification.edit');
-    Route::get('/{id}/editText', [SpecificationSourceController::class, 'edit'])->name('specification.text.edit');
-    Route::get('/create_child', [SpecificationSourceController::class, 'createChild'])->name('specification.create_child');
+    //    Route::get('/{node}/edit', SpcNodeEdit::class)->name('specification.node.edit');
+//    Route::post('/{node}', SpcNodeEditStore::class)->name('specification.node.update');
+
 });
 #endregion
 #region Domains

@@ -8,7 +8,7 @@
 
             <div class="px-2 flex justify-between mt-3 h-8">
                 <h3 class="py-1">Specification Categories </h3>
-                <a href="{{ route('specification.category.create') }}" class="btn-yt1">Create Category</a>
+                <a href="{{ route('specification.group.create') }}" class="btn-yt1">Create Category</a>
             </div>
     </section>
     <section>
@@ -24,18 +24,16 @@
                 </thead>
                 <tbody class="">
 
-                @foreach ($specificationCategories as $specificationCategory)
+                @foreach ($spcGroups as $spcGroup)
 
                     <tr class="hover:bg-stone-100">
-                        <td class="tdc" name="id">{{ $specificationCategory->id }}</td>
-                        <td class="tdl">{{ $specificationCategory->name }}</td>
-                        <td class="tdl flex-1">{{ $specificationCategory->description }}</td>
+                        <td class="tdc" name="id">{{ $spcGroup->id }}</td>
+                        <td class="tdl">{{ $spcGroup->name }}</td>
+                        <td class="tdl flex-1">{{ $spcGroup->description }}</td>
                         <td class="tdc">
-                            <a href="{{ url('specifications/'.$specificationCategory->id.'/edit') }}"
-                               class="mr-4">Edit</a>
-                            <a href="{{ url('specifications/'.$specificationCategory->id.'/delete') }}"
-                               class="mr-4">Delete</a>
-                            <a href="{{ url('specification-groups/'.$specificationCategory->id) }}"
+                            <a href="{{ route('specification.group.edit', $spcGroup->id ) }}" class="mr-4">Edit</a>
+                            <a href="{{ url('specifications/'.$spcGroup->id.'/delete') }}" class="mr-4">Delete</a>
+                            <a href="{{ url('specification-groups/'.$spcGroup->id) }}"
                                class="">View</a>
                         </td>
                     </tr>

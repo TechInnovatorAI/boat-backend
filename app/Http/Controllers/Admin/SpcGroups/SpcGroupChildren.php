@@ -2,18 +2,20 @@
 
 namespace App\Http\Controllers\Admin\SpcGroups;
 
-use App\Models\SpecificationCategory;
+use App\Models\SpcGroup;
 use Illuminate\Http\Request;
 
 class SpcGroupChildren
 {
-    public function __invoke(Request $request, $group)
+    public function __invoke(SpcGroup $group)
     {
-        $reqGroup = SpecificationCategory::findOrFail($group);
-        $children = $reqGroup->Sources;
+        $id = $group->id;
+        $spcGroup = SpcGroup::findOrFail($id);
+
+        $children = $spcGroup->children;
 
         return view('admin.specification.groups.children', [
-                'reqGroup' => $reqGroup,
+                'spcGroup' => $spcGroup,
                 'children' => $children,
             ]
         );

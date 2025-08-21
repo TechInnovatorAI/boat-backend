@@ -3,16 +3,17 @@
 namespace App\Http\Controllers\Admin\SpcGroups;
 
 use App\Models\SpecificationCategory;
+use App\Services\Specifications\SpcGroupService;
 use Illuminate\Http\Request;
 
 class SpcGroupIndex
 {
-    public function __invoke(Request $request)
+    public function __invoke(Request $request, SpcGroupService $service)
     {
-        $specificationCategories = SpecificationCategory::orderBy('name', 'asc')->paginate(100);
+        $spcGroups = $service->getParentSpcGroups();
 
         return view('admin.specification.groups.index', [
-            'specificationCategories' => $specificationCategories,
+            'spcGroups' => $spcGroups,
         ]);
     }
 }

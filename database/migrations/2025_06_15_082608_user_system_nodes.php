@@ -13,7 +13,7 @@ return new class extends Migration {
 
             $table->foreignId('user_id')->constrained()->onDelete('cascade');;
             $table->foreignId('yacht_id')->constrained();
-            $table->foreignId('specification_domain_id')->constrained()->index();
+            $table->foreignId('spc_node_id')->constrained()->index();
             $table->foreignId('parent_id')->nullable()->constrained('user_system_nodes')->onDelete('cascade');
 
             $table->foreignId('catalog_item_id')->nullable()->constrained();

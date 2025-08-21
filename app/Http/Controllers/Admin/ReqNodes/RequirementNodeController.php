@@ -6,7 +6,7 @@ use App\Models\ReqGroup;
 use App\Models\ReqItem;
 use App\Models\ReqNode;
 use App\Models\ReqText;
-use App\Services\Requirements\RequirementTreeService;
+use App\Services\Requirements\SpecificationTreeService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 

@@ -6,7 +6,7 @@ use App\Models\ReqGroup;
 use App\Services\ReqGroupService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Services\Requirements\RequirementTreeService;
+use App\Services\Requirements\SpecificationTreeService;
 
 class RequirementsController extends Controller
 {
@@ -33,7 +33,7 @@ class RequirementsController extends Controller
     }
 
 
-    public function show(RequirementTreeService $svc, int $requirementId)
+    public function show(SpecificationTreeService $svc, int $requirementId)
     {
         $languageId = 1;
         return response()->json([
@@ -41,7 +41,7 @@ class RequirementsController extends Controller
         ]);
     }
 
-    public function clauseRequirements(RequirementTreeService $svc, int $nodeId)
+    public function clauseRequirements(SpecificationTreeService $svc, int $nodeId)
     {
         $languageId = 1;
         return response()->json([

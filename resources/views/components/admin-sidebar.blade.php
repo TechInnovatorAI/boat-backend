@@ -25,23 +25,9 @@
                 </details>
 
                 <!-- Design Group -->
-                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
-                    <summary class="text-gray-800">Design</summary>
-                    <ul class="nav-second-level">
-                        <li><a href={{ route('requirement.group.index') }} class="">&#8226; Requirements</a></li>
-                    </ul>
-                    <ul class="nav-second-level">
-                        <li><a href={{ route('specification.group.index') }} class="">&#8226; Specifications</a></li>
-                    </ul>
-                </details>
-
-                <!-- Yachts Group -->
-                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
-                    <summary class="text-gray-800">Yachts</summary>
-                    <ul class="nav-second-level">
-                        <li><a href={{ route('admin.yacht.index') }} class="">&#8226; Yachts</a></li>
-                    </ul>
-                </details>
+                <li><a href={{ route('admin.yacht.index') }} class="">Yachts</a></li>
+                <li><a href={{ route('requirement.group.index') }} class="">Requirements</a></li>
+                <li><a href={{ route('specification.group.index') }} class="">Specifications</a></li>
 
                 <!-- Results Group -->
                 <details class="block p-2 rounded-md border border-gray-300 shadow-md">

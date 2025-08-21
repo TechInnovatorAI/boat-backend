@@ -5,13 +5,13 @@ namespace App\Http\Controllers\Admin\ReqNodes;
 use App\Models\ReqGroup;
 use App\Models\ReqNode;
 use App\Models\ReqText;
-use App\Services\Requirements\RequirementTreeService;
+use App\Services\Requirements\SpecificationTreeService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class ReqNodeEditStore
 {
-    public function __invoke(RequirementTreeService $svc, Request $request, ReqGroup $group, ReqNode $node)
+    public function __invoke(SpecificationTreeService $svc, Request $request, ReqGroup $group, ReqNode $node)
     {
         $languageId = 1;
 

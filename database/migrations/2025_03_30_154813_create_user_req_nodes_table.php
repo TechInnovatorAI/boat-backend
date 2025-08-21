@@ -10,11 +10,11 @@ return new class extends Migration {
     {
 
 
-        Schema::create('user_req_items', function (Blueprint $table) {
+        Schema::create('user_req_nodes', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Reference users table
-            $table->foreignId('requirement_source_id')->constrained('req_items')->onDelete('cascade');
+            $table->foreignId('req_node_id')->constrained('req_nodes')->onDelete('cascade');
 
             $table->unsignedBigInteger('requirementable_id');
             $table->string('requirementable_type', 100);
@@ -32,6 +32,6 @@ return new class extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('user_req_items');
+        Schema::dropIfExists('user_req_nodes');
     }
 };

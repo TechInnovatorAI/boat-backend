@@ -20,7 +20,7 @@ class UserSystemNodeSeeder extends Seeder
         $userSystemNodes = [
             [
                 'id' => 1,
-                'specification_domain_id' => 1,
+                'spc_node_id' => 1,
                 'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => null,
@@ -31,7 +31,7 @@ class UserSystemNodeSeeder extends Seeder
             ],
             [
                 'id' => 2,
-                'specification_domain_id' => 1,
+                'spc_node_id' => 1,
                 'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 1,
@@ -42,7 +42,7 @@ class UserSystemNodeSeeder extends Seeder
             ],
             [
                 'id' => 3,
-                'specification_domain_id' => 1,
+                'spc_node_id' => 1,
                 'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 2,
@@ -53,7 +53,7 @@ class UserSystemNodeSeeder extends Seeder
             ],
             [
                 'id' => 4,
-                'specification_domain_id' => 1,
+                'spc_node_id' => 1,
                 'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 2,
@@ -64,7 +64,7 @@ class UserSystemNodeSeeder extends Seeder
             ],
             [
                 'id' => 5,
-                'specification_domain_id' => 1,
+                'spc_node_id' => 1,
                 'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 2,
@@ -75,7 +75,7 @@ class UserSystemNodeSeeder extends Seeder
             ],
             [
                 'id' => 6,
-                'specification_domain_id' => 5, // Markings & Identification
+                'spc_node_id' => 2, // Markings & Identification
                 'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => null,
@@ -86,7 +86,7 @@ class UserSystemNodeSeeder extends Seeder
             ],
             [
                 'id' => 7,
-                'specification_domain_id' => 5, // Markings & Identification
+                'spc_node_id' => 2, // Markings & Identification
                 'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 6,
@@ -97,7 +97,7 @@ class UserSystemNodeSeeder extends Seeder
             ],
             [
                 'id' => 8,
-                'specification_domain_id' => 5, // Markings & Identification
+                'spc_node_id' => 3, // Markings & Identification
                 'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 6,

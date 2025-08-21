@@ -11,10 +11,11 @@ return new class extends Migration {
     public function up(): void
     {
 
-        Schema::create('specifications', function (Blueprint $table) {
+        Schema::create('yacht_specs', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Reference users table
+            $table->foreignId('yacht_id')->constrained()->onDelete('cascade'); // Reference yachts table
             $table->morphs('specificationable'); // Creates `specificationable_type' and`specification_id`
             $table->foreignId('status_id')->constrained('statuses')->onDelete('cascade');
             $table->unique(['user_id', 'specificationable_type', 'specificationable_id'], 'user_specification_unique'); // unique field so ONLY one combination of (for example) requirement and its clause CAN be created
@@ -28,6 +29,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('specifications');
+        Schema::dropIfExists('yacht_specs');
     }
 };

@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin\ReqGroups;
 
 use App\Models\ReqGroup;
 use Illuminate\Http\Request;
-use App\Services\Requirements\ReqGroupService;
+use App\Services\Requirements\SpcGroupService;
 
 class ReqGroupEdit
 {
