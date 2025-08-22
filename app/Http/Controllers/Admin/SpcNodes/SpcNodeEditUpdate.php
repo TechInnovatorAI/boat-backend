@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\ReqNodes;
+namespace App\Http\Controllers\Admin\SpcNodes;
 
 use App\Models\ReqGroup;
 use App\Models\ReqNode;
@@ -9,7 +9,7 @@ use App\Services\Requirements\SpecificationTreeService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class ReqNodeEditStore
+class SpcNodeEditUpdate
 {
     public function __invoke(SpecificationTreeService $svc, Request $request, ReqGroup $group, ReqNode $node)
     {

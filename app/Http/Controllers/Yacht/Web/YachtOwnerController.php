@@ -13,19 +13,6 @@ use Illuminate\Routing\Controller;
 
 class YachtOwnerController extends Controller
 {
-    public function index()
-    {
-        $userId = auth()->id();
-
-        // Find yachts belonging to the logged-in user
-        $yachts = Yacht::where('user_id', $userId)
-            ->orderBy('name', 'asc')
-            ->paginate(10);
-
-        return view('yacht.index', [
-            'yachts' => $yachts
-        ]);
-    }
 
     public function create()
     {
@@ -62,93 +49,9 @@ class YachtOwnerController extends Controller
         return redirect()->route('user.yacht.show', ['id' => $yacht->id]);
     }
 
-    public function show($id)
-    {
-        $languageId = 1; // English language
-        $userId = auth()->id();
-
-        $yacht = Yacht::with([
-            'catalogItem.catalogModel.catalogMake.company',
-            'yachtCrew', // calls crew list
-        ])->findOrFail($id);
-
-        $yachtData = [
-            'id' => $yacht->id,
-            'name' => $yacht->name,
-            'buildDate' => $yacht->build_date,
-            'make' => optional($yacht->catalogItem->catalogModel->catalogMake)->name,
-            'model' => optional($yacht->catalogItem->catalogModel)->name,
-            'itemName' => optional($yacht->catalogItem)->name,
-            'manufacturer' => optional($yacht->catalogItem->catalogModel->catalogMake->company)->name,
-            'country' => optional($yacht->country)->name,
-
-
-            // This has been replaced by the specifications section of the database
-            /*
-            'systems' => $yacht->yachtSystems->map(function ($system) {
-                return [
-                    'name' => optional($system->catalogSystem)->name,
-                    'items' => $system->yachtSystemItems->map(function ($systemItem) {
-                        return [
-                            'name' => optional($systemItem->catalogItem)->name,
-                            'model' => optional($systemItem->catalogItem->catalogModel)->name,
-                            'make' => optional($systemItem->catalogItem->catalogModel->catalogMake)->name,
-                        ];
-                    })->toArray(),
-                ];
-            })->toArray(),
-            */
-            'crewList' => $yacht->yachtCrew->map(function ($crewList) {
-                return [
-                    'id' => optional($crewList->user)->id,
-                    'name' => optional($crewList->user)->first_name,
-                ];
-            })->toArray(),
-        ];
-
-        $rootNodes = UserSystemNode::with(['children.children.children', 'item'])
-            ->where('yacht_id', $yacht->id)
-            ->whereNull('parent_id')
-            ->get();
-
-
-        $yachtObject = json_decode(json_encode($yachtData));
-
-        return view('yacht.show', [
-            'yacht' => $yachtObject,
-            'userId' => $userId,
-            'rootNodes' => $rootNodes,
-        ]);
-    }
-
     public function showSystem($id)
     {
-        $languageId = 1; // English language
-        $userId = auth()->id();
 
-        $yacht = Yacht::select(['id', 'name'])->findOrFail($id);
-
-        $yachtData = [
-            'id' => $yacht->id,
-            'name' => $yacht->name,
-        ];
-
-        $rootNodes = UserSystemNode::with([
-            'children.children.children',
-            'item',
-            'domain'
-        ])
-            ->where('yacht_id', $yacht->id)
-            ->whereNull('parent_id')
-            ->get();
-
-        $yachtObject = json_decode(json_encode($yachtData));
-
-        return view('yacht.system.show', [
-            'yacht' => $yachtObject,
-            'userId' => $userId,
-            'rootNodes' => $rootNodes,
-        ]);
     }
 
     public function showCrew($id)

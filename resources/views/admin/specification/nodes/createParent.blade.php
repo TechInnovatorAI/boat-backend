@@ -5,10 +5,10 @@
     <a href="{{ route('requirement.group.children', ['group' =>$group->id]) }}">{{ $group->name  }}</a>
     &#62;<p> node </p>
 
-    <h2 class="flex justify-center">Create New Requirement Node Parent</h2>
+    <h2 class="flex justify-center">Create New Specification Node Parent</h2>
 
     <section class="flex items-center justify-center">
-        <form class="w-full max-w-xl" action="{{ route('requirement.node.parent.store', ['group' => $group]) }}" method="POST">
+        <form class="w-full max-w-xl" action="{{ route('specification.node.parent.store', ['group' => $group]) }}" method="POST">
         @csrf
 
     <!-- Requirement Source Id -->

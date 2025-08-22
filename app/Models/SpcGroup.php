@@ -14,14 +14,14 @@ class SpcGroup extends Model
         'can_select'
     ];
 
-    public function items()
+/*    public function items()
     {
         return $this->hasMany(ReqItem::class, 'req_spec_group_id');
-    }
+    } */
 
     public function nodes()
     {
-        return $this->hasMany(ReqNode::class, 'req_group_id');
+        return $this->hasMany(SpcNode::class, 'spc_group_id');
     }
 
     public function children()

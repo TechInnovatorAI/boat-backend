@@ -13,7 +13,7 @@ return new class extends Migration {
         Schema::create('spc_groups', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('parent_id')->nullable()->constrained('req_groups')->onDelete('cascade');
+            $table->foreignId('parent_id')->nullable()->constrained('spc_groups')->onDelete('cascade');
             $table->string('type');
             $table->string('name');
             $table->string('description');

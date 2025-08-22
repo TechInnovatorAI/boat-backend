@@ -1,11 +1,11 @@
 <x-admin-layout>
-    <h2 class="flex items-center justify-center">Create New Requirement Source</h2>
+    <h2 class="flex items-center justify-center">Create Specification Grandchild</h2>
     <section class="flex items-center justify-center">
-        <form class="w-full max-w-xl" action="{{ route('specification.group.child.save', ['group' => $group, 'group2' => $group2]) }}" method="POST">
+        <form class="w-full max-w-xl" action="{{ route('specification.group.grandchild.save', ['group' => $group, 'group2' => $group2]) }}" method="POST">
             @csrf
 
             <!-- Requirement Source Id -->
-            <input type="hidden" name="parent_id" value="{{ $groupId }}">
+            <input type="hidden" name="parent_id" value="{{ $group2->id }}">
             <input type="hidden" name="type" value="{{ $groupType }}">
             <input type="hidden" name="can_select" value="1">
 

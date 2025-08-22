@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class SpcNode extends Model
 {
     protected $fillable = [
-        'soc_group_id',
+        'spc_group_id',
         'parent_id',
         'node',
         'sort_order',

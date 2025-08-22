@@ -109,6 +109,11 @@ class User extends Authenticatable
 
     public function yachts()
     {
+        return $this->hasMany(Yacht::class);
+    }
+
+    public function yachtMember()
+    {
         return $this->hasMany(YachtUser::class);
     }
 
