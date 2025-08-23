@@ -12,15 +12,13 @@ class SpcGroupGrandChildren
         // safety: ensure group2 is actually a child of group
         abort_if($group2->parent_id !== $group->id, 404);
 
-        $spcGroup = $group2;
-        $children = $spcGroup->children()->orderBy('sort_order')->get();;
+        $children = $group2->children()->orderBy('sort_order')->get();;
 
         return view('admin.specification.groups.grandchildren', [
-                'parent'   => $group,
-                'group' => $group,
-                'group2' => $group2,
-                'spcGroup' => $spcGroup,
-                'children' => $children,
+                'parent'    => $group,
+                'group'     => $group,
+                'group2'    => $group2,
+                'children'  => $children,
             ]
         );
     }

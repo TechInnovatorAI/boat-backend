@@ -1,13 +1,15 @@
 <x-admin-layout>
 
     <!-- Breadcrumb -->
-    <a href="{{ route('requirement.group.index') }}">Requirement Groups</a> &#62;
-    <a href="{{ route('requirement.group.children', ['group' =>$group->id]) }}">{{ $group->name  }}</a>
-    &#62;<p> node </p>
+    <a href="{{ route('specification.group.index') }}">Specification Groups</a>
+    <span> &#62; </span>
+    <a href="{{ route('specification.group.children', ['group' =>$group->id]) }}">{{ $group->name  }}</a>
+    <span> &#62; </span>
+    Create
 
-    <h2 class="flex justify-center">Create New Specification Node Parent</h2>
+    <h2 class="flex justify-left">Create New Specification Node Parent</h2>
 
-    <section class="flex items-center justify-center">
+    <section class="flex items-center justify-left">
         <form class="w-full max-w-xl" action="{{ route('specification.node.parent.store', ['group' => $group]) }}" method="POST">
         @csrf
 
@@ -73,6 +75,25 @@
                     after:transition-all peer-checked:after:translate-x-full">
                     </div>
                 </label>
+            </div>
+
+            <!-- select type -->
+            <div class="form-row">
+                <div class="form-label">
+                    <label for="regulation_structure_id">Language:</label>
+                </div>
+                <div class="flex-grow">
+                    <select type="integer" id="language_id" name="language_id"
+                            value="{{ old('language_id') }}" required>
+                        <option>Select a language</option>
+
+                        @foreach($languages as $language)
+                            <option value={{ "$language->id" }}>{{ $language->name }} ( {{ $language->short_name }})
+                            </option>
+                        @endforeach
+
+                    </select>
+                </div>
             </div>
 
 

@@ -7,12 +7,12 @@
     <!-- Breadcrumb -->
     <div class="py-1">
         <a href="{{ route('specification.group.index') }}">Specification Groups</a> &#62; <a href="{{ route('specification.group.children', $parent->id) }}">{{ $parent->name }}</a>
-            <span>&#62; {{ $spcGroup->name }}</span>
+            <span>&#62; {{ $group2->name }}</span>
     </div>
 
     <!-- Heading -->
     <div class="px-2 flex justify-between mt-3 h-8">
-        <h2>Requirement Group: {{ $spcGroup->name  }} </h2>
+        <h2>Requirement Group: {{ $group2->name  }} </h2>
         <a href="{{ route('specification.group.grandchild.create', ['group' => $group, 'group2' => $group2 ]) }}"
            class="btn-yt1">Create New Specification Sources</a>
     </div>

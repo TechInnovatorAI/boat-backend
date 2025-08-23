@@ -183,7 +183,7 @@ class SpcGroupSeeder extends Seeder
             ],
             [
                 'id' => 16,
-                'parent_id' => 13,
+                'parent_id' => 15,
                 'type' => 'Specification',
                 'name' => 'Radar(s)',
                 'description' => 'Checklists.',
@@ -194,7 +194,7 @@ class SpcGroupSeeder extends Seeder
             ],
             [
                 'id' => 17,
-                'parent_id' => null,
+                'parent_id' => 15,
                 'type' => 'Specification',
                 'name' => 'Radios + VHF',
                 'description' => 'Radios + VHF.',

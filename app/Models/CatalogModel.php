@@ -40,7 +40,7 @@ class CatalogModel extends Model
 
     public function catalogItem()
     {
-        return $this->hasOne(CatalogItem::class, 'model_id');
+        return $this->hasOne(SpcNodeType::class, 'model_id');
     }
 
     public function catalogMake()

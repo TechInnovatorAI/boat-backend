@@ -37,7 +37,7 @@ class Yacht extends Model
 
     public function catalogItem() //
     {
-        return $this->belongsTo(CatalogItem::class, 'item_id');
+        return $this->belongsTo(SpcNodeType::class, 'item_id');
     }
 
     public function country()
@@ -57,7 +57,7 @@ class Yacht extends Model
 
     public function specSystem()
     {
-        return $this->hasMany(UserSystemNode::class);
+        return $this->hasMany(YachtSystemNode::class);
     }
 
     public function documents()

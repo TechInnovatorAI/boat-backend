@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->foreignId('company_id')->nullable()->constrained('catalog_companies')->onDelete('set null');
             $table->foreignId('make_id')->constrained('catalog_makes')->onDelete('cascade');
             $table->string('name')->nullable(); // optional additional detail
-            $table->foreignId('catalog_type_id')->constrained('catalog_types')->onDelete('cascade'); // optional additional detail
+            $table->foreignId('spc_node_type_id')->constrained('spc_node_types')->onDelete('cascade'); // optional additional detail
             $table->boolean('is_custom')->default(false);
             $table->foreignId('created_by_user_id')->nullable()->constrained('users')->onDelete('set null');
 

@@ -2,7 +2,7 @@
     <h2 class="text-2xl font-semibold text-center my-6">Create New Yacht</h2>
 
     <section class="flex items-center justify-center">
-        <form class="w-full max-w-xl" action="{{ route('user.yacht.store') }}" method="POST">
+        <form class="w-full max-w-xl" action="{{ route('yacht.store', ['user' => auth()->id()]) }}" method="POST">
             @csrf
 
             <!-- Yacht Name -->

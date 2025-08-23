@@ -5,14 +5,14 @@ namespace App\Http\Controllers\Admin\ReqNodes;
 use App\Models\ReqGroup;
 use App\Models\ReqNode;
 use App\Models\ReqText;
-use App\Services\Requirements\SpcGroupService;
-use App\Services\Requirements\SpecificationTreeService;
+use App\Services\Requirements\ReqGroupService;
+use App\Services\Requirements\RequirementTreeService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class ReqNodeChildCreateStore
 {
-    public function __invoke(SpecificationTreeService $svc, Request $request, ReqGroup $group, ReqNode $node)
+    public function __invoke(RequirementTreeService $svc, Request $request, ReqGroup $group, ReqNode $node)
     {
         $data = $request->validate([
             // reqNode payload

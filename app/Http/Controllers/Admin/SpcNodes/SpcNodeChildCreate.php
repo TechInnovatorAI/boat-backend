@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Admin\SpcNodes;
 
-use App\Models\ReqGroup;
-use App\Models\ReqNode;
-use App\Services\Requirements\SpcGroupService;
-use App\Services\Requirements\SpecificationTreeService;
+
+use App\Models\SpcGroup;
+use App\Models\SpcNode;
+use App\Services\Specifications\SpcGroupService;
+use App\Services\Specifications\SpecificationTreeService;
 use Illuminate\Http\Request;
 
 class SpcNodeChildCreate
 {
-    public function __invoke(ReqGroup $group, ReqNode $node)
+    public function __invoke(SpcGroup $group, SpcNode $node)
     {
         $languageId = 1;
 
@@ -20,7 +21,7 @@ class SpcNodeChildCreate
 
         $nextSort = ($node->children()->max('sort_order') ?? 0) + 1;
 
-        return view('admin.requirement.nodes.createChild', compact('group', 'node'), [
+        return view('admin.specification.nodes.createChild', compact('group', 'node'), [
             'group'      => $group,
             'node'       => $node,
             'siblings' => $siblings,

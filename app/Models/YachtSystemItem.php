@@ -21,7 +21,7 @@ class YachtSystemItem extends Model
 
     public function catalogItem()
     {
-        return $this->belongsTo(CatalogItem::class, 'item_id');
+        return $this->belongsTo(SpcNodeType::class, 'item_id');
     }
 
 }

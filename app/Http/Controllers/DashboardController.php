@@ -32,7 +32,6 @@ class DashboardController extends Controller
     public function index(Request $req)
     {
 
-
         $user['user_count'] = User::count();
         $user['result_count'] = Result::count();
         $user['result_master_assay_count'] = ResultMasterAssay::count();

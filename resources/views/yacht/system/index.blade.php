@@ -3,11 +3,11 @@
 
         <!-- Breadcrumb -->
         <nav class="text-gray-500 mb-4 space-x-1">
-            <a href="/user/dashboard" class="hover:underline">Home</a>
+            <a href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}" class="hover:underline">Home</a>
             <span>&gt;</span>
-            <a href="/user/yacht" class="hover:underline">My Yachts</a>
+            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">My Yachts</a>
             <span>&gt;</span>
-            <a href="/user/yacht/{{ $yacht->id }}" class="hover:underline">{{ $yacht->name }}</a>
+            <a href="{{ route('yacht.show', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}" class="hover:underline">{{ $yacht->name }}</a>
             <span>&gt;</span>
             <span class="text-gray-700">Systems</span>
         </nav>
@@ -29,8 +29,16 @@
 
         <hr class="mb-6">
 
+        @if ($emptyState)
+            <div class="rounded border p-4 text-gray-700 bg-gray-50">
+                No systems set up for this yacht yet.
+                <a href="{{ route('yacht.system.select.group', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="ml-2 text-blue-600 underline">Create the first system</a>
+            </div>
+        @else
         <!-- Specification - Yacht Systems -->
         @include('yacht.partials.user-system-node', ['nodes' => $rootNodes])
+        @endif
     </div>
 
 </x-user-layout>

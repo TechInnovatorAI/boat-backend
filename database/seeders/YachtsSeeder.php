@@ -22,7 +22,7 @@ class YachtsSeeder extends Seeder
                 'user_id' => 3,
                 'name' => 'Llanreath',
                 'item_id' => 4,
-                'type_id' => 1,
+                'spc_node_type_id' => 1,
                 'build_date' => \Carbon\Carbon::create('2025', '05', '11'),
                 'country_id' => 235,
             ],

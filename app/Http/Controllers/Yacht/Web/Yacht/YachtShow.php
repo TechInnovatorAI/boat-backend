@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Yacht\Web\Yacht;
 
 use App\Models\User;
-use App\Models\UserSystemNode;
+use App\Models\YachtSystemNode;
 use App\Models\Yacht;
 
 class YachtShow
@@ -35,7 +35,7 @@ class YachtShow
             })->toArray(),
         ];
 
-        $rootNodes = UserSystemNode::with(['children.children.children', 'item'])
+        $rootNodes = YachtSystemNode::with(['children.children.children', 'item'])
             ->where('yacht_id', $yacht->id)
             ->whereNull('parent_id')
             ->get();

@@ -3,9 +3,9 @@
 
         <!-- Breadcrumb -->
         <nav class="text-gray-500 mb-4 space-x-1">
-            <a href="/user/dashboard" class="hover:underline">Home</a>
+            <a href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}" class="hover:underline">Home</a>
             <span>&gt;</span>
-            <a href="/user/yacht" class="hover:underline">My Yachts</a>
+            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">My Yachts</a>
             <span>&gt;</span>
             <span class="text-gray-700">{{ $yacht->name }}</span>
         </nav>
@@ -31,10 +31,9 @@
                 <a href="{{ route('yacht.system.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems1</a>
 
-                <a href="{{ route('yacht.system.index', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems2</a>
 
-                <a href="{{ route('user.fleet.index', $userId = auth()->id()) }}"
+
+                <a href="{{ route('fleet.index', $userId = auth()->id()) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems</a>
                 <a href="{{ url('user/yacht/' . $yacht->id .'/system/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Crew</a>

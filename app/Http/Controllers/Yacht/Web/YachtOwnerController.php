@@ -6,49 +6,13 @@ use App\Models\CatalogCompany;
 use App\Models\CatalogMake;
 use App\Models\CatalogModel;
 use App\Models\Country;
-use App\Models\UserSystemNode;
+use App\Models\YachtSystemNode;
 use App\Models\Yacht;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class YachtOwnerController extends Controller
 {
-
-    public function create()
-    {
-        $companies = CatalogCompany::select('id', 'name')->get();
-        $countries = Country::select('id', 'name')->get();
-
-        $yachtMakes = CatalogMake::select('id', 'name')
-            ->with(['models' => function ($query) {
-                $query->select('id', 'make_id', 'name');
-            }])->get();
-
-        return view('yacht.create', compact(
-            'companies',
-            'countries',
-            'yachtMakes'
-        ));
-    }
-
-    public function store(Request $request)
-    {
-        $userId = auth()->id();
-
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'build_date' => 'required|date',
-            'country_id' => 'required|integer|exists:countries,id',
-            'catalog_model_id' => 'required|integer|exists:catalog_models,id',
-        ]);
-
-        $validated['user_id'] = $userId;
-
-        $yacht = Yacht::create($validated);
-
-        return redirect()->route('user.yacht.show', ['id' => $yacht->id]);
-    }
-
     public function showSystem($id)
     {
 

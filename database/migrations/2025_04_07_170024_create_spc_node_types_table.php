@@ -10,7 +10,7 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('catalog_types', function (Blueprint $table) {
+        Schema::create('spc_node_types', function (Blueprint $table) {
             $table->id();
 
             $table->string('name')->nullable(); // optional additional detail
@@ -25,6 +25,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('catalog_types');
+        Schema::dropIfExists('spc_node_types');
     }
 };

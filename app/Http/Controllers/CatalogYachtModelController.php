@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\CatalogItem;
+use App\Models\SpcNodeType;
 use App\Models\CatalogModel;
 use App\Models\CatalogType;
 use Illuminate\Http\Request;
@@ -16,7 +16,7 @@ class CatalogYachtModelController extends Controller
     {
 
         // Find all yacht models
-        $yachtModelsAll = CatalogItem::with([
+        $yachtModelsAll = SpcNodeType::with([
             'catalogType',
             'catalogModel',
             'catalogMake.company'

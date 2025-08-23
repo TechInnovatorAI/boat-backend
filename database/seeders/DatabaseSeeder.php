@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\CatalogItem;
+use App\Models\SpcNodeType;
 use App\Models\CatalogLang;
 use App\Models\ReqItem;
 use App\Models\YachtSystemItem;
@@ -44,6 +44,12 @@ class DatabaseSeeder extends Seeder
             LanguageTextTableSeeder::class,
             CatalogLangSeeder::class,
             CatalogUomSeeder::class,
+            // Catalog Master Data
+            SpcNodeTypeSeeder::class,
+            CatalogMakeSeeder::class,
+            CatalogModelSeeder::class,
+            CatalogSystemTableSeeder::class,
+            CatalogItemSeeder::class,
             // Requirements
             ReqGroupSeeder::class,
             ReqNodeSeeder::class,
@@ -69,12 +75,7 @@ class DatabaseSeeder extends Seeder
             ModelHasTeamsSeeder::class,
             ModelHasPermissions::class,
 
-            // Catalog Master Data
-            CatalogTypeTableSeeder::class,
-            CatalogMakeSeeder::class,
-            CatalogModelSeeder::class,
-            CatalogSystemTableSeeder::class,
-            CatalogItemSeeder::class,
+
 
             // --- PRODUCT TEMPLATES ---
             MasterProductTableSeeder::class,
@@ -90,7 +91,7 @@ class DatabaseSeeder extends Seeder
             YachtTripsSeeder::class,
 
             // --- User Specification Data ---
-            UserSystemNodeSeeder::class,
+            YachtSystemNodeSeeder::class,
         ]);
 
 //		$this->call(ResultTableSeeder::class);

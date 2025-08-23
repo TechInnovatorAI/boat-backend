@@ -17,10 +17,11 @@ class SpecificationTreeService
 
     public function treeForGroup(int $spcGroupId, int $languageId = 1): array
     {
-        $rootNodes = SpcNode::select('id','node','parent_id','spc_group_id','sort_order', 'can_link')
+        $rootNodes = SpcNode::select('id','node','parent_id','spc_group_id','sort_order', 'can_link','catalog_item_id')
             ->whereNull('parent_id')
             ->where('spc_group_id', $spcGroupId)
             ->with([
+                'item',
                 'texts' => fn($q) => $q->where('language_id', $languageId),
                 'children.texts' => fn($q) => $q->where('language_id', $languageId),
                 'children.children.texts' => fn($q) => $q->where('language_id', $languageId),
@@ -78,15 +79,23 @@ class SpecificationTreeService
 
         $visibleChildren = $node->children
             ->sortBy('sort_order')
-            ->reject(fn($c) => $this->isRequirementNode($c)) // hide requirement children
+            ->reject(fn($c) => $this->isSpecificationNode($c)) // hide requirement children
             ->values();
 
+
         return [
-            'id'                      => $node->id,
-            'node'                    => $node->node,
-            'has_requirements_child'  => $hasSpcChild,
-            'texts' => $node->texts->map(fn($text) => [
-                'id' => $text->id, 'identifier' => $text->identifier, 'text' => $text->text, 'language' => $text->language_id,
+            'id'        => $node->id,
+            'node'      => $node->node,
+            'has_child' => $hasSpcChild,
+            'item'      => $node->item ? [
+                'id'    => $node->item->id,
+                'name'  => $node->item->name,
+            ] : null,
+            'texts'     => $node->texts->map(fn($text) => [
+                'id'         => $text->id,
+                'identifier' => $text->identifier,
+                'text'       => $text->text,
+                'language'   => $text->language_id,
             ])->values()->all(),
             'children' => $visibleChildren->map(fn(SpcNode $child) => $this->buildNode($child))->all(),
         ];

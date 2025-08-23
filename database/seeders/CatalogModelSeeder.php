@@ -22,7 +22,7 @@ class CatalogModelSeeder extends Seeder
                 'id' => '1',
                 'company_id' => '6', // Bering
                 'make_id' => 1, // Bering
-                'catalog_type_id' => 1, // Yacht
+                'spc_node_type_id' => 1, // Yacht
                 'name' => '65',
             ],
 
@@ -30,7 +30,7 @@ class CatalogModelSeeder extends Seeder
                 'id' => '2',
                 'company_id' => '6', // Bering
                 'make_id' => 2, // Bering
-                'catalog_type_id' => 1, // Yacht
+                'spc_node_type_id' => 1, // Yacht
                 'name' => '72',
             ],
 
@@ -38,7 +38,7 @@ class CatalogModelSeeder extends Seeder
                 'id' => '3',
                 'company_id' => '7', // Gardner
                 'make_id' => 1, // Gardner
-                'catalog_type_id' => 2, // Engine
+                'spc_node_type_id' => 2, // Engine
                 'name' => '8L3B',
             ],
 
@@ -46,7 +46,7 @@ class CatalogModelSeeder extends Seeder
                 'id' => '4',
                 'company_id' => '1', // Custom
                 'make_id' => 3, // Custom
-                'catalog_type_id' => 1, // Yacht (CAN BE REMOVED FROM this table??)
+                'spc_node_type_id' => 1, // Yacht (CAN BE REMOVED FROM this table??)
                 'name' => 'Custom Yacht',
             ],
         ];

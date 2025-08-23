@@ -3,11 +3,11 @@
 namespace Database\Seeders;
 
 
-use App\Models\UserSystemNode;
+use App\Models\YachtSystemNode;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class UserSystemNodeSeeder extends Seeder
+class YachtSystemNodeSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -17,11 +17,10 @@ class UserSystemNodeSeeder extends Seeder
     public function run(): void
     {
 
-        $userSystemNodes = [
+        $yachtSystemNodes = [
             [
                 'id' => 1,
                 'spc_node_id' => 1,
-                'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => null,
                 'catalog_item_id' => 1,
@@ -32,7 +31,6 @@ class UserSystemNodeSeeder extends Seeder
             [
                 'id' => 2,
                 'spc_node_id' => 1,
-                'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 1,
                 'catalog_item_id' => null,
@@ -43,7 +41,6 @@ class UserSystemNodeSeeder extends Seeder
             [
                 'id' => 3,
                 'spc_node_id' => 1,
-                'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 2,
                 'catalog_item_id' => 6,
@@ -54,7 +51,6 @@ class UserSystemNodeSeeder extends Seeder
             [
                 'id' => 4,
                 'spc_node_id' => 1,
-                'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 2,
                 'catalog_item_id' => 7,
@@ -65,7 +61,6 @@ class UserSystemNodeSeeder extends Seeder
             [
                 'id' => 5,
                 'spc_node_id' => 1,
-                'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 2,
                 'catalog_item_id' => 8,
@@ -76,7 +71,6 @@ class UserSystemNodeSeeder extends Seeder
             [
                 'id' => 6,
                 'spc_node_id' => 2, // Markings & Identification
-                'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => null,
                 'catalog_item_id' => null,
@@ -87,7 +81,6 @@ class UserSystemNodeSeeder extends Seeder
             [
                 'id' => 7,
                 'spc_node_id' => 2, // Markings & Identification
-                'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 6,
                 'catalog_item_id' => null,
@@ -98,7 +91,6 @@ class UserSystemNodeSeeder extends Seeder
             [
                 'id' => 8,
                 'spc_node_id' => 3, // Markings & Identification
-                'user_id' => 1,
                 'yacht_id' => 1,
                 'parent_id' => 6,
                 'catalog_item_id' => null,
@@ -108,8 +100,8 @@ class UserSystemNodeSeeder extends Seeder
             ],
         ];
 
-        foreach ($userSystemNodes as $node) {
-            UserSystemNode::create($node);
+        foreach ($yachtSystemNodes as $node) {
+            YachtSystemNode::create($node);
 
         }
     }

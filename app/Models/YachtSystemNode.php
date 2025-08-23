@@ -10,12 +10,11 @@ use Illuminate\Database\Eloquent\Model;
  * Defines relationships between various models, including user, yacht, catalog item, and others,
  * while supporting parent/child and sibling associations.
  */
-class UserSystemNode extends Model
+class YachtSystemNode extends Model
 {
     protected $fillable = [
-        'user_id',
         'yacht_id',
-        'specification_domain_id',
+        'spc_node_id',
         'parent_id',
         'catalog_item_id',
         'node',
@@ -23,12 +22,7 @@ class UserSystemNode extends Model
 
     public function item()
     {
-        return $this->belongsTo(CatalogItem::class, 'catalog_item_id', 'id');
-    }
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(SpcNodeType::class, 'catalog_item_id', 'id');
     }
 
     public function yacht()
@@ -36,17 +30,11 @@ class UserSystemNode extends Model
         return $this->belongsTo(Yacht::class);
     }
 
-    public function category()
+    public function specification()
     {
-        return $this->belongsTo(SpecificationCategory::class, 'specification_category_id', 'id');
+        return $this->belongsTo(SpcNode::class, 'specification_category_id', 'id');
     }
 
-    public function domain()
-    {
-        return $this->belongsTo(SpecificationDomain::class, 'specification_domain_id', 'id');
-    }
-
-    // create parent / child relationships in table
     public function children()
     {
         return $this->hasMany(self::class, 'parent_id');
@@ -62,5 +50,4 @@ class UserSystemNode extends Model
         return $this->hasMany(self::class, 'parent_id')
             ->where('id', '!=', $this->id);
     }
-
 }

@@ -30,7 +30,7 @@
                 <div class="block p-2 rounded-md border border-gray-300 shadow-md">
                     <div class="text-gray-800">Fleet</div>
                     <ul class="nav nav-second-level">
-                        <a href="{{ route('user.fleet.index', $userId = auth()->id()) }}" class="">&#8226; Fleet</a>
+                        <a href="{{ route('fleet.index', $userId = auth()->id()) }}" class="">&#8226; Fleet</a>
                     </ul>
                 </div>
 

@@ -6,7 +6,7 @@ use App\Models\CatalogCompany;
 use App\Models\CatalogMake;
 use App\Models\CatalogModel;
 use App\Models\Country;
-use App\Models\UserSystemNode;
+use App\Models\YachtSystemNode;
 use App\Models\Yacht;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -108,7 +108,7 @@ class YachtDocumentController extends Controller
             })->toArray(),
         ];
 
-        $rootNodes = UserSystemNode::with(['children.children.children', 'item'])
+        $rootNodes = YachtSystemNode::with(['children.children.children', 'item'])
             ->where('yacht_id', $yacht->id)
             ->whereNull('parent_id')
             ->get();
@@ -135,7 +135,7 @@ class YachtDocumentController extends Controller
             'name' => $yacht->name,
         ];
 
-        $rootNodes = UserSystemNode::with([
+        $rootNodes = YachtSystemNode::with([
             'children.children.children',
             'item',
             'domain'

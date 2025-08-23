@@ -1,6 +1,8 @@
 <div class="flex items-center gap-10 py-2 pl-5 pr-5 bg-gray-800">
     <div class="flex-1 flex-row ">
-        <a class="text-white" href="{{ route('dashboard') }}">Admin Dashboard</a>
+        <a class="text-white" href="{{ route('admin.dashboard', ['user' => auth()->id()]) }}">Admin Dashboard</a>
+        <p class=" text-white text-sm"></p>
+        <a class="text-white" href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}">User Dashboard</a>
         <div class="flex flex-row gap-1">
             <p class="text-white text-sm" id=" appName">{{ config('app.app_environment')}}</p>
             <p class=" text-white text-sm">|</p>

@@ -39,8 +39,14 @@ class SpcNode extends Model
         return $this->hasMany(SpcText::class, 'spc_node_id');
     }
 
-  /*  public function specifications()
+    public function item()
     {
-        return $this->morphMany(UserRequirement::class, 'App/Regulation', 'requirementable');
-    } */
+        return $this->belongsTo(CatalogItem::class, 'catalog_item_id', 'id');
+    }
+
+
+    /*  public function specifications()
+      {
+          return $this->morphMany(UserRequirement::class, 'App/Regulation', 'requirementable');
+      } */
 }

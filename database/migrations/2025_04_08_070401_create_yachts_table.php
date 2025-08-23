@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('name', 255)->nullable(); // user defined boat name
             $table->foreignId('item_id')->nullable()->constrained('catalog_items')->onDelete('set null');
-            $table->foreignId('type_id')->nullable()->constrained('catalog_types')->onDelete('set null');
+            $table->foreignId('spc_node_type_id')->nullable()->constrained('spc_node_types')->onDelete('set null');
             $table->date('build_date')->nullable();
             $table->foreignId('country_id')->nullable()->constrained('countries')->onDelete('set null');
             $table->boolean('is_recruiting')->default(false);

@@ -90,12 +90,12 @@ class LoginController extends Controller
 
             // redirect User depending if an admin user or customer
             if ($user->currentTeam && $user->currentTeam->name === 'Administration') {
-                return redirect('/dashboard');
+                return redirect()->route('admin.dashboard', ['user' => auth()->id()]);
             }
 
-            return redirect('/user/dashboard');
+            // return redirect('/user/dashboard');
 
-            return redirect()->route('dashboard');
+            return redirect()->route('user.dashboard.index', ['user' => auth()->id()]);
         }
 
         throw ValidationException::withMessages([
