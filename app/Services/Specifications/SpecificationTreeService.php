@@ -17,10 +17,11 @@ class SpecificationTreeService
 
     public function treeForGroup(int $spcGroupId, int $languageId = 1): array
     {
-        $rootNodes = SpcNode::select('id','node','parent_id','spc_group_id','sort_order', 'can_link','catalog_item_id')
+        $rootNodes = SpcNode::select('id','name','parent_id','spc_group_id','sort_order', 'can_link','catalog_item_id')
             ->whereNull('parent_id')
             ->where('spc_group_id', $spcGroupId)
             ->with([
+                'type',
                 'item',
                 'texts' => fn($q) => $q->where('language_id', $languageId),
                 'children.texts' => fn($q) => $q->where('language_id', $languageId),
@@ -35,7 +36,7 @@ class SpecificationTreeService
         return $rootNodes->map(fn (SpcNode $n) => $this->buildNode($n))->all();
     }
 
-    public function clauseWithChildSpecifications(int $nodeId, int $languageId = 1): array
+    /* public function clauseWithChildSpecifications(int $nodeId, int $languageId = 1): array
     {
 
         $node = ReqNode::with([
@@ -70,7 +71,7 @@ class SpecificationTreeService
             ])->values()->all(),
         ];
     }
-
+*/
     /* ===================== Helpers (internal) ===================== */
 
     protected function buildNode(SpcNode $node): array
@@ -85,12 +86,17 @@ class SpecificationTreeService
 
         return [
             'id'        => $node->id,
-            'node'      => $node->node,
+            'name'      => $node->name,
             'has_child' => $hasSpcChild,
             'item'      => $node->item ? [
                 'id'    => $node->item->id,
                 'name'  => $node->item->name,
             ] : null,
+            'type'      => $node->type ? [
+                'id'    => $node->type->id,
+                'name'  => $node->type->name,
+            ] : null,
+
             'texts'     => $node->texts->map(fn($text) => [
                 'id'         => $text->id,
                 'identifier' => $text->identifier,

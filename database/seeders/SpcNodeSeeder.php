@@ -17,7 +17,7 @@ class SpcNodeSeeder extends Seeder
                 'spc_group_id' => 4,
                 'parent_id' => null,
                 'spc_node_type_id' => 3,
-                'node' => 'Gardner 8L3B',
+                'name' => 'Gardner 8L3B',
                 'catalog_item_id' => 1,
                 'sort_order' => 0
             ],
@@ -26,7 +26,7 @@ class SpcNodeSeeder extends Seeder
                 'spc_group_id' => 4,
                 'parent_id' => 1,
                 'spc_node_type_id' => 3,
-                'node' => 'Engine Controls',
+                'name' => 'Engine Controls',
                 'catalog_item_id' => 2,
                 'sort_order' => 1
             ],
@@ -35,7 +35,7 @@ class SpcNodeSeeder extends Seeder
                 'spc_group_id' => 4,
                 'parent_id' => 2,
                 'spc_node_type_id' => 3,
-                'node' => 'Accelerator Control Lever',
+                'name' => 'Accelerator Control Lever',
                 'catalog_item_id' => 2,
                 'sort_order' => 1
             ],
@@ -44,7 +44,7 @@ class SpcNodeSeeder extends Seeder
                 'spc_group_id' => 4,
                 'parent_id' => 1,
                 'spc_node_type_id' => 5,
-                'node' => 'Air Induction System',
+                'name' => 'Air Induction System',
                 'catalog_item_id' => 3,
                 'sort_order' => 2
             ],
@@ -53,7 +53,7 @@ class SpcNodeSeeder extends Seeder
                 'spc_group_id' => 4,
                 'parent_id' => 1,
                 'spc_node_type_id' => 2,
-                'node' => 'Core Engine Assembly',
+                'name' => 'Core Engine Assembly',
                 'catalog_item_id' => 4,
                 'sort_order' => 3
             ],
@@ -62,7 +62,7 @@ class SpcNodeSeeder extends Seeder
                 'spc_group_id' => 4,
                 'parent_id' => 1,
                 'spc_node_type_id' => 2,
-                'node' => 'Exhaust System',
+                'name' => 'Exhaust System',
                 'catalog_item_id' => 4,
                 'sort_order' => 4
             ],

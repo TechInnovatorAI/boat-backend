@@ -1,19 +1,26 @@
-<li class="ml-4">
+<li class="">
     @foreach ($node['texts'] as $text)
         <!-- Node>Identifier & Name -->
-        <div class="ml-4">
-            <strong>{{ $text['identifier'] }} > {{ $node['node'] }} change spc_nodes field name 'node' to 'name'</strong>
+        <div class="">
+            <strong>Identifier: {{ $text['identifier'] }} > Name: {{ $node['name'] }}</strong>
         </div>
         <!-- Node>Text + Item -->
-        <div class="ml-4">
-            {{ $text['text'] }}
+        <div class="">
+            Text: {{ $text['text'] }},
             @if(!empty($node['item']))
-                , {{ $node['item']['name'] }}
+                Item: {{ $node['item']['name'] }},
             @endif
+            <!-- type  -->
+            @if(!empty($node['type']))
+                Type: {{ $node['type']['name'] }}
+            @endif
+
             <!-- Node>Can_link -->
+            <div class="">
             <span class="text-sm text-gray-500">
             Can link: {{ !empty($node['can_link']) ? 'Yes' : 'No' }}
             </span>
+            </div>
         <!-- Buttons -->
         <div class="ml-auto space-x-2">
             <!-- Button>Edit -->

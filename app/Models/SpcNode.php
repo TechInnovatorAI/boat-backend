@@ -9,7 +9,9 @@ class SpcNode extends Model
 {
     protected $fillable = [
         'spc_group_id',
+        'spc_node_type_id',
         'parent_id',
+        'catalog_item_id',
         'node',
         'sort_order',
         'can_link',
@@ -44,6 +46,10 @@ class SpcNode extends Model
         return $this->belongsTo(CatalogItem::class, 'catalog_item_id', 'id');
     }
 
+    public function type()
+    {
+        return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id', 'id');
+    }
 
     /*  public function specifications()
       {

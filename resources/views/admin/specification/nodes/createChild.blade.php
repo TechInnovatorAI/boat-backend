@@ -26,13 +26,52 @@
             <!-- Node -->
             <div class="mb-4">
                 <label class="block font-semibold">Node Name</label>
-                <input type="text" name="node" class="w-full border rounded px-3 py-2" required>
+                <input
+                        type="text"
+                        name="node"
+                        class="w-full border rounded px-3 py-2"
+                        value="{{ old('node') }}"
+                        required>
             </div>
 
-            <!-- Identifier -->
+            <!-- Node Type -->
+            <div class="mb-4">
+
+            <label class="block font-semibold">Type</label>
+            <select name="spc_node_type_id" class="w-full border rounded px-3 py-2">
+                @foreach ($nodeTypes as $nodeType)
+                    <option value="{{ $nodeType->id }}">
+                        {{ $nodeType->name }} (id {{ $nodeType->id }})
+                    </option>
+                @endforeach
+            </select>
+            </div>
+
+            <!-- Catalog Item -->
+            <div class="mb-4">
+
+                <label class="block font-semibold">Catalog Item</label>
+                <select name="catalog_item_id" class="w-full border rounded px-3 py-2">
+                    @foreach ($catalogItems as $item)
+                        <option value="{{ $item->id }}">
+                            {{ $item->name }} (id {{ $item->id }})
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+
+
+    <!-- Identifier -->
             <div class="mb-4">
                 <label class="block font-semibold">Identifier</label>
-                <input type="text" id="identifier" name="identifier" class="w-full border rounded px-3 py-2" required>
+                <input
+                        type="text"
+                        id="identifier"
+                        name="identifier"
+                        class="w-full border rounded px-3 py-2"
+                        value="{{ old('identifier') }}"
+                        required>
             </div>
 
             <!-- can_link -->
@@ -88,7 +127,12 @@
             <!-- Text -->
             <div class="mb-4">
                 <label class="block font-semibold">Text (Language ID: {{ $languageId }})</label>
-                <textarea name="text" rows="4" class="w-full border rounded px-3 py-2" required></textarea>
+                <textarea
+                        name="text"
+                        rows="4"
+                        class="w-full border rounded px-3 py-2"
+                        value="{{ old('text') }}"
+                        required></textarea>
             </div>
 
             <div class="flex justify-end">

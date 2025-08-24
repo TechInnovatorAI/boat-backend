@@ -32,6 +32,12 @@ class SpcNodeType extends Model
         return $this->belongsTo(CatalogSystem::class, 'system_id');
     }
 
+    public function spcNode()
+    {
+        return $this->belongsTo(SpcNode::class);
+    }
+
+
     public function userSystemNode()
     {
         return $this->hasMany(YachtSystemNode::class);

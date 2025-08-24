@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->foreignId('parent_id')->nullable()->constrained('spc_nodes')->onDelete('cascade');
             $table->foreignId('spc_node_type_id')->constrained('spc_node_types')->onDelete('cascade');
             $table->foreignId('catalog_item_id')->constrained('catalog_items')->onDelete('cascade');
-            $table->text('node');
+            $table->text('name');
             $table->integer('sort_order')->default(0);
             $table->boolean('can_link')->default(false);
 

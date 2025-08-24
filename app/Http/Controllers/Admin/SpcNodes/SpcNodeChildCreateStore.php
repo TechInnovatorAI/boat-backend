@@ -19,6 +19,7 @@ class SpcNodeChildCreateStore
             'spc_group_id' => 'required|exists:spc_groups,id',
             'spc_node_type_id' => 'required|exists:spc_node_types,id',
             'parent_id' => 'required|exists:spc_nodes,id',
+            'catalog_item_id' => 'required|exists:catalog_items,id',
             'sort_order' => 'required|integer|min:1',
             'node' => 'required|string|max:255',
             'can_link' => 'required|boolean',
@@ -33,7 +34,9 @@ class SpcNodeChildCreateStore
         DB::transaction(function () use ($group, $data) {
             $node = SpcNode::create([
                 'spc_group_id' => $data['spc_group_id'],
+                'spc_node_type_id' => $data['spc_node_type_id'],
                 'parent_id' => $data['parent_id'],
+                'catalog_item_id' => $data['catalog_item_id'],
                 'node' => $data['node'],
                 'sort_order' => $data['sort_order'],
                 'can_link' => $data['can_link'],
