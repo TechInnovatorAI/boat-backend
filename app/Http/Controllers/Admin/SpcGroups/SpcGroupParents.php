@@ -6,7 +6,7 @@ use App\Models\SpecificationCategory;
 use App\Services\Specifications\SpcGroupService;
 use Illuminate\Http\Request;
 
-class SpcGroupIndex
+class SpcGroupParents
 {
     public function __invoke(Request $request, SpcGroupService $service)
     {

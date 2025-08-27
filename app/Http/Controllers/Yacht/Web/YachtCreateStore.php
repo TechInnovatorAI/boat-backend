@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Yacht\Web\Yacht;
+namespace App\Http\Controllers\Yacht\Web;
 
 use App\Models\User;
 use App\Models\Yacht;

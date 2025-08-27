@@ -17,14 +17,22 @@ class SpecificationTreeService
 
     public function treeForGroup(int $spcGroupId, int $languageId = 1): array
     {
-        $rootNodes = SpcNode::select('id','name','parent_id','spc_group_id','sort_order', 'can_link','catalog_item_id')
+        $rootNodes = SpcNode::select('id','parent_id','spc_group_id','sort_order', 'can_link','catalog_item_id')
             ->whereNull('parent_id')
             ->where('spc_group_id', $spcGroupId)
             ->with([
-                'type',
-                'item',
-                'texts' => fn($q) => $q->where('language_id', $languageId),
-                'children.texts' => fn($q) => $q->where('language_id', $languageId),
+                // level 0
+                'item:id,name,spc_node_type_id',
+                'item.type:id,name,description',
+                'texts' => fn($q) => $q->where('language_id', $languageId)
+                                    ->select('id','spc_node_id','identifier','text','language_id'),
+                // level 1
+                'children:id,parent_id,spc_group_id,sort_order,can_link,catalog_item_id',
+                'children.item:id,name,spc_node_type_id',
+                'children.item.type:id,name,description',
+                'children.texts' => fn($q) => $q->where('language_id', $languageId)
+                                                ->select('id','spc_node_id','identifier','text','language_id'),
+                // level 2
                 'children.children.texts' => fn($q) => $q->where('language_id', $languageId),
                 'children.children.children.texts' => fn($q) => $q->where('language_id', $languageId),
                 'children.children.children.children.texts' => fn($q) => $q->where('language_id', $languageId),
@@ -36,42 +44,6 @@ class SpecificationTreeService
         return $rootNodes->map(fn (SpcNode $n) => $this->buildNode($n))->all();
     }
 
-    /* public function clauseWithChildSpecifications(int $nodeId, int $languageId = 1): array
-    {
-
-        $node = ReqNode::with([
-            'texts'          => fn($q) => $q->where('language_id', $languageId),
-            'children'       => fn($q) => $q->whereHas('texts', fn($t) => $t->whereIn('identifier', $this->blocked))
-                ->orderBy('sort_order'),
-            'children.texts' => fn($q) => $q->where('language_id', $languageId),
-        ])->findOrFail($nodeId);
-
-        return [
-            'id'    => $node->id,
-            'node'  => $node->node,
-            'can_link' => $node->can_link,
-            'texts' => $node->texts->map(fn($t) => [
-                'id'        => $t->id,
-                'identifier' => $t->identifier,
-                'text'      => $t->text,
-                'language'  => $t->language_id,
-            ])->values()->all(),
-
-            // children of the nodes in this controller are the requirement checklist
-            'children' => $node->children->map(fn(ReqNode $child) => [
-                'id'    => $child->id,
-                'node'  => $child->node,
-                'can_link' => $child->can_link,
-                'texts' => $child->texts->map(fn($t) => [
-                    'id'            => $t->id,
-                    'identifier'    => $t->identifier,
-                    'text'          => $t->text,
-                    'language'      => $t->language_id,
-                ])->values()->all(),
-            ])->values()->all(),
-        ];
-    }
-*/
     /* ===================== Helpers (internal) ===================== */
 
     protected function buildNode(SpcNode $node): array
@@ -83,18 +55,18 @@ class SpecificationTreeService
             ->reject(fn($c) => $this->isSpecificationNode($c)) // hide requirement children
             ->values();
 
-
         return [
             'id'        => $node->id,
-            'name'      => $node->name,
             'has_child' => $hasSpcChild,
+
             'item'      => $node->item ? [
                 'id'    => $node->item->id,
                 'name'  => $node->item->name,
-            ] : null,
-            'type'      => $node->type ? [
-                'id'    => $node->type->id,
-                'name'  => $node->type->name,
+                'type'  => $node->item->type ? [
+                    'id'          => $node->item->type->id,
+                    'name'        => $node->item->type->name,
+                    'description' => $node->item->type->description,
+                ] : null,
             ] : null,
 
             'texts'     => $node->texts->map(fn($text) => [

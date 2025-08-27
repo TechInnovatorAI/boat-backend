@@ -1,5 +1,13 @@
 <x-user-layout>
-    <div class="py-10 px-6 max-w-6xl mx-auto bg-white rounded-2xl shadow-xl">
+    <div class="py-6 px-8 max-w-8xl mx-auto bg-white ">
+
+        <!-- Breadcrumb -->
+        <nav class="text-gray-500 mb-4 space-x-1">
+            <a href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}" class="hover:underline">Home</a>
+            <span>&gt;</span>
+            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">My Yachts</a>
+
+        </nav>
 
         <!-- Page Title + Actions -->
         <section class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">

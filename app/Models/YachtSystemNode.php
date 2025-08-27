@@ -17,6 +17,11 @@ class YachtSystemNode extends Model
         'spc_node_id',
         'parent_id',
         'catalog_item_id',
+        'source_spc_node_id',
+        'origin',
+        'linkage',
+        'source_type',
+        'source_id',
         'node',
     ];
 

@@ -39,29 +39,6 @@ class SpcGroupSeeder extends Seeder
             ],
             [
                 'id' => 3,
-                'parent_id' => 2,
-                'type' => 'Specification',
-                'name' => 'Gardner 8L3B',
-                'description' => 'Ship Engines',
-                'can_select' => 1,
-                'sort_order' => 1,
-                'created_at' => '2018-03-28 18:30:00',
-                'updated_at' => '2020-04-08 09:12:42',
-            ],
-            [
-                'id' => 4,
-                'parent_id' => 2,
-                'type' => 'Specification',
-                'name' => 'Gardner 6L3B',
-                'description' => 'Ship Engines',
-                'can_select' => 1,
-                'sort_order' => 1,
-                'created_at' => '2018-03-28 18:30:00',
-                'updated_at' => '2020-04-08 09:12:42',
-            ],
-
-            [
-                'id' => 5,
                 'parent_id' => 1,
                 'type' => 'Specification',
                 'name' => 'Gear box',
@@ -72,7 +49,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 6,
+                'id' => 4,
                 'parent_id' => 1,
                 'type' => 'Specification',
                 'name' => 'Stern Gear',
@@ -83,7 +60,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 7,
+                'id' => 5,
                 'parent_id' => 1,
                 'type' => 'Specification',
                 'name' => 'Exhaust Systems',
@@ -94,7 +71,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 8,
+                'id' => 6,
                 'parent_id' => 1,
                 'type' => 'Specification',
                 'name' => 'Steering Systems',
@@ -105,7 +82,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 9,
+                'id' => 7,
                 'parent_id' => 6,
                 'type' => 'Requirement',
                 'name' => 'Rudder',
@@ -116,7 +93,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 10,
+                'id' => 8,
                 'parent_id' => 6,
                 'type' => 'Requirement',
                 'name' => 'Steering lines',
@@ -127,7 +104,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 11,
+                'id' => 9,
                 'parent_id' => 6,
                 'type' => 'Specification',
                 'name' => 'Wheel console Tiller',
@@ -138,7 +115,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 12,
+                'id' => 10,
                 'parent_id' => null,
                 'type' => 'Specification',
                 'name' => 'Hull & Superstructure',
@@ -149,7 +126,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 13,
+                'id' => 11,
                 'parent_id' => 10,
                 'type' => 'Specification',
                 'name' => 'Markings & Identification',
@@ -160,7 +137,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 14,
+                'id' => 12,
                 'parent_id' => null,
                 'type' => 'Specification',
                 'name' => 'Documents',
@@ -171,7 +148,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 15,
+                'id' => 13,
                 'parent_id' => null,
                 'type' => 'Specification',
                 'name' => 'Electronics and Navigation Systems',
@@ -182,8 +159,8 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 16,
-                'parent_id' => 15,
+                'id' => 14,
+                'parent_id' => 13,
                 'type' => 'Specification',
                 'name' => 'Radar(s)',
                 'description' => 'Checklists.',
@@ -193,8 +170,8 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 17,
-                'parent_id' => 15,
+                'id' => 15,
+                'parent_id' => 13,
                 'type' => 'Specification',
                 'name' => 'Radios + VHF',
                 'description' => 'Radios + VHF.',
@@ -204,7 +181,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 18,
+                'id' => 16,
                 'parent_id' => null,
                 'type' => 'Specification',
                 'name' => 'Drawings',
@@ -215,7 +192,7 @@ class SpcGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 19,
+                'id' => 17,
                 'parent_id' => null,
                 'type' => 'Specification',
                 'name' => 'Signage',

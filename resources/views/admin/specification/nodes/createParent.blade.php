@@ -13,8 +13,7 @@
         <form class="w-full max-w-xl" action="{{ route('specification.node.parent.store', ['group' => $group]) }}" method="POST">
         @csrf
 
-    <!-- Requirement Source Id -->
-    <input type="hidden" name="type" value="Requirement">
+    <!-- Specification Source Id -->
     <input type="hidden" name="can_select" value="0">
 
             <!-- node -->
@@ -77,18 +76,18 @@
                 </label>
             </div>
 
-            <!-- select type -->
+            <!-- select catalog -->
             <div class="form-row">
                 <div class="form-label">
-                    <label for="regulation_structure_id">Language:</label>
+                    <label for="catalog_item_id">Catalog Item:</label>
                 </div>
                 <div class="flex-grow">
-                    <select type="integer" id="language_id" name="language_id"
-                            value="{{ old('language_id') }}" required>
-                        <option>Select a language</option>
+                    <select type="integer" id="catalog_item_id" name="catalog_item_id"
+                            value="{{ old('catalog_item_id') }}" required>
+                        <option>Select a catalog item</option>
 
-                        @foreach($languages as $language)
-                            <option value={{ "$language->id" }}>{{ $language->name }} ( {{ $language->short_name }})
+                        @foreach($catalogItems as $item)
+                            <option value={{ "$item->id" }}>{{ $item->name }}
                             </option>
                         @endforeach
 
@@ -116,7 +115,7 @@
                 </div>
             </div>
 
-            <!-- reqText node identifier  -->
+            <!-- reqSoc text  -->
             <div class="form-row">
                 <div class="form-label">
                     <label for="node">Text Identifier:</label>

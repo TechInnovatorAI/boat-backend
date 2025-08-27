@@ -20,20 +20,26 @@
         <div class="flex items-center justify-between mb-4">
             <h2>{{ $yacht->name }} Systems</h2>
             <div class="space-x-2">
+                <a href="{{ route('yacht.system.clone.select.parent', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Clone</a>
                 <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Edit</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded hover:bg-red-600">Delete</a>
+                   class="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded hover:bg-red-600">Create TO DO</a>
             </div>
         </div>
 
         <hr class="mb-6">
 
         @if ($emptyState)
+            <div class="rounded border p-4 text-gray-700 bg-gray-50 mb-5">
+                No systems set up for this yacht yet.
+                <a href="{{ route('yacht.system.clone.select.parent', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="ml-2 text-blue-600 underline">Clone a system</a>
+            </div>
+
             <div class="rounded border p-4 text-gray-700 bg-gray-50">
                 No systems set up for this yacht yet.
-                <a href="{{ route('yacht.system.select.group', ['user' => $userId, 'yacht' => $yacht->id]) }}"
-                   class="ml-2 text-blue-600 underline">Create the first system</a>
+                <a href="{{ route('yacht.system.clone.select.parent', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="ml-2 text-blue-600 underline">Create a system (TO DO)</a>
             </div>
         @else
         <!-- Specification - Yacht Systems -->

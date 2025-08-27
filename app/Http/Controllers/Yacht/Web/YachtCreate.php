@@ -1,12 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Yacht\Web\Yacht;
+namespace App\Http\Controllers\Yacht\Web;
 
 use App\Models\CatalogCompany;
 use App\Models\CatalogMake;
 use App\Models\Country;
 use App\Models\User;
-use App\Models\YachtSystemNode;
 use App\Models\Yacht;
 
 class YachtCreate

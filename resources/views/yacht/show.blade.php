@@ -16,7 +16,7 @@
 
         <!-- Header -->
         <div class="flex items-center justify-between mb-4">
-            <h2>Yacht: {{ $yacht->name }}</h2>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">MV {{ $yacht->name }}</h2>
             <div class="space-x-2">
                 <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Edit</a>
@@ -29,11 +29,6 @@
             <!-- Buttons-->
             <div class="space-x-2">
                 <a href="{{ route('yacht.system.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems1</a>
-
-
-
-                <a href="{{ route('fleet.index', $userId = auth()->id()) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems</a>
                 <a href="{{ url('user/yacht/' . $yacht->id .'/system/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Crew</a>

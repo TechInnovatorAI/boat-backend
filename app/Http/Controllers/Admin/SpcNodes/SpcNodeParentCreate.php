@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\SpcNodes;
 use App\Models\CatalogCompany;
+use App\Models\CatalogItem;
 use App\Models\CatalogType;
 use App\Models\Country;
 use App\Models\Language;
@@ -14,6 +15,7 @@ class SpcNodeParentCreate
 {
     public function __invoke(SpcGroup $group)
     {
+        $catalogItems = CatalogItem::all();
         $countries = Country::all();
         $languages = Language::all();
         $companies = CatalogCompany::all();
@@ -24,6 +26,7 @@ class SpcNodeParentCreate
             'countries' => $countries,
             'companies' => $companies,
             'types' => $type,
+            'catalogItems' => $catalogItems,
         ]);
     }
 }

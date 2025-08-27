@@ -39,14 +39,9 @@ class CatalogItem extends Model
     /**
      * Get the type of object associated with the model.
      */
-    public function catalogType()
+    public function Type()
     {
-        return $this->belongsTo(CatalogType::class);
-    }
-
-    public function catalogItem()
-    {
-        return $this->hasOne(SpcNodeType::class, 'model_id');
+        return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id');
     }
 
     public function catalogMake()

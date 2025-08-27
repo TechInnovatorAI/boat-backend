@@ -15,8 +15,8 @@ class SpcNodeParentCreateStore
 
         $data = $request->validate([
             // spcNode payload
-            'node' => 'required|string|max:255',
             'can_link' => 'required|boolean',
+            'catalog_item_id' => 'required|exists:catalog_items,id',
 
             // spcText payload
             'language_id' => 'required|exists:languages,id',
@@ -29,9 +29,9 @@ class SpcNodeParentCreateStore
             $node = SpcNode::create([
                 'spc_group_id' => $group->id,
                 'parent_id' => null,
-                'node' => $data['node'],
                 'sort_order' => 0,
                 'can_link' => $data['can_link'],
+                'catalog_item_id' => $data['catalog_item_id'],
             ]);
 
         SpcText::create([

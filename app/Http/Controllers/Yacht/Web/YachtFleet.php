@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Yacht\Web\Fleet;
+namespace App\Http\Controllers\Yacht\Web;
 
 use App\Models\User;
 use App\Models\Yacht;
 
-class UserFleetIndex
+class YachtFleet
 {
     public function __invoke(User $User, Yacht $yacht)
     {

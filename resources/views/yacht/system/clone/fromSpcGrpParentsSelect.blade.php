@@ -1,31 +1,16 @@
-<x-admin-layout>
+<x-user-layout>
     <section>
-
         <div class="p-6">
+
             @if (session('status'))
                 <div class="text-green-500">{{ session('status') }}</div>
             @endif
 
-            <div class="flex justify-between mt-3 h-8">
-                <h3 class="py-1">Yacht System Categories</h3>
+            <div class="px-2 flex justify-between mt-3 h-8">
+                <h3 class="py-1">Specification Categories </h3>
+                <a href="{{ route('specification.group.create') }}" class="btn-yt1">Create Category</a>
             </div>
-
-        <!-- Breadcrumb -->
-        <nav class="text-gray-500 mb-4 space-x-1">
-            <a href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}" class="hover:underline">Home</a>
-            <span>&#62;</span>
-            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">My Yachts</a>
-            <span>&#62;</span>
-            <a href="{{ route('yacht.show', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}" class="hover:underline">{{ $yacht->name }}</a>
-            <span>&#62;</span>
-            <a href="{{ route('yacht.system.index', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}" class="hover:underline">Systems</a>
-            <span>&#62;</span>
-            Select Group
-            <span></span>
-        </nav>
-
     </section>
-
     <section>
         <div class="flex flex-col mt-5 rounded border border-gray-200 p-2">
             <table class="">
@@ -46,7 +31,10 @@
                         <td class="tdl">{{ $spcGroup->name }}</td>
                         <td class="tdl flex-1">{{ $spcGroup->description }}</td>
                         <td class="tdc">
-                            <a href="{{ route('yacht.system.select.children', ['user' => $user, 'yacht' => $yacht, 'group' => $spcGroup->id] ) }}" class="mr-4">View</a>
+                            <a href="{{ route('specification.group.edit', $spcGroup->id ) }}" class="mr-4">Edit</a>
+                            <a href="{{ url('specifications/'.$spcGroup->id.'/delete') }}" class="mr-4">Delete</a>
+                            <a href="{{ url('specification-groups/'.$spcGroup->id) }}"
+                               class="">View</a>
                         </td>
                     </tr>
                 @endforeach

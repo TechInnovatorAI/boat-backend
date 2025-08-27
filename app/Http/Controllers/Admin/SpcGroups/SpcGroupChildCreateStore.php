@@ -10,7 +10,7 @@ class SpcGroupChildCreateStore
     public function __invoke(Request $request, SpcGroup $group)
     {
         $request->validate([
-            'parent_id' => 'required|exists:req_groups,id',
+            'parent_id' => 'required|exists:spc_groups,id',
             'name' => 'required|string',
             'type' => 'required|string',
             'description' => 'required|string',

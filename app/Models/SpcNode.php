@@ -51,6 +51,15 @@ class SpcNode extends Model
         return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id', 'id');
     }
 
+    public function scopeParents($q)
+    {
+        return $q->whereNull('parent_id');
+    }
+
+    public function scopeForGroup($q, int $groupId)
+    {
+        return $q->where('spc_group_id', $groupId);
+    }
     /*  public function specifications()
       {
           return $this->morphMany(UserRequirement::class, 'App/Regulation', 'requirementable');

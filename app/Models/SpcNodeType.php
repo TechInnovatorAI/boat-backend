@@ -22,21 +22,15 @@ class SpcNodeType extends Model
         return $this->belongsTo(CatalogModel::class, 'model_id');
     }
 
-    public function catalogType()
-    {
-        return $this->belongsTo(CatalogType::class, 'type_id');
-    }
-
     public function catalogSystem()
     {
         return $this->belongsTo(CatalogSystem::class, 'system_id');
     }
 
-    public function spcNode()
+    public function catalogItems()
     {
-        return $this->belongsTo(SpcNode::class);
+        return $this->hasMany(CatalogItem::class, 'spc_node_type_id');
     }
-
 
     public function userSystemNode()
     {

@@ -2,18 +2,12 @@
     @foreach ($node['texts'] as $text)
         <!-- Node>Identifier & Name -->
         <div class="">
-            <strong>Identifier: {{ $text['identifier'] }} > Name: {{ $node['name'] }}</strong>
+            <strong>{{ $node['item']['type']['name'] ?? '' }} > {{ $node['item']['name'] }} </strong>
         </div>
-        <!-- Node>Text + Item -->
+
+        <!-- Node>Text+Item -->
         <div class="">
-            Text: {{ $text['text'] }},
-            @if(!empty($node['item']))
-                Item: {{ $node['item']['name'] }},
-            @endif
-            <!-- type  -->
-            @if(!empty($node['type']))
-                Type: {{ $node['type']['name'] }}
-            @endif
+            {{ $text['text'] }}
 
             <!-- Node>Can_link -->
             <div class="">
@@ -24,7 +18,7 @@
         <!-- Buttons -->
         <div class="ml-auto space-x-2">
             <!-- Button>Edit -->
-            <a href="{{ route('specification.node.edit', [$spcGroup->id, $node['id']]) }}"
+            <a href="{{ route('specification.node.edit', ['group' => $spcGroup->id, 'node' => $node['id']]) }}"
                class="text-blue-600 hover:underline">Edit</a>
             <!-- Button>Create Child -->
             <a href="{{ route('specification.node.child.create', [$spcGroup->id, $node['id']]) }}"

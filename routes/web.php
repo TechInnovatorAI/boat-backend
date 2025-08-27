@@ -19,6 +19,8 @@ use App\Http\Controllers\Admin\ReqNodes\ReqNodeShow;
 use App\Http\Controllers\Admin\ReqNodes\ReqNodesIndex;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupChildCreate;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupChildCreateStore;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupChildEdit;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupChildEditUpdate;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupChildren;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupCreate;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupCreateStore;
@@ -27,13 +29,14 @@ use App\Http\Controllers\Admin\SpcGroups\SpcGroupEditUpdate;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupGrandchildCreate;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupGrandchildCreateStore;
 use App\Http\Controllers\Admin\SpcGroups\SpcGroupGrandChildren;
-use App\Http\Controllers\Admin\SpcGroups\SpcGroupIndex;
+use App\Http\Controllers\Admin\SpcGroups\SpcGroupParents;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeChildCreate;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeChildCreateStore;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeEdit;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeEditUpdate;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeParentCreate;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeParentCreateStore;
+use App\Http\Controllers\Admin\SpcNodes\SpcNodeParents;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodesIndex;
 use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\AppController;
@@ -77,19 +80,21 @@ use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\UserSubscriptionsController;
-use App\Http\Controllers\Yacht\Web\Fleet\UserFleetIndex;
-use App\Http\Controllers\Yacht\Web\System\Select\YachtSystemSelectChildren;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreate;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreateStore;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupParent;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupChildren;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcNodeParent;
 use App\Http\Controllers\Yacht\Web\System\Select\YachtSystemSelectGrandChildren;
-use App\Http\Controllers\Yacht\Web\System\Select\YachtSystemSelectGroups;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemCreate;
-use App\Http\Controllers\Yacht\Web\System\YachtSystemGrandChildren;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemIndex;
-use App\Http\Controllers\Yacht\Web\Yacht\YachtCreate;
-use App\Http\Controllers\Yacht\Web\Yacht\YachtCreateStore;
-use App\Http\Controllers\Yacht\Web\Yacht\YachtShow;
+use App\Http\Controllers\Yacht\Web\YachtCreate;
+use App\Http\Controllers\Yacht\Web\YachtCreateStore;
 use App\Http\Controllers\Yacht\Web\YachtDocumentController;
+use App\Http\Controllers\Yacht\Web\YachtFleet;
 use App\Http\Controllers\Yacht\Web\YachtOwnerController;
 use App\Http\Controllers\Yacht\Web\YachtRequirementController1;
+use App\Http\Controllers\Yacht\Web\YachtShow;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -353,26 +358,35 @@ Route::group(['middleware' => 'auth', 'prefix' => 'requirement-groups/{group}/no
 #region Catalog Specifications
 #region SpecGroup
 Route::group(['middleware' => 'auth', 'prefix' => 'specification-groups'], function () {
-    Route::get('/', SpcGroupIndex::class)->name('specification.group.index');
+    // Level 0 - Group
+    Route::get('/', SpcGroupParents::class)->name('specification.group.index');
     Route::get('/create', SpcGroupCreate::class)->name('specification.group.create');
     Route::post('', SpcGroupCreateStore::class)->name('specification.group.store');
-    Route::get('/{group}', SpcGroupChildren::class)->name('specification.group.children');
     Route::get('/{group}/edit', SpcGroupEdit::class)->name('specification.group.edit');
     Route::put('/{group}', SpcGroupEditUpdate::class)->name('specification.group.update');
+    // Level 1 - Children
+    Route::get('/{group}', SpcGroupChildren::class)->name('specification.group.children');
     Route::get('/{group}/create-child', SpcGroupChildCreate::class)->name('specification.group.child.create');
     Route::post('/{group}/create-child', SpcGroupChildCreateStore::class)->name('specification.group.child.save');
+    Route::get('/{group}/child-edit', SpcGroupChildEdit::class)->name('specification.group.child.edit');
+    Route::put('/{group}', SpcGroupChildEditUpdate::class)->name('specification.group.child.update');
+    // Level 2 - GrandChildren
     Route::get('/{group}/{group2}', SpcGroupGrandChildren::class)->name('specification.group.grandchildren');
     Route::get('/{group}/{group2}/create-child', SpcGroupGrandchildCreate::class)->name('specification.group.grandchild.create');
     Route::post('/{group}/{group2}/create-child', SpcGroupGrandchildCreateStore::class)->name('specification.group.grandchild.save');
+    Route::get('//{group}/{group2}/parent-nodes', SpcNodeParents::class)->name('specification.group.nodes.parents');
 });
 #endregion
+
 #region SpcNodes
 Route::group(['middleware' => 'auth', 'prefix' => 'specifications-groups/{group}/nodes'], function () {
+
+
     Route::get('/', SpcNodesIndex::class)->name('specification.nodes.index');
     Route::get('/create', SpcNodeParentCreate::class)->name('specification.node.parent.create');
     Route::post('', SpcNodeParentCreateStore::class)->name('specification.node.parent.store');
-    Route::get('/{group2}/edit', SpcNodeEdit::class)->name('specification.node.edit');
-    Route::put('/{group2}', SpcNodeEditUpdate::class)->name('specification.node.update');
+    Route::get('/{node}/edit', SpcNodeEdit::class)->name('specification.node.edit');
+    Route::put('/{node}/edit', SpcNodeEditUpdate::class)->name('specification.node.update');
     Route::get('/{node}/create-child', SpcNodeChildCreate::class)->name('specification.node.child.create');
     Route::post('/{node}/create-child', SpcNodeChildCreateStore::class)->name('specification.node.child.store');
 });
@@ -526,16 +540,12 @@ Route::put('/user/requirements/edit', [YachtRequirementController1::class, 'upda
 #endregion // end requirements
 
 #region Yacht
-#region Fleet
-Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}'], function () {
-    Route::get('/fleet', UserFleetIndex::class)->name('fleet.index');
-});
 
 #region Yacht
 Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}'], function () {
+    Route::get('/fleet', YachtFleet::class)->name('fleet.index');
     Route::get('/yacht/create', YachtCreate::class)->name('yacht.create');
     Route::post('/yacht/create', YachtCreateStore::class)->name('yacht.store');
-
     Route::get('/yacht/{yacht}', YachtShow::class)->name('yacht.show');
 
 // Route::get('/yacht/{id}', [YachtOwnerController::class, 'show'])->name('user.yacht.show');
@@ -548,18 +558,19 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}'], function () {
 Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system')->scopeBindings()->group(function () {
     Route::get('', YachtSystemIndex::class)->name('yacht.system.index');
     Route::get('/create', YachtSystemCreate::class)->name('yacht.system.create');
-    // Route::get('/create', [YachtOwnerController::class, 'createSystem'])->name('user.yacht.system.create');
     Route::post('/create', [YachtOwnerController::class, 'storeSystem'])->name('user.yacht.system.store');
     Route::get('/edit', [YachtOwnerController::class, 'edit'])->name('user.yacht.system.edit');
     Route::put('/edit', [YachtOwnerController::class, 'update'])->name('user.yacht.system.update');
-});
-#endregion
-
-#region Yacht System Select
-Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system/select')->scopeBindings()->group(function () {
-    Route::get('', YachtSystemSelectGroups::class)->name('yacht.system.select.group');
-    Route::get('/groups/{group}', YachtSystemSelectChildren::class)->withoutScopedBindings()->name('yacht.system.select.children');
-    Route::get('/groups/{group}/{group2}', YachtSystemSelectGrandChildren::class)->withoutScopedBindings()->name('yacht.system.select.grandchildren');
+    // Clone>Select SpcGrp
+    Route::get('/select', YachtSystemCloneSelectSpcGroupParent::class)->withoutScopedBindings()->name('yacht.system.clone.select.parent');
+    Route::get('/groups/{group}', YachtSystemCloneSelectSpcGroupChildren::class)->withoutScopedBindings()->name('yacht.system.clone.select.children');
+    // Clone>Select>SpcNode
+    Route::get('/groups/{group}/{group2}', YachtSystemCloneSelectSpcNodeParent::class)->withoutScopedBindings()->name('yacht.system.clone.select.node.parent');
+    // Clone Node
+    Route::get('/clone/from-spc/{spcNode}', YachtSystemCloneFromSpcNodeCreate::class)
+        ->withoutScopedBindings()->whereNumber('spcNode')->name('yacht.system.clone.from-spcNode.create');
+    Route::post('/system/clone/from-spcNode/{spcNode}', YachtSystemCloneFromSpcNodeCreateStore::class)
+        ->withoutScopedBindings()->whereNumber('spcNode')->name('yacht.system.clone.from-spcNode.store');
 });
 #endregion
 
