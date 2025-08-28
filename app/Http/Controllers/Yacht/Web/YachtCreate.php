@@ -14,7 +14,6 @@ class YachtCreate
     {
         $companies = CatalogCompany::select('id', 'name')->get();
         $countries = Country::select('id', 'name')->get();
-
         $yachtMakes = CatalogMake::select('id', 'name')
             ->with(['models' => function ($query) {
                 $query->select('id', 'make_id', 'name');

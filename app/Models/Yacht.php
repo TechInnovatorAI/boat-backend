@@ -9,10 +9,12 @@ class Yacht extends Model
     protected $fillable = [
         'user_id',
         'name',
-        'model_id',
+        'spc_node_type_id',
         'item_id',
         'country_id',
         'build_date',
+        'country_id',
+        'uom_system'
     ];
 
     protected $casts = [
@@ -35,10 +37,16 @@ class Yacht extends Model
         return $this->belongsTo(CatalogModel::class, 'model_id');
     }
 
-    public function catalogItem() //
+   /* public function catalogItem() //
     {
-        return $this->belongsTo(SpcNodeType::class, 'item_id');
+        return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id');
+    }*/
+
+    public function spcType() //
+    {
+        return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id');
     }
+
 
     public function country()
     {

@@ -80,22 +80,25 @@ use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\UserSubscriptionsController;
+use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureUpdate;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreate;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreateStore;
-use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupParent;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupChildren;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupParent;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcNodeParent;
 use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureCreate;
+use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureDestroy;
 use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureEdit;
 use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureIndex;
+use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureSetDisplayUom;
 use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureStore;
-use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureUpdate;
-use App\Http\Controllers\Yacht\Web\System\Select\YachtSystemSelectGrandChildren;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemCreate;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemIndex;
 use App\Http\Controllers\Yacht\Web\YachtCreate;
 use App\Http\Controllers\Yacht\Web\YachtCreateStore;
 use App\Http\Controllers\Yacht\Web\YachtDocumentController;
+use App\Http\Controllers\Yacht\Web\YachtEdit;
+use App\Http\Controllers\Yacht\Web\YachtEditUpdate;
 use App\Http\Controllers\Yacht\Web\YachtFleet;
 use App\Http\Controllers\Yacht\Web\YachtOwnerController;
 use App\Http\Controllers\Yacht\Web\YachtRequirementController1;
@@ -504,9 +507,9 @@ Route::get('/get-yacht-models/{makeId}', [CatalogYachtModelController::class, 'g
 #region Yacht Models - admin
 Route::get('/yacht', [CatalogYachtModelController::class, 'index'])->name('admin.yacht.index');
 Route::get('/yacht/create/', [CatalogYachtModelController::class, 'create'])->name('admin.yacht.create');
-Route::post('/yacht/create/', [CatalogYachtModelController::class, 'store'])->name('yacht.store');
+Route::post('/yacht/create/', [CatalogYachtModelController::class, 'store'])->name('admin.yacht.store');
 Route::get('/yacht/{id}', [CatalogYachtModelController::class, 'show'])->name('admin.yacht.show');
-Route::get('/yacht/{id}/edit', [CatalogYachtModelController::class, 'edit'])->name('yacht.edit');
+Route::get('/yacht/{id}/edit', [CatalogYachtModelController::class, 'edit'])->name('admin.yacht.edit');
 Route::put('/yacht/{id}/edit', [CatalogYachtModelController::class, 'update'])->name('yacht.update');
 #endregion
 #endregion
@@ -552,17 +555,15 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}'], function () {
     Route::get('/yacht/create', YachtCreate::class)->name('yacht.create');
     Route::post('/yacht/create', YachtCreateStore::class)->name('yacht.store');
     Route::get('/yacht/{yacht}', YachtShow::class)->name('yacht.show');
-
-// Route::get('/yacht/{id}', [YachtOwnerController::class, 'show'])->name('user.yacht.show');
-    Route::get('/yacht/{id}/edit', [YachtOwnerController::class, 'edit'])->name('user.yacht.edit');
-    Route::put('/yacht/{id}/edit', [YachtOwnerController::class, 'update'])->name('user.yacht.update');
+    Route::get('/yacht/{yacht}/edit', YachtEdit::class)->name('yacht.edit');
+    Route::put('/yacht/{yacht}/edit', YachtEditUpdate::class)->name('yacht.update');
 });
 #endregion
 
 #region Yacht Measures
 
 Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/measures'], function () {
-    Route::get('/',            YachtMeasureIndex::class)->name('yacht.measure.index');
+    Route::get('/',YachtMeasureIndex::class)->name('yacht.measure.index');
     Route::get('/create',      YachtMeasureCreate::class)->name('yacht.measure.create');
     Route::post('/',           YachtMeasureStore::class)->name('yacht.measure.store');
     Route::get('/{measure}/edit', YachtMeasureEdit::class)->name('yacht.measure.edit');
@@ -581,7 +582,9 @@ Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system')->scopeBind
     Route::get('/create', YachtSystemCreate::class)->name('yacht.system.create');
     Route::post('/create', [YachtOwnerController::class, 'storeSystem'])->name('user.yacht.system.store');
     Route::get('/edit', [YachtOwnerController::class, 'edit'])->name('user.yacht.system.edit');
-    Route::put('/edit', [YachtOwnerController::class, 'update'])->name('user.yacht.system.update');
+
+
+//    Route::put('/edit', [YachtOwnerController::class, 'update'])->name('user.yacht.system.update');
     // Clone>Select SpcGrp
     Route::get('/select', YachtSystemCloneSelectSpcGroupParent::class)->withoutScopedBindings()->name('yacht.system.clone.select.parent');
     Route::get('/groups/{group}', YachtSystemCloneSelectSpcGroupChildren::class)->withoutScopedBindings()->name('yacht.system.clone.select.children');

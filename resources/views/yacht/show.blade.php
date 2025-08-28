@@ -18,10 +18,9 @@
         <div class="flex items-center justify-between mb-4">
             <h2 class="text-3xl font-bold text-gray-800 mb-2">MV {{ $yacht->name }}</h2>
             <div class="space-x-2">
-                <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
+                <a href="{{ route('yacht.edit', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Edit</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded hover:bg-red-600">Delete</a>
+
             </div>
         </div>
 
@@ -30,6 +29,8 @@
             <div class="space-x-2">
                 <a href="{{ route('yacht.system.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems</a>
+                <a href="{{ route('yacht.measure.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Measures</a>
                 <a href="{{ url('user/yacht/' . $yacht->id .'/system/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Crew</a>
                 <a href="{{ url('user/yacht/' . $yacht->id .'/documents/') }}"
@@ -58,6 +59,12 @@
             <div class="flex">
                 <span class="w-48 font-medium">Name:</span>
                 <span>{{ $yacht->name ?? '' }}</span>
+            </div>
+
+            <!-- Type -->
+            <div class="flex">
+                <span class="w-48 font-medium">Type:</span>
+                <span>{{ $yacht->type ?? '' }}</span>
             </div>
 
             <!-- Yacht Item -->
