@@ -10,7 +10,7 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('catalog_yacht_measure_uom', function (Blueprint $table) {
+        Schema::create('catalog_yacht_measure_uoms', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('catalog_yacht_measure_id')->constrained()->onDelete('cascade');
@@ -27,6 +27,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('yacht_measurements');
+        Schema::dropIfExists('catalog_yacht_measure_uoms');
     }
 };

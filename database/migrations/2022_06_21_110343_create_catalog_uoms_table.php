@@ -16,8 +16,8 @@ return new class extends Migration {
             $table->id();
 
             $table->string('symbol', 50)->unique(); // e.g. 'μg/mL'
-            $table->enum('quantity_kind', ['concentration', 'displacement', 'length', 'nautical', 'other'])->nullable();
-            $table->enum('system', ['si', 'imperial', 'nautical', 'other']);
+            $table->enum('quantity_kind', ['area', 'concentration', 'displacement', 'length', 'nautical', 'count', 'speed', 'power', 'other'])->nullable();
+            $table->enum('system', ['si', 'imperial', 'nautical', 'metric', 'dimensionless', 'us_customary', 'non_si_metric', 'other']);
             $table->string('description', 255)->nullable();
             $table->tinyInteger('approval_status')->default(0);
             $table->integer('approved_by')->nullable();

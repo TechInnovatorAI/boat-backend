@@ -55,6 +55,11 @@ class Yacht extends Model
         return $this->hasMany(YachtUser::class);
     }
 
+    public function measurements()
+    {
+        return $this->hasMany(YachtMeasure::class);
+    }
+
     public function specSystem()
     {
         return $this->hasMany(YachtSystemNode::class);

@@ -85,6 +85,11 @@ use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreat
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupParent;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupChildren;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcNodeParent;
+use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureCreate;
+use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureEdit;
+use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureIndex;
+use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureStore;
+use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureUpdate;
 use App\Http\Controllers\Yacht\Web\System\Select\YachtSystemSelectGrandChildren;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemCreate;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemIndex;
@@ -552,6 +557,22 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}'], function () {
     Route::get('/yacht/{id}/edit', [YachtOwnerController::class, 'edit'])->name('user.yacht.edit');
     Route::put('/yacht/{id}/edit', [YachtOwnerController::class, 'update'])->name('user.yacht.update');
 });
+#endregion
+
+#region Yacht Measures
+
+Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/measures'], function () {
+    Route::get('/',            YachtMeasureIndex::class)->name('yacht.measure.index');
+    Route::get('/create',      YachtMeasureCreate::class)->name('yacht.measure.create');
+    Route::post('/',           YachtMeasureStore::class)->name('yacht.measure.store');
+    Route::get('/{measure}/edit', YachtMeasureEdit::class)->name('yacht.measure.edit');
+    Route::put('/{measure}',   YachtMeasureUpdate::class)->name('yacht.measure.update');
+    Route::delete('/{measure}',YachtMeasureDestroy::class)->name('yacht.measure.destroy');
+
+    Route::patch('/{measure}/display-uom', YachtMeasureSetDisplayUom::class)->name('yacht.measure.display_uom');
+});
+
+
 #endregion
 
 #region Yacht Systems

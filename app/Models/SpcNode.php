@@ -41,6 +41,11 @@ class SpcNode extends Model
         return $this->hasMany(SpcText::class, 'spc_node_id');
     }
 
+    public function spcNodes()
+    {
+        return $this->hasMany(SpcNodeAttributeValue::class, 'spc_node_id');
+    }
+
     public function item()
     {
         return $this->belongsTo(CatalogItem::class, 'catalog_item_id', 'id');

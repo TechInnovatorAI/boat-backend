@@ -20,7 +20,7 @@ return new class extends Migration {
             $table->date('build_date')->nullable();
             $table->foreignId('country_id')->nullable()->constrained('countries')->onDelete('set null');
             $table->boolean('is_recruiting')->default(false);
-
+            $table->enum('uom_system', ['metric','imperial'])->default('metric');
             $table->timestamps();
         });
     }

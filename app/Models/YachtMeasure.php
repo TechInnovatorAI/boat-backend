@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class YachtMeasurement extends Model
+class YachtMeasure extends Model
 {
     protected $fillable = [
         'yacht_id',
@@ -17,6 +17,16 @@ class YachtMeasurement extends Model
     public function yacht()
     {
         return $this->belongsTo(Yacht::class);
+    }
+
+    public function measure()
+    {
+        return $this->belongsTo(CatalogYachtMeasure::class);
+    }
+
+    public function uom()
+    {
+        return $this->belongsTo(Uom::class, input_uom_id);
     }
 
     // 🎯 Accessor: Convert meters to feet (if metric)

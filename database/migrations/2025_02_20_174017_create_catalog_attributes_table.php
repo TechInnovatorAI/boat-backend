@@ -9,7 +9,14 @@ return new class extends Migration {
     {
         Schema::create('catalog_attributes', function (Blueprint $table) {
             $table->id();
+
+            $table->string('key')->unique(); // e.g. 'iso_standard'
+
             $table->string('name'); // e.g., "ISO", "Release Date"
+
+            $table->enum('type', ['string','number','boolean','enum','date','json'])->default('string');
+            $table->text('description')->nullable();
+            $table->foreignId('uom_id')->nullable()->constrained('catalog_uoms')->nullOnDelete();
             $table->timestamps();
         });
     }
