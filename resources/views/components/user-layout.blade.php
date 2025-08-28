@@ -10,6 +10,7 @@
     @php $url = request()->route()->getAction('as'); @endphp
     <x-user-topnav :url="$url"></x-user-topnav>
 </header>
+
 <body>
 <div class="flex" id="wrapper">
     <x-user-sidebar :url="$url"></x-user-sidebar>

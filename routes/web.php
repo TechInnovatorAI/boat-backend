@@ -39,6 +39,7 @@ use App\Http\Controllers\Admin\SpcNodes\SpcNodeParentCreateStore;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeParents;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodesIndex;
 use App\Http\Controllers\AffiliateController;
+use App\Http\Controllers\Ajax\MeasureUomsIndex;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\AppVersionController;
 use App\Http\Controllers\AssayTemplateController;
@@ -86,12 +87,12 @@ use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreat
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupChildren;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupParent;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcNodeParent;
-use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureCreate;
-use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureDestroy;
-use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureEdit;
-use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureIndex;
-use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureSetDisplayUom;
-use App\Http\Controllers\Yacht\Web\System\Measure\YachtMeasureStore;
+use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureCreate;
+use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureDestroy;
+use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureEdit;
+use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureIndex;
+use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureSetDisplayUom;
+use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureStore;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemCreate;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemIndex;
 use App\Http\Controllers\Yacht\Web\YachtCreate;
@@ -561,7 +562,6 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}'], function () {
 #endregion
 
 #region Yacht Measures
-
 Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/measures'], function () {
     Route::get('/',YachtMeasureIndex::class)->name('yacht.measure.index');
     Route::get('/create',      YachtMeasureCreate::class)->name('yacht.measure.create');
@@ -572,8 +572,10 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/mea
 
     Route::patch('/{measure}/display-uom', YachtMeasureSetDisplayUom::class)->name('yacht.measure.display_uom');
 });
+#endregion
 
-
+#region ajax
+Route::get('/ajax/measures/{measure}/uoms', MeasureUomsIndex::class)->name('ajax.measure.uoms');
 #endregion
 
 #region Yacht Systems

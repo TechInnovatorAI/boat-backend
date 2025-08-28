@@ -8,10 +8,13 @@ class YachtMeasure extends Model
 {
     protected $fillable = [
         'yacht_id',
-        'measure_type',
-        'system',
-        'value',
-        'uom',
+        'catalog_yacht_measure_id',
+        'value_base',
+        'input_value',
+        'input_uom_id',
+        'source',
+        'measured_at',
+        'value'
     ];
 
     public function yacht()

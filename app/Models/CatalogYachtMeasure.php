@@ -14,11 +14,14 @@ class CatalogYachtMeasure extends Model
         'decimal_places',
     ];
 
-    public function allowedUoms()
+  /*  public function allowedUoms()
     {
         return $this->belongsTo(CatalogYachtMeasureUom::class, 'base_uom_id', 'id')->withDefault(['name' => '']);
+    } */
+    public function allowedUoms()
+    {
+        return $this->belongsToMany(CatalogUom::class,'catalog_yacht_measure_uoms', 'catalog_yacht_measure_id', 'catalog_uom_id');
     }
-
     public function yachtMeasureUom()
     {
         return $this->belongsTo(Uom::class, 'catalog_yacht_measure_uom');
@@ -41,4 +44,6 @@ class CatalogYachtMeasure extends Model
     {
         return $this->belongsTo(CatalogMake::class, 'make_id');
     }
+
+
 }
