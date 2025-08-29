@@ -22,7 +22,7 @@ class YachtMeasure extends Model
         return $this->belongsTo(Yacht::class);
     }
 
-    public function measure()
+    public function catalogMeasure()
     {
         return $this->belongsTo(CatalogYachtMeasure::class);
     }

@@ -14,7 +14,7 @@ use App\Models\CatalogCompany;
 use App\Models\LanguageText;
 use App\Models\ProductCategory;
 use App\Models\SubscriptionsHistory;
-use App\Models\UnitConversion;
+use App\Models\CatalogUomConversion;
 use App\Models\UserSubscriptions;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

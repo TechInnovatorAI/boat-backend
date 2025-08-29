@@ -6,7 +6,6 @@
 				<button type="button" class="close" data-dismiss="modal">&times;</button>
 				<h4 class="modal-title">Add Unit of Measure Conversion</h4>
 			</div>
-			{{ Form::open(array('method' => 'post','role'=>"form",'id'=>'form')) }}
 			<div class="modal-body">
 				<div class="alert alert-danger error-msg hidden"></div>
 
@@ -41,7 +40,6 @@
 				<button type="button" class="btn btn-md btn-default" data-dismiss="modal">Close</button>
 				<button type="submit" class="btn btn-md btn-primary">Submit</button>
 			</div>
-			{{ Form::close() }}
 		</div>
 
 	</div>

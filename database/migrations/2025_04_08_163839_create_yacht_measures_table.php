@@ -26,14 +26,11 @@ return new class extends Migration {
             $table->enum('source', ['manufacturer','survey','user','unknown'])->default('user');
             $table->timestamp('measured_at')->nullable();
 
-            $table->float('value');
-
             $table->timestamps();
 
             $table->unique(['yacht_id', 'catalog_yacht_measure_id'], 'yacht_measure_unique');
         });
     }
-
 
     /**
      * Reverse the migrations.

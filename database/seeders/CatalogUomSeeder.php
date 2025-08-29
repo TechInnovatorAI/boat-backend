@@ -8,24 +8,49 @@ use App\Models\CatalogUom;
 
 class CatalogUomSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
 
-
-    public function run()
+    public function run(): void
     {
         // Delete all rows and reset ID counter
         CatalogUom::query()->delete();
         DB::statement('ALTER TABLE catalog_uoms AUTO_INCREMENT = 1');
 
         $units = [
-            ['symbol' => 'μg/mL', 'quantity_kind' => 'concentration', 'system' => 'si', 'description' => 'micrograms per millilitres'],
-            ['symbol' => 'μmol/L', 'quantity_kind' => 'concentration', 'system' => 'si', 'description' => 'micromoles per litre'],
-            ['symbol' => 'mg/dL', 'quantity_kind' => 'concentration', 'system' => 'si', 'description' => 'milligrams per decilitre'],
-            ['symbol' => 'g/L', 'quantity_kind' => 'concentration', 'system' => 'si', 'description' => 'grams per litre'],
+            [
+                'name' => 'micrograms per millilitre',
+                'symbol' => 'μg/mL',
+                'uom_quantity_kind_id' => 2, // 'concentration'
+                'system_id' => 1, // 'si'
+                'to_base_factor' => 1000000, // placeholder > to do
+                'description' => 'micrograms per millilitre',
+                'is_base' => 1,
+            [
+                'name' => 'micromoles per litre',
+                'symbol' => 'μmol/L',
+                'uom_quantity_kind' => 2, //'concentration'
+                'system_id' => 1, // 'si',
+                'to_base_factor' => 1000000, // placeholder > to do
+                'description' => 'micromoles per litre',
+                'is_base' => 1,
+            ],
+            [
+                'name' => 'milligrams per decilitre',
+                'symbol' => 'mg/dL',
+                'uom_quantity_kind' => 2, // 'concentration'
+                'system_id' => 1, //'si',
+                'to_base_factor' => 1000000, // placeholder
+                'description' => 'milligrams per decilitre',
+                'is_base' => 0,
+            ],
+            [
+                'name' => 'grams per litre',
+                'symbol' => 'g/L',
+                'uom_quantity_kind' => 2, //'concentration'
+                'system_id' => 1, // 'si',
+                'to_base_factor' => 1000000, // placeholder > to do
+                'description' => 'grams per litre',
+                'is_base' => 1,
+            ],
             ['symbol' => 'pH', 'quantity_kind' => 'concentration', 'system' => 'si', 'description' => 'acid-basepH'],
             ['symbol' => 'unit/μL', 'quantity_kind' => 'concentration', 'system' => 'si', 'description' => 'units per microlitre'],
             ['symbol' => 'Qualitative', 'quantity_kind' => 'concentration', 'system' => 'si', 'description' => 'Qualitative'],

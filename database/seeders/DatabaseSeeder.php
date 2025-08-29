@@ -43,6 +43,8 @@ class DatabaseSeeder extends Seeder
             LanguageTableSeeder::class,
             LanguageTextTableSeeder::class,
             CatalogLangSeeder::class,
+            CatalogUomQuantityKindSeeder::class,
+            CatalogUomSystemSeeder::class,
             CatalogUomSeeder::class,
             CatalogYachtMeasureSeeder::class,
             CatalogYachtMeasureUomSeeder::class,

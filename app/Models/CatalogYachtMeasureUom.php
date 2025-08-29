@@ -20,5 +20,4 @@ class CatalogYachtMeasureUom extends Model
     {
         return $this->belongsTo(CatalogUom::class);
     }
-
 }

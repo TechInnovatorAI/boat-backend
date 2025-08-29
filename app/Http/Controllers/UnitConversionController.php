@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Helpers\DataTableHelper;
 use Illuminate\Routing\Controller;
-use App\Models\UnitConversion;
+use App\Models\CatalogUomConversion;
 use App\Models\CatalogUom;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -32,8 +32,8 @@ class UnitConversionController extends Controller
             // Pagination Parameters
             $datatable = new DataTableHelper();
             $params = $datatable->paginateParams($data);
-            $data['data'] = UnitConversion::where($conditions)->orderBy($params['orderColumn'], $params['orderDirection'])->limit($params['perpage'])->offset($params['offset'])->get();
-            $data['recordsFiltered'] = $data['recordsTotal'] = UnitConversion::where($conditions)->count();
+            $data['data'] = CatalogUomConversion::where($conditions)->orderBy($params['orderColumn'], $params['orderDirection'])->limit($params['perpage'])->offset($params['offset'])->get();
+            $data['recordsFiltered'] = $data['recordsTotal'] = CatalogUomConversion::where($conditions)->count();
             $data['offset'] = $params['offset'];
 
             foreach ($data['data'] as $item) {
@@ -45,7 +45,7 @@ class UnitConversionController extends Controller
         }
 
         $data['units'] = CatalogUom::get();
-        return view('unit-conversion.index', $data);
+        return view('admin.unit-conversion.index', $data);
     }
 
 
@@ -54,7 +54,7 @@ class UnitConversionController extends Controller
      */
     public function getUnitConversionFrom(Request $request, $id)
     {
-        return UnitConversion::where('unit_id_from', $id)->get();
+        return CatalogUomConversion::where('unit_id_from', $id)->get();
     }
 
     /**
@@ -73,7 +73,7 @@ class UnitConversionController extends Controller
                 return response()->json(['error' => $validator->errors()->first()], 200);
             }
 
-            $unitExists = UnitConversion::where([['unit_id_from', $request->unit_id_from], ['unit_id_to', $request->unit_id_to]])->count();
+            $unitExists = CatalogUomConversion::where([['unit_id_from', $request->unit_id_from], ['unit_id_to', $request->unit_id_to]])->count();
 
             if ($request->unit_id_from === $request->unit_id_to) {
                 return response()->json(['error' => 'Cannot have the same unit in conversion!'], 200);
@@ -83,7 +83,7 @@ class UnitConversionController extends Controller
                 return response()->json(['error' => 'Unit conversion already exist!'], 200);
             }
 
-            $unit = new UnitConversion();
+            $unit = new CatalogUomConversion();
             $unit->unit_id_from = $data['unit_id_from'];
             $unit->conversion_factor = $data['conversion_factor'];
             $unit->unit_id_to = $data['unit_id_to'];
@@ -120,7 +120,7 @@ class UnitConversionController extends Controller
                 return response()->json(['error' => $validator->errors()->first()], 200);
             }
 
-            $unitExists = UnitConversion::where([['unit_id_from', $request->unit_id_from], ['unit_id_to', $request->unit_id_to]])->where('id', '!=', $id)->count();
+            $unitExists = CatalogUomConversion::where([['unit_id_from', $request->unit_id_from], ['unit_id_to', $request->unit_id_to]])->where('id', '!=', $id)->count();
 
             if ($request->unit_id_from === $request->unit_id_to) {
                 return response()->json(['error' => 'Cannot have the same unit in conversion!'], 200);
@@ -130,7 +130,7 @@ class UnitConversionController extends Controller
                 return response()->json(['error' => 'Unit conversion already exist!'], 200);
             }
 
-            $unit = UnitConversion::find($id);
+            $unit = CatalogUomConversion::find($id);
             $unit->unit_id_from = $data['unit_id_from'];
             $unit->conversion_factor = $data['conversion_factor'];
             $unit->unit_id_to = $data['unit_id_to'];
@@ -146,17 +146,17 @@ class UnitConversionController extends Controller
                     'details' => 'Unit of measure conversion id ' . $id . ' updated',
                 ]);
 
-                $currentUnitConversion = UnitConversion::find($id);
+                $currentUnitConversion = CatalogUomConversion::find($id);
                 $currentUnitConversion['unit_name_from'] = CatalogUom::find($currentUnitConversion->unit_id_from)->name;
                 $currentUnitConversion['unit_name_to'] = CatalogUom::find($currentUnitConversion->unit_id_to)->name;
                 return response()->json(['msg' => 'Unit conversion updated successfully!', 'data' => $currentUnitConversion], 200);
             }
         }
 
-        $currentUnitConversion = UnitConversion::find($id);
+        $currentUnitConversion = CatalogUomConversion::find($id);
         $data['unit_name_from'] = CatalogUom::find($currentUnitConversion->unit_id_from)->name;
         $data['unit_name_to'] = CatalogUom::find($currentUnitConversion->unit_id_to)->name;
-        $data['unit_conversion'] = UnitConversion::find($id);
+        $data['unit_conversion'] = CatalogUomConversion::find($id);
         $data['units'] = CatalogUom::get();
         $data['logs'] = ActionLog::with('user')->where('entityType', 'unitOfMeasureConversion')->where('item_id', $id)->orderBy('created_at', 'DESC')->get();
 
@@ -165,7 +165,7 @@ class UnitConversionController extends Controller
 
     public function approve(Request $request, $id)
     {
-        $unitConversion = UnitConversion::find($id);
+        $unitConversion = CatalogUomConversion::find($id);
         $unitConversion->approved_by = Auth::user()->id;
         $unitConversion->approval_status = 1;
         $approved = $unitConversion->save();
@@ -194,7 +194,7 @@ class UnitConversionController extends Controller
 
     public function unapprove(Request $request, $id)
     {
-        $unitConversion = UnitConversion::find($id);
+        $unitConversion = CatalogUomConversion::find($id);
         $unitConversion->approved_by = 0;
         $unitConversion->approval_status = 0;
         $approved = $unitConversion->save();

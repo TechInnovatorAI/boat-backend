@@ -19,6 +19,33 @@
             <!-- Hidden -->
             <input type="hidden" name="yacht" value="{{ $yacht->id }}">
 
+
+            <!-- Measure -->
+            <div class="flex mb-4">
+                <div class="w-1/3">
+                    <label for="yachtMeasure" class="block font-medium">Measure:</label>
+                </div>
+                <div class="flex-grow">
+                    <select
+                            id="yachtMeasure"
+                            name="yachtMeasure"
+                            class="bg-gray-200 border border-gray-400 rounded px-6 py-2 w-full"
+                    >
+                        <option value="" disabled
+                                {{ old('yachtMeasure') ? '' : 'selected' }}>
+                            Select Measure
+                        </option>
+
+                        @foreach($catalogYachtMeasures as $measure)
+                            <option value="{{ $measure->id }}"
+                                    {{ old('yachtMeasure') == $measure->id ? 'selected' : '' }}>
+                                {{ $measure->name }} ({{ $measure->symbol }})
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
             <!-- Measure Value -->
             <div class="flex mb-4">
                 <div class="w-1/3">
@@ -37,32 +64,6 @@
                 </div>
             </div>
 
-            <!-- Measure -->
-            <div class="flex mb-4">
-                <div class="w-1/3">
-                    <label for="yachtMeasure" class="block font-medium">Measure:</label>
-                </div>
-                <div class="flex-grow">
-                    <select
-                            id="yachtMeasure"
-                            name="yachtMeasure"
-                            class="bg-gray-200 border border-gray-400 rounded px-6 py-2 w-full"
-                    >
-                        <option value="" disabled
-                                {{ old('yachtMeasure') ? '' : 'selected' }}>
-                                Select Measure
-                        </option>
-
-                        @foreach($catalogYachtMeasures as $measure)
-                            <option value="{{ $measure->id }}"
-                                {{ old('yachtMeasure') == $measure->id ? 'selected' : '' }}>
-                                {{ $measure->name }} ({{ $measure->symbol }})
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-            </div>
-
             <!-- UOM (disabled until a measure is selected) -->
             <div class="flex mb-4">
                 <div class="w-1/3">
@@ -77,6 +78,24 @@
                     >
                         <option value="" disabled {{ old('input_uom_id') ? '' : 'selected' }}>Select Unit of Measure</option>
                     </select>
+                </div>
+            </div>
+
+
+            <!-- Source -->
+            <div class="flex mb-4">
+                <div class="w-1/3">
+                    <label for="source" class="block font-medium">Source:</label>
+                </div>
+                <div class="flex-grow">
+                    <input
+                            type="text"
+                            id="source"
+                            name="source"
+                            class="bg-gray-200 border border-gray-400 rounded px-6 py-2 w-full"
+                            value="{{ old('source') }}"
+                            placeholder="To do. User should be able to add links to 1 or many sources of the UOM. E.g. survey, registration, plans...etc..."
+                    >
                 </div>
             </div>
 
