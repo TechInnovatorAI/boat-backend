@@ -17,6 +17,7 @@ class CatalogUomSystemSeeder extends Seeder
             ['code' => 'us_customary',   'name' => 'US Customary'],
             ['code' => 'non_si_metric',  'name' => 'Non-SI Metric'],
             ['code' => 'metric',         'name' => 'Metric (general)'],
+            ['code' => 'practical',      'name' => 'Practical measure'],
         ];
 
         foreach ($systems as $system) {

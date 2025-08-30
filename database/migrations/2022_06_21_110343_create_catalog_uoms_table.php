@@ -17,10 +17,12 @@ return new class extends Migration {
 
             // Core identity
             $table->string('name'); // foot, meter, inch, etc.
-            $table->string('symbol')->unique(); // e.g. μg/mL, ft, m, in
+            // $table->string('symbol')->unique(); // e.g. μg/mL, ft, m, in
+            $table->string('symbol', 32)
+                ->charset('utf8mb4')->collation('utf8mb4_bin');
 
             // Quantity kind (FK)
-            $table->string('uom_quantity_kind_id')
+            $table->foreignId('uom_quantity_kind_id')
                 ->constrained('catalog_uom_quantity_kinds')
                 ->cascadeOnUpdate()
                 ->restrictOnDelete();
@@ -33,10 +35,10 @@ return new class extends Migration {
 
             // Conversion factor to base within this quantity/system
             // (Multiply unit_value * to_base_factor = base_value)
-            $table->decimal('to_base_factor', 34, 18);
+            $table->decimal('to_base_factor', 34, 18)->nullable();
 
             // Optional notes, e.g., official source of the definition
-            $table->string('description', )->nullable();
+            $table->string('description')->nullable();
 
             // Mark which row is the base unit for a given quantity/system (e.g., meter in SI/length)
             $table->boolean('is_base')->default(false);
@@ -49,10 +51,11 @@ return new class extends Migration {
             // Indexes
             $table->index(['symbol']);
             $table->index(['uom_quantity_kind_id']);
+            $table->index(['uom_quantity_kind_id', 'is_base'], 'uom_kind_isbase_idx');
             $table->index(['system_id']);
 
-            // Prevent duplicate definitions of the same unit in the same quantity/system
-            $table->unique(['symbol', 'uom_quantity_kind_id', 'system_id'], 'uom_symbol_qty_sys_unique');
+            // Unique symbol per quantity kind (knots 'kn' and KiloNewtons 'kN' do not conflict
+            $table->unique(['uom_quantity_kind_id', 'symbol'], 'uom_kind_symbol_unique');
 
         });
     }
