@@ -18,7 +18,10 @@ class CatalogUomQuantityKindSeeder extends Seeder
             ['code' => 'count',         'name' => 'Count'],
             ['code' => 'speed',         'name' => 'Speed'],
             ['code' => 'power',         'name' => 'Power'],
-            ['code' => 'other',         'name' => 'Other'],
+            ['code' => 'mass',          'name' => 'Mass'],
+            ['code' => 'volume',        'name' => 'Volume'],
+            ['code' => 'dimensionless', 'name' => 'Dimensionless'],
+
         ];
 
         foreach ($kinds as $kind) {
