@@ -5,9 +5,12 @@
         <nav class="text-gray-500 mb-4 space-x-1">
             <a href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}" class="hover:underline">Home</a>
             <span>&gt;</span>
-            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">My Yachts</a>
+            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">Yachts</a>
             <span>&gt;</span>
             <a href="{{ route('yacht.show', ['user' => auth()->id(), 'yacht' => $yacht]) }}" class="hover:underline">{{ $yacht->name }}</a>
+            <span>&gt;</span>
+            <a href="{{ route('yacht.measure.index', ['user' => auth()->id(), 'yacht' => $yacht]) }}" class="hover:underline">Measures</a>
+            <span>&gt; Create</span>
         </nav>
 
         <!-- Page Heading -->
@@ -36,10 +39,13 @@
                             Select Measure
                         </option>
 
-                        @foreach($catalogYachtMeasures as $measure)
-                            <option value="{{ $measure->id }}"
-                                    {{ old('yachtMeasure') == $measure->id ? 'selected' : '' }}>
-                                {{ $measure->name }} ({{ $measure->symbol }})
+                        @foreach($yachtMeasures as $measure)
+                            <option
+                                    value="{{ $measure->measure->id }}"
+                                    data-default-uom="{{ $measure->default_display_uom_id }}"
+                                    {{ old('yachtMeasure') == $measure->measure->id ? 'selected' : '' }}
+                            >
+                                {{ $measure->measure->name }} ({{ $measure->measure->symbol ?? '—' }})
                             </option>
                         @endforeach
                     </select>
@@ -123,16 +129,16 @@
                     const measureSel = document.getElementById('yachtMeasure');
                     const uomSel     = document.getElementById('input_uom_id');
                     const oldUom     = "{{ old('input_uom_id') }}";
-                    const urlTpl     = "{{ route('ajax.measure.uoms', ':id') }}";
+                    const urlTpl     = @json(route('ajax.measure.uoms', ['measure' => 'MEASURE_ID']));
 
                     function loadUoms(measureId, preselectId = null) {
                         if (!measureId) return;
                         uomSel.innerHTML = '<option value="" disabled>Loading...</option>';
                         uomSel.disabled = true;
 
-                        const url = urlTpl.replace(':id', measureId);
+                        const url = urlTpl.replace('MEASURE_ID', measureId);
 
-                        fetch(url)
+                        fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }})
                             .then(r => r.json())
                             .then(rows => {
                                 uomSel.innerHTML = '<option value="" disabled selected>Select Unit</option>';
@@ -144,15 +150,19 @@
                                     uomSel.appendChild(opt);
                                 });
                                 uomSel.disabled = false;
+                            })
+                            .catch(() => {
+                                uomSel.innerHTML = '<option value="" disabled selected>Failed to load units</option>';
+                                uomSel.disabled = true;
                             });
                     }
 
-                    // On change
                     measureSel.addEventListener('change', function () {
-                        loadUoms(this.value, null);
+                        const opt = this.options[this.selectedIndex];
+                        const defaultUom = opt?.dataset?.defaultUom || null;
+                        loadUoms(this.value, defaultUom);
                     });
 
-                    // If the form reloaded with old measure, pre-populate UoMs and preselect old UoM
                     const oldMeasure = "{{ old('yachtMeasure') }}";
                     if (oldMeasure) {
                         loadUoms(oldMeasure, oldUom || null);

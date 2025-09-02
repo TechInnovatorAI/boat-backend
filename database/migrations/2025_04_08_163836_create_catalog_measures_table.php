@@ -10,18 +10,24 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('catalog_yacht_measures', function (Blueprint $table) {
+        Schema::create('catalog_measures', function (Blueprint $table) {
             $table->id();
 
             $table->string('symbol');             // e.g. 'LOA'
             $table->string('name');             // e.g. 'Length Overall'
             $table->string('description')->nullable();
-            $table->foreignId('base_uom_id')->constrained('catalog_uoms'); // e.g. meters, kilograms
+
+            $table->foreignId('base_uom_id')
+                  ->constrained('catalog_uoms')
+                  ->cascadeOnUpdate()->restrictOnDelete();; // e.g. meters, kilograms
+
             $table->unsignedTinyInteger('decimal_places')->default(3);
+            $table->boolean('is_enabled')->default(true);
 
             $table->timestamps();
 
             $table->unique('symbol');
+
         });
     }
 
@@ -30,6 +36,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('catalog_yacht_measurements');
+        Schema::dropIfExists('catalog_measures');
     }
 };

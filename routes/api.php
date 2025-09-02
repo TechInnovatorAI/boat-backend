@@ -218,6 +218,14 @@ Route::group(['middleware' => ['api', 'auth:api']], function () {
     Route::post('/yacht-create', [YachtController::class, 'store']);
     #endregion
 });
+
+# region Yacht measure lookup
+Route::prefix('yacht/api')->group(function () {
+    Route::get('kinds/{kind}/measures', [\App\Http\Controllers\Yacht\Api\MeasureLookupController::class, 'measuresByKind']);
+    Route::get('measures/{measure}/uoms', [\App\Http\Controllers\Yacht\Api\MeasureLookupController::class, 'uomsForMeasure']);
+});
+#endregion
+
 #endregion
 
 #region unprotected

@@ -45,7 +45,6 @@ class DashboardController extends Controller
         $user['illness_count'] = DiagnosesIllness::count();
         $user['assay_count'] = MasterAssay::count();
         $user['unit_count'] = CatalogUom::count();
-        $user['unit_conversion_count'] = CatalogUomConversion::count();
 
         $user['user_subscriptions_count'] = UserSubscriptions::count();
         $user['subscriptions_history_count'] = SubscriptionsHistory::count();

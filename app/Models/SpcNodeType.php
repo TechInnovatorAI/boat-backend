@@ -12,19 +12,14 @@ class SpcNodeType extends Model
         'description',
     ];
 
-    public function catalogMake()
-    {
-        return $this->belongsTo(CatalogMake::class, 'make_id');
-    }
-
     public function catalogModel()
     {
-        return $this->belongsTo(CatalogModel::class, 'model_id');
+        return $this->hasMany(CatalogModel::class);
     }
 
     public function catalogSystem()
     {
-        return $this->belongsTo(CatalogSystem::class, 'system_id');
+        return $this->hasMany(CatalogSystem::class, 'system_id');
     }
 
     public function catalogItems()
@@ -32,7 +27,7 @@ class SpcNodeType extends Model
         return $this->hasMany(CatalogItem::class, 'spc_node_type_id');
     }
 
-    public function userSystemNode()
+    public function yachtSystemNode()
     {
         return $this->hasMany(YachtSystemNode::class);
     }

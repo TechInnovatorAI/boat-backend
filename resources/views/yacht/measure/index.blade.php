@@ -41,8 +41,8 @@
                     <tr>
                         <th scope="col" class="px-6 py-3 font-semibold text-gray-600 text-left">Id</th>
                         <th scope="col" class="px-6 py-3 font-semibold text-gray-600 text-left">Measure</th>
-                        <th scope="col" class="px-6 py-3 font-semibold text-gray-600 text-left">Value</th>
-                        <th scope="col" class="px-6 py-3 font-semibold text-gray-600 ">UOM</th>
+                        <th scope="col" class="px-6 py-3 font-semibold text-gray-600 text-left" >Base</th>
+                        <th scope="col" class="px-6 py-3 font-semibold text-gray-600 text-left">Input</th>
                         <th scope="col" class="px-6 py-3 font-semibold text-gray-600">Actions</th>
                     </tr>
                     </thead>
@@ -51,10 +51,12 @@
                     <tbody class="bg-white divide-y divide-gray-100">
                     @forelse($yachtMeasures as $measure)
                         <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 font-medium text-gray-800 text-left">{{ $measure->id }}</td>
-                            <td class="px-6 py-4 font-medium text-gray-800 text-left">{{ $measure->name }}</td>
+                            <td class="px-6 py-4 font-medium text-gray-800 text-left">{{ $measure['id'] }}</td>
+                            <td class="px-6 py-4 font-medium text-gray-800 text-left">{{ $measure['measure_name'] }}</td>
+                            <td class="px-6 py-4 font-medium text-gray-800 text-left">{{ $measure['base_value'] }} {{ $measure['base_uom'] }}</td>
+                            <td class="px-6 py-4 font-medium text-gray-800 text-left">{{ $measure['input_value'] }} {{ $measure['input_uom'] }}</td>
                             <td class="px-6 py-4">
-                                <a href="{{ route('yacht.show', ['user' => auth()->id(), 'yacht' => $measure->id]) }}"
+                                <a href="{{ route('yacht.show', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}"
                                    class="text-blue-600 hover:text-blue-800 font-semibold transition">
                                     View
                                 </a>

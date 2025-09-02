@@ -7,7 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class CatalogUom extends Model
 {
-    use HasFactory;
 
     protected $table = 'catalog_uoms';
+
+    public function kind() {
+        return $this->belongsTo(CatalogUomQuantityKind::class, 'uom_quantity_kind_id'); }
+
 }

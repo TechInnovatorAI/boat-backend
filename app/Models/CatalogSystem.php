@@ -16,5 +16,9 @@ class CatalogSystem extends Model
     {
         return $this->belongsTo(YachtSystem::class);
     }
+    public function type()
+    {
+        return $this->belongsTo(SpcNodeType::class);
+    }
 
 }

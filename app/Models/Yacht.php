@@ -65,7 +65,7 @@ class Yacht extends Model
 
     public function measurements()
     {
-        return $this->hasMany(YachtMeasure::class);
+        return $this->hasMany(Measure::class);
     }
 
     public function specSystem()

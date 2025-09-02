@@ -45,6 +45,11 @@ class SpcNodeTypeSeeder extends Seeder
                 'name' => 'AIS',
                 'description' => 'Automatic Identification System.',
             ],
+            [
+                'id' => 6,
+                'name' => 'Yacht',
+                'description' => 'The whole yacht.',
+            ],
         ];
 
         foreach ($spcNodeTypes as $key => $spcNodeType) {

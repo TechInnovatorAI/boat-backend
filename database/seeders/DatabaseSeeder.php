@@ -46,8 +46,9 @@ class DatabaseSeeder extends Seeder
             CatalogUomQuantityKindSeeder::class,
             CatalogUomSystemSeeder::class,
             CatalogUomSeeder::class,
-            CatalogYachtMeasureSeeder::class,
-            CatalogYachtMeasureUomSeeder::class,
+            CatalogMeasureSeeder::class,
+            CatalogMeasureUomSeeder::class,
+            CatalogMeasureModelSeeder::class,
             // Catalog Master Data
             SpcNodeTypeSeeder::class,
             CatalogMakeSeeder::class,

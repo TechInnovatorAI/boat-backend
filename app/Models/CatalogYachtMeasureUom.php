@@ -13,7 +13,7 @@ class CatalogYachtMeasureUom extends Model
 
     public function yachtMeasure()
     {
-        return $this->belongsTo(CatalogYachtMeasure::class);
+        return $this->belongsTo(CatalogMeasure::class);
     }
 
     public function uom()

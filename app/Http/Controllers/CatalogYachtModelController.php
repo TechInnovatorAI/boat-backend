@@ -14,8 +14,29 @@ class CatalogYachtModelController extends Controller
 
     public function index()
     {
+ /*       // Find all yacht models
+        $yachtTypeId = SpcNodeType::where('name', 'yacht')->value('id');
 
-        // Find all yacht models
+        dd(CatalogModel::with(['make.company'])->get());
+
+        $yachtModelsAll = CatalogModel::with(['make.company'])
+            ->where('spc_node_type_id', $yachtTypeId)
+            ->join('catalog_makes', 'catalog_make.id', '=', 'catalog_models.make_id')
+            ->select('catalog_models.*')
+            ->orderBy('catalog_makes.name')
+            ->orderBy('catalog_models.name')
+            ->get();
+
+
+
+/*        $yachtModelsAll = CatalogModel::with(['make.company'])
+            ->where('spc_node_type_id', $yachtTypeId)
+            ->orderByRelation('make.name')   // Laravel 9+: orders by related column
+            ->orderBy('name')
+            ->get();
+
+
+
         $yachtModelsAll = SpcNodeType::with([
             'catalogType',
             'catalogModel',
@@ -41,6 +62,7 @@ class CatalogYachtModelController extends Controller
         return view('admin.yacht.index', [
             'yachtModels' => $yachtModels
         ]);
+ */
     }
 
     public function show($id)

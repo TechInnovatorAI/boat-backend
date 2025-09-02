@@ -5,7 +5,7 @@
         <nav class="text-gray-500 mb-4 space-x-1">
             <a href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}" class="hover:underline">Home</a>
             <span>&gt;</span>
-            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">My Yachts</a>
+            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">Yachts</a>
             <span>&gt;</span>
             <span class="text-gray-700">{{ $yacht->name }}</span>
         </nav>
@@ -31,16 +31,12 @@
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems</a>
                 <a href="{{ route('yacht.measure.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Measures</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/system/') }}"
+                <a href="{{ url('user/yacht/' . $yacht->id .'/crew/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Crew</a>
                 <a href="{{ url('user/yacht/' . $yacht->id .'/documents/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Documents</a>
                 <a href="{{ url('user/yacht/' . $yacht->id .'/documents/') }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Manuals</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/crew/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Checklists</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/crew/') }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Contracts</a>
             </div>
         </div>
 
