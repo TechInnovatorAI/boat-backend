@@ -18,6 +18,7 @@ class CatalogMeasureModelSeeder extends Seeder
         DB::statement('ALTER TABLE catalog_measure_models AUTO_INCREMENT = 1');
 
         $modelMeasures = [
+            // Yacht
             [
                 'model_type' => 'yacht',
                 'catalog_measure_id' => '1', // 'LOA' > ['m','ft'],
@@ -86,6 +87,15 @@ class CatalogMeasureModelSeeder extends Seeder
             [
                 'model_type' => 'yacht',
                 'catalog_measure_id' => '17', // 'CABINS'      => ['ea'],
+            ],
+            // Yacht System Nodes
+            [
+                'model_type' => 'YachtSystemNode',
+                'catalog_measure_id' => '17', // 'COUNT'      => ['ea'],
+            ],
+            [
+                'model_type' => 'YachtSystemNode',
+                'catalog_measure_id' => '18', // 'LENGTH'      => ['ea'],
             ],
         ];
 

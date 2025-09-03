@@ -10,20 +10,15 @@ use Illuminate\Database\Seeder;
 
 class CatalogMeasureSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run(): void
     {
         $yachtMeasures = [
             [
-                'id' => 1,
-                'symbol' => 'LOA',
-                'name' => 'Length Overall',
-                'description' => 'Overall length including overhangs',
-                'base_uom_id' => 8, // m
+                'id'             => 1,
+                'symbol'         => 'LOA',
+                'name'           => 'Length Overall',
+                'description'    => 'Overall length including overhangs',
+                'base_uom_id'    => 8, // m
                 'decimal_places' => 3,
             ],
             [
@@ -39,7 +34,7 @@ class CatalogMeasureSeeder extends Seeder
                 'symbol'         => 'BEAM',
                 'name'           => 'Beam (Max Width)',
                 'description'    => 'Maximum width of the hull.',
-                'base_uom_id'       => 8, // m
+                'base_uom_id'    => 8, // m
                 'decimal_places' => 3,
             ],
             [
@@ -111,7 +106,7 @@ class CatalogMeasureSeeder extends Seeder
                 'symbol'         => 'CRUISE_SPD',
                 'name'           => 'Cruising Speed',
                 'description'    => 'Typical cruising speed.',
-                'base_uom_id'    => '27', // 'kn', // adjust to 'kt' if your UoM uses that symbol
+                'base_uom_id'    => 27, // 'kn', // adjust to 'kt' if your UoM uses that symbol
                 'decimal_places' => 1,
             ],
             [
@@ -119,7 +114,7 @@ class CatalogMeasureSeeder extends Seeder
                 'symbol'         => 'MAX_SPD',
                 'name'           => 'Maximum Speed',
                 'description'    => 'Top speed.',
-                'base_uom_id'    => '27', // 'kn',
+                'base_uom_id'    => 27, // 'kn',
                 'decimal_places' => 1,
             ],
             [
@@ -143,16 +138,24 @@ class CatalogMeasureSeeder extends Seeder
                 'symbol'         => 'BERTHS',
                 'name'           => 'Berths',
                 'description'    => 'Number of sleeping berths.',
-                'base_uom_id'    =>  26, // 'ea',
+                'base_uom_id'    => 26, // 'ea',
                 'decimal_places' => 0,
             ],
             [
                 'id' => 17,
-                'symbol'         => 'CABINS',
-                'name'           => 'Cabins',
-                'description'    => 'Number of cabins.',
-                'base_uom_id'    =>  26, // 'ea',
+                'symbol'         => 'COUNT',
+                'name'           => 'Count',
+                'description'    => 'Count of items.',
+                'base_uom_id'    => 26, // 'ea',
                 'decimal_places' => 0,
+            ],
+            [
+                'id' => 18,
+                'symbol'         => 'LENGTH',
+                'name'           => 'Length',
+                'description'    => 'Length of item.',
+                'base_uom_id'    => 8, // 'm',
+                'decimal_places' => 3,
             ],
         ];
 

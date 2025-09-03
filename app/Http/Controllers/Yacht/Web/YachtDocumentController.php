@@ -172,7 +172,7 @@ class YachtDocumentController extends Controller
 
         $yachtObject = json_decode(json_encode($yachtData));
 
-        return view('yacht.crew.show', [
+        return view('yacht.crew.index', [
             'yacht' => $yachtObject,
             'userId' => $userId,
         ]);

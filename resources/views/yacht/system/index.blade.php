@@ -7,7 +7,8 @@
             <span>&gt;</span>
             <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">Yachts</a>
             <span>&gt;</span>
-            <a href="{{ route('yacht.show', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}" class="hover:underline">{{ $yacht->name }}</a>
+            <a href="{{ route('yacht.show', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}"
+               class="hover:underline">{{ $yacht->name }}</a>
             <span>&gt;</span>
             <span class="text-gray-700">Systems</span>
         </nav>
@@ -42,8 +43,8 @@
                    class="ml-2 text-blue-600 underline">Create a system (TO DO)</a>
             </div>
         @else
-        <!-- Specification - Yacht Systems -->
-        @include('yacht.partials.user-system-node', ['nodes' => $rootNodes])
+            <!-- Specification - Yacht Systems -->
+            @include('yacht.system.partials.system-node', ['nodes' => $rootNodes])
         @endif
     </div>
 

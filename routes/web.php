@@ -81,6 +81,7 @@ use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\UserSubscriptionsController;
+use App\Http\Controllers\Yacht\Web\Crew\YachtCrewIndex;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureUpdate;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreate;
 use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreateStore;
@@ -93,8 +94,12 @@ use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureEdit;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureIndex;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureSetDisplayUom;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureStore;
-use App\Http\Controllers\Yacht\Web\System\YachtSystemCreate;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeCreate;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeCreateStore;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemIndex;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeEdit;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeEditUpdate;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeMeasureCreate;
 use App\Http\Controllers\Yacht\Web\YachtCreate;
 use App\Http\Controllers\Yacht\Web\YachtCreateStore;
 use App\Http\Controllers\Yacht\Web\YachtDocumentController;
@@ -580,13 +585,8 @@ Route::get('/ajax/measures/{measure}/uoms', MeasureUomsIndex::class)->name('ajax
 
 #region Yacht Systems
 Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system')->scopeBindings()->group(function () {
+    // Index System Nodes
     Route::get('', YachtSystemIndex::class)->name('yacht.system.index');
-    Route::get('/create', YachtSystemCreate::class)->name('yacht.system.create');
-    Route::post('/create', [YachtOwnerController::class, 'storeSystem'])->name('user.yacht.system.store');
-    Route::get('/edit', [YachtOwnerController::class, 'edit'])->name('user.yacht.system.edit');
-
-
-//    Route::put('/edit', [YachtOwnerController::class, 'update'])->name('user.yacht.system.update');
     // Clone>Select SpcGrp
     Route::get('/select', YachtSystemCloneSelectSpcGroupParent::class)->withoutScopedBindings()->name('yacht.system.clone.select.parent');
     Route::get('/groups/{group}', YachtSystemCloneSelectSpcGroupChildren::class)->withoutScopedBindings()->name('yacht.system.clone.select.children');
@@ -600,11 +600,26 @@ Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system')->scopeBind
 });
 #endregion
 
+#region Yacht System Nodes
+Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system/{node}')->scopeBindings()->group(function () {
+        // Create System Node
+    Route::get('/create', YachtSystemNodeCreate::class)->name('yacht.system.node.create');
+    Route::post('/store', YachtSystemNodeCreateStore::class)->name('yacht.system.node.store');
+    // Edit System Node
+    Route::get('/edit', YachtSystemNodeEdit::class)->name('yacht.system.node.edit');
+    Route::put('/edit', YachtSystemNodeEditUpdate::class)->name('user.yacht.system.node.update');
+    // Measures
+    Route::get('/measure/create', YachtSystemNodeMeasureCreate::class)->name('yacht.system.measure.create');
+});
+
+#endregion
 #region Yacht Crew
-Route::group(['middleware' => 'auth', 'prefix' => 'user/yacht/{id}/crew'], function () {
+Route::group(['middleware' => 'auth', 'prefix' => 'user/yacht/{yacht}/crew'], function () {
     Route::get('/create/', [YachtOwnerController::class, 'createCrew'])->name('user.yacht.crew.create');
     Route::post('/create/', [YachtOwnerController::class, 'storeCrew'])->name('user.yacht.crew.store');
-    Route::get('/', [YachtOwnerController::class, 'showCrew'])->name('user.yacht.crew.show');
+
+    Route::get('/', YachtCrewIndex::class)->name('yacht.crew.show');
+
     Route::get('/edit', [YachtOwnerController::class, 'editCrew'])->name('user.yacht.crew.edit');
     Route::put('/edit', [YachtOwnerController::class, 'updateCrew'])->name('user.yacht.crew.update');
 });

@@ -77,4 +77,8 @@ class Yacht extends Model
     {
         return $this->morphMany(CatalogDocument::class, 'documentable');
     }
+    public function nodes()
+    {
+        return $this->hasMany(\App\Models\YachtSystemNode::class, 'yacht_id');
+    }
 }

@@ -1,28 +1,20 @@
 <?php
 
-namespace App\Http\Controllers\Yacht\Web;
+namespace App\Http\Controllers\Yacht\Web\Crew;
 
-use App\Models\CatalogCompany;
-use App\Models\CatalogMake;
-use App\Models\CatalogModel;
-use App\Models\Country;
+use App\Models\User;
 use App\Models\YachtSystemNode;
 use App\Models\Yacht;
-use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
 
-class YachtOwnerController extends Controller
+class YachtCrewIndex
 {
-    public function showSystem($id)
-    {
-
-    }
-
-    public function showCrew($id)
+    public function __invoke(User $user, Yacht $yacht)
     {
         $languageId = 1; // English language
         $userId = auth()->id();
-        $yacht = Yacht::select(['id', 'name'])->findOrFail($id);
+        $yachtId = $yacht->id;
+
+        $yacht = Yacht::select(['id', 'name'])->findOrFail($yachtId);
 
         $yachtData = [
             'id' => $yacht->id,
@@ -37,13 +29,9 @@ class YachtOwnerController extends Controller
 
         $yachtObject = json_decode(json_encode($yachtData));
 
-        return view('yacht.crew.show', [
+        return view('yacht.crew.index', [
             'yacht' => $yachtObject,
             'userId' => $userId,
         ]);
     }
-
-
-
-
 }
