@@ -23,6 +23,7 @@ class YachtSystemIndex
 
         return view('yacht.system.index', [
             'yacht' => $yacht,
+            'user' => $user,
             'userId' => $user->id,
             'rootNodes' => $rootNodes,
             'emptyState' => $emptyState,

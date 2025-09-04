@@ -4,12 +4,12 @@
         <!-- Breadcrumb -->
         <div class="py-1">
             <a href="{{ route('requirement.group.index') }}">Requirement Groups</a> &#62;
-            <a href="{{ route('requirement.group.children', ['group' =>$reqGroup->id]) }}">{{ $reqGroup->name  }}</a>
+            <a href="{{ route('requirement.group.children', ['group' => $group->id]) }}">{{ $group->name  }}</a>
             &#62;
 
-
+            <!-- Create Parent -->
             <div class="px-2 flex justify-between mt-3 h-8">
-                <a href="{{ route('requirement.node.parent.create', ['group' => $reqGroup->id]) }}"
+                <a href="{{ route('requirement.node.parent.create', ['group' => $group->id]) }}"
                    class="btn-yt1">Create Parent Node</a>
             </div>
 

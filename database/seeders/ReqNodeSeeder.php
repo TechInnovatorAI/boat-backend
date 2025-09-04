@@ -15,7 +15,7 @@ class ReqNodeSeeder extends Seeder
            // swiss yacht regs
                 [
                     "id" => 1,
-                    "req_group_id" => 2,
+                    "req_group_id" => 1,
                     "parent_id" => null,
                     "node" => "Titel",
                     "sort_order" => 0,
@@ -23,7 +23,7 @@ class ReqNodeSeeder extends Seeder
                 ],
                 [
                     "id" => 2,
-                    "req_group_id" => 2,
+                    "req_group_id" => 1,
                     "parent_id" => 1,
                     "node" => "",
                     "sort_order" => 1,
@@ -31,7 +31,7 @@ class ReqNodeSeeder extends Seeder
                 ],
                 [
                     "id" => 3,
-                    "req_group_id" => 2,
+                    "req_group_id" => 1,
                     "parent_id" => 2,
                     "node" => "1",
                     "sort_order" => 2,
@@ -39,7 +39,7 @@ class ReqNodeSeeder extends Seeder
                 ],
                 [
                     "id" => 4,
-                    "req_group_id" => 2,
+                    "req_group_id" => 1,
                     "parent_id" => 3,
                     "node" => "1.1",
                     "sort_order" => 3,
@@ -126,7 +126,7 @@ class ReqNodeSeeder extends Seeder
                     "can_link" => 0
                 ],
                 [
-                    "id" => 15,
+                    "id" => 15, // clause 3.2a
                     "req_group_id" => 2,
                     "parent_id" => 14,
                     "node" => "a",
@@ -134,39 +134,7 @@ class ReqNodeSeeder extends Seeder
                     "can_link" => 0
                 ],
                 [
-                    "id" => 16,
-                    "req_group_id" => 2,
-                    "parent_id" => 15,
-                    "node" => "1",
-                    "sort_order" => 15,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 17,
-                    "req_group_id" => 2,
-                    "parent_id" => 15,
-                    "node" => "2",
-                    "sort_order" => 16,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 18,
-                    "req_group_id" => 2,
-                    "parent_id" => 15,
-                    "node" => "3",
-                    "sort_order" => 17,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 19,
-                    "req_group_id" => 2,
-                    "parent_id" => 15,
-                    "node" => "4",
-                    "sort_order" => 18,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 20,
+                    "id" => 16, // clause 3.2b
                     "req_group_id" => 2,
                     "parent_id" => 14,
                     "node" => "b",
@@ -174,47 +142,16 @@ class ReqNodeSeeder extends Seeder
                     "can_link" => 0
                 ],
                 [
-                    "id" => 21,
-                    "req_group_id" => 2,
-                    "parent_id" => 20,
-                    "node" => "1",
-                    "sort_order" => 20,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 22,
+                    "id" => 17, // clause 3.2c (old id>22)
                     "req_group_id" => 2,
                     "parent_id" => 14,
                     "node" => "c",
                     "sort_order" => 21,
                     "can_link" => 0
                 ],
+
                 [
-                    "id" => 23,
-                    "req_group_id" => 2,
-                    "parent_id" => 22,
-                    "node" => "1",
-                    "sort_order" => 22,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 24,
-                    "req_group_id" => 2,
-                    "parent_id" => 22,
-                    "node" => "1",
-                    "sort_order" => 23,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 25,
-                    "req_group_id" => 2,
-                    "parent_id" => 22,
-                    "node" => "1",
-                    "sort_order" => 24,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 26,
+                    "id" => 18, // clause 3.2d (old id>26)
                     "req_group_id" => 2,
                     "parent_id" => 14,
                     "node" => "d",
@@ -222,47 +159,7 @@ class ReqNodeSeeder extends Seeder
                     "can_link" => 0
                 ],
                 [
-                    "id" => 27,
-                    "req_group_id" => 2,
-                    "parent_id" => 26,
-                    "node" => "1",
-                    "sort_order" => 26,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 28,
-                    "req_group_id" => 2,
-                    "parent_id" => 26,
-                    "node" => "1",
-                    "sort_order" => 27,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 29,
-                    "req_group_id" => 2,
-                    "parent_id" => 26,
-                    "node" => "1",
-                    "sort_order" => 28,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 30,
-                    "req_group_id" => 2,
-                    "parent_id" => 26,
-                    "node" => "1",
-                    "sort_order" => 29,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 31,
-                    "req_group_id" => 2,
-                    "parent_id" => 26,
-                    "node" => "1",
-                    "sort_order" => 30,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 32,
+                    "id" => 19, // clause 3.2e (old id>32)
                     "req_group_id" => 2,
                     "parent_id" => 14,
                     "node" => "e",
@@ -270,101 +167,32 @@ class ReqNodeSeeder extends Seeder
                     "can_link" => 0
                 ],
                 [
-                    "id" => 33,
-                    "req_group_id" => 2,
-                    "parent_id" => 32,
-                    "node" => "1",
-                    "sort_order" => 32,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 34,
-                    "req_group_id" => 2,
-                    "parent_id" => 32,
-                    "node" => "1",
-                    "sort_order" => 33,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 35,
+                    "id" => 20, // clause 3.2f (old id>35)
                     "req_group_id" => 2,
                     "parent_id" => 14,
                     "node" => "f",
                     "sort_order" => 34,
                     "can_link" => 0
                 ],
+
                 [
-                    "id" => 36,
-                    "req_group_id" => 2,
-                    "parent_id" => 35,
-                    "node" => "1",
-                    "sort_order" => 35,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 37,
-                    "req_group_id" => 2,
-                    "parent_id" => 35,
-                    "node" => "1",
-                    "sort_order" => 36,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 38,
-                    "req_group_id" => 2,
-                    "parent_id" => 35,
-                    "node" => "1",
-                    "sort_order" => 37,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 39,
-                    "req_group_id" => 2,
-                    "parent_id" => 35,
-                    "node" => "1",
-                    "sort_order" => 38,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 40,
-                    "req_group_id" => 2,
-                    "parent_id" => 35,
-                    "node" => "1",
-                    "sort_order" => 39,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 41,
+                    "id" => 21, // clause 3.2g (old id>41)
                     "req_group_id" => 2,
                     "parent_id" => 14,
                     "node" => "g",
                     "sort_order" => 40,
                     "can_link" => 0
                 ],
+
                 [
-                    "id" => 42,
-                    "req_group_id" => 2,
-                    "parent_id" => 41,
-                    "node" => "1",
-                    "sort_order" => 41,
-                    "can_link" => 1
-                ],
-                [
-                    "id" => 43,
+                    "id" => 22, // Clause 3.3 (old id>43)
                     "req_group_id" => 2,
                     "parent_id" => 12,
                     "node" => "3.3",
                     "sort_order" => 42,
                     "can_link" => 0
                 ],
-                [
-                    "id" => 44,
-                    "req_group_id" => 2,
-                    "parent_id" => 43,
-                    "node" => "1",
-                    "sort_order" => 43,
-                    "can_link" => 1
-                ],
+                // removed reqChk until here
                 [
                     "id" => 45,
                     "req_group_id" => 2,

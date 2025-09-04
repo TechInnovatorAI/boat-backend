@@ -7,7 +7,7 @@ use App\Models\CatalogMeasure;
 use App\Models\CatalogUomQuantityKind;
 use Illuminate\Http\Request;
 
-class MeasureLookupController extends Controller
+class MeasureLookupController
 {
     // GET /yacht/api/kinds/{kind}/measures
     public function measuresByKind(CatalogUomQuantityKind $kind)

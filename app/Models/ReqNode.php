@@ -43,4 +43,10 @@ class ReqNode extends Model
     {
         return $this->morphMany(UserRequirement::class, 'App/Regulation', 'requirementable');
     }
+
+    public function reqChks()
+    {
+        return $this->hasMany(ReqChkNode::class, 'req_node_id', 'id')
+            ->orderBy('sort_order');
+    }
 }

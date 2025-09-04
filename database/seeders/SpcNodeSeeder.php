@@ -14,6 +14,7 @@ class SpcNodeSeeder extends Seeder
         DB::table('spc_nodes')->insert([
             [
                 'id' => 1,
+                'spc_node_type_id' => 1,
                 'spc_group_id' => 2,
                 'parent_id' => null,
                 'catalog_item_id' => 1,
@@ -21,6 +22,7 @@ class SpcNodeSeeder extends Seeder
             ],
             [
                 'id' => 2,
+                'spc_node_type_id' => 1,
                 'spc_group_id' => 2,
                 'parent_id' => 1,
                 'catalog_item_id' => 2,
@@ -29,6 +31,7 @@ class SpcNodeSeeder extends Seeder
             [
                 'id' => 3,
                 'spc_group_id' => 2,
+                'spc_node_type_id' => 1,
                 'parent_id' => 2,
                 'catalog_item_id' => 2,
                 'sort_order' => 1
@@ -36,6 +39,7 @@ class SpcNodeSeeder extends Seeder
             [
                 'id' => 4,
                 'spc_group_id' => 2,
+                'spc_node_type_id' => 1,
                 'parent_id' => 1,
                 'catalog_item_id' => 3,
                 'sort_order' => 2
@@ -43,6 +47,7 @@ class SpcNodeSeeder extends Seeder
             [
                 'id' => 5,
                 'spc_group_id' => 2,
+                'spc_node_type_id' => 1,
                 'parent_id' => 1,
                 'catalog_item_id' => 4,
                 'sort_order' => 3
@@ -50,6 +55,7 @@ class SpcNodeSeeder extends Seeder
             [
                 'id' => 6,
                 'spc_group_id' => 2,
+                'spc_node_type_id' => 1,
                 'parent_id' => 1,
                 'catalog_item_id' => 4,
                 'sort_order' => 4

@@ -22,7 +22,7 @@
             <a href="{{ route('yacht.system.node.create', ['user' => $userId, 'yacht' => $yacht, 'node' => $node]) }}"
                class="text-green-600 mr-2 hover:underline">+ Child</a>
             <!-- Button>Add Measure -->
-            <a href="{{ route('yacht.system.measure.create', ['user' => $userId, 'yacht' => $yacht, 'node' => $node]) }}"
+            <a href="{{ route('yacht.system.node.measure.create', ['user' => $userId, 'yacht' => $yacht, 'node' => $node]) }}"
                class="text-green-600 mr-2 hover:underline">+ Measure</a>
 
             <!-- Loop Children-->

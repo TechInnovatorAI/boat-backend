@@ -44,7 +44,7 @@ class ReqNodeParentCreateStore
 
         });
 
-        return redirect()->route('requirement.nodes.index', ['group' => $group->id])
+        return redirect()->route('requirement.node.parents', ['group' => $group->id])
             ->with('status', 'Requirement Parent Node successfully created.');
     }
 }

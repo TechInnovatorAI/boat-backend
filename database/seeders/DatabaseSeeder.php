@@ -59,6 +59,7 @@ class DatabaseSeeder extends Seeder
             ReqGroupSeeder::class,
             ReqNodeSeeder::class,
             ReqTextSeeder::class, // has foreign key dependency on Language & Clause
+            ReqChkNodeSeeder::class,
             // Specifications
             SpcGroupSeeder::class,
             SpcNodeSeeder::class,

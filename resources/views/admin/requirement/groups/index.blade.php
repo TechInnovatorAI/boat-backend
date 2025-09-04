@@ -36,7 +36,7 @@
                                    class="text-blue-600 hover:underline">Edit</a>
                                 <a href="{{ url('requirements/'.$reqGroup->id.'/delete') }}"
                                    class="">Delete</a>
-                                <a href="{{ route('requirement.group.children', $reqGroup->id) }}" class="">View</a>
+                                <a href="{{ route('requirement.node.parents', ['group' => $reqGroup->id]) }}" class="">View</a>
 
                                 <div>
                         </td>

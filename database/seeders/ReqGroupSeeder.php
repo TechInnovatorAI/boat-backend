@@ -28,6 +28,7 @@ class ReqGroupSeeder extends Seeder
                 'created_at' => '2018-03-28 18:30:00',
                 'updated_at' => '2020-04-08 09:12:42',
             ],
+            /* L2 reg groups
             [
                 'id' => 2,
                 'parent_id' => 1,
@@ -61,8 +62,9 @@ class ReqGroupSeeder extends Seeder
                 'created_at' => '2018-03-28 18:30:00',
                 'updated_at' => '2020-04-08 09:12:42',
             ],
+            */
             [
-                'id' => 5,
+                'id' => 2,
                 'parent_id' => null,
                 'type' => 'Requirement',
                 'name' => 'Standards',
@@ -73,7 +75,7 @@ class ReqGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 6,
+                'id' => 3,
                 'parent_id' => null,
                 'type' => 'Requirement',
                 'name' => 'Performance',
@@ -84,7 +86,7 @@ class ReqGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 7,
+                'id' => 4,
                 'parent_id' => null,
                 'type' => 'Requirement',
                 'name' => 'Design - Seaworthiness',
@@ -95,7 +97,7 @@ class ReqGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 8,
+                'id' => 5,
                 'parent_id' => null,
                 'type' => 'Requirement',
                 'name' => 'Yacht Particulars',
@@ -106,7 +108,7 @@ class ReqGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 9,
+                'id' => 6,
                 'parent_id' => null,
                 'type' => 'Requirement',
                 'name' => 'Signals - Radios',
@@ -117,7 +119,7 @@ class ReqGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
             [
-                'id' => 10,
+                'id' => 7,
                 'parent_id' => null,
                 'type' => 'Requirement',
                 'name' => 'Maintenance requirements',
@@ -128,6 +130,7 @@ class ReqGroupSeeder extends Seeder
                 'updated_at' => '2020-04-08 09:12:42',
             ],
 
+            /* Remove specs>now in spc group
             [
                 'id' => 11,
                 'parent_id' => null,
@@ -205,6 +208,7 @@ class ReqGroupSeeder extends Seeder
                 'created_at' => '2018-03-28 18:30:00',
                 'updated_at' => '2020-04-08 09:12:42',
             ],
+            */
         ];
 
         foreach ($reqGroups as $key => $reqGroup) {
