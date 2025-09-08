@@ -24,6 +24,16 @@ class SpcGroup extends Model
         return $this->hasMany(SpcNode::class, 'spc_group_id');
     }
 
+    public function yachtSystemNodes()
+    {
+        return $this->hasMany(YachtSystemNode::class, 'spc_group_id');
+    }
+
+    public function parent()
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
     public function children()
     {
         return $this->hasMany(self::class, 'parent_id');
@@ -33,4 +43,5 @@ class SpcGroup extends Model
     {
         return $this->morphMany(CatalogLang::class, 'langable');
     }
+
 }

@@ -24,17 +24,26 @@
             </div>
         </div>
 
+        <!-- Buttons -->
         <div class="flex items-center justify-between mb-4">
-            <!-- Buttons-->
             <div class="space-x-2">
-                <a href="{{ route('yacht.system.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                <!-- Button>System>Parents-->
+                <a href="{{ route('yacht.system.parents', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems</a>
+
+                <!-- Button>Systems-->
+                <a href="{{ route('yacht.system.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">System Nodes</a>
+                <!-- Button>Measures-->
                 <a href="{{ route('yacht.measure.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Measures</a>
+                <!-- Button>Crew-->
                 <a href="{{ url('user/yacht/' . $yacht->id .'/crew/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Crew</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/documents/') }}"
+                <!-- Documents -->
+                <a href="{{ route('yacht.document.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Documents</a>
+                <!-- Checklists -->
                 <a href="{{ url('user/yacht/' . $yacht->id .'/documents/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Checklists</a>
             </div>

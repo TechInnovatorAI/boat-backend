@@ -15,12 +15,14 @@ class CatalogModel extends Model
         'created_by_user_id'
     ];
 
-    /**
-     * Get the yacht associated with the yacht model.
-     */
     public function yacht()
     {
         return $this->hasMany(Yacht::class);
+    }
+
+    public function items()
+    {
+        return $this->hasMany(CatalogItem::class, 'model_id');
     }
 
     /**

@@ -30,7 +30,7 @@ return new class extends Migration {
 
             $table->timestamps();
 
-            $table->unique(['sourceable_type','sourceable_id','catalog_measure_id'], 'measure_per_source_unique');
+          // removed > may have multiple measures over time  $table->unique(['sourceable_type','sourceable_id','catalog_measure_id'], 'measure_per_source_unique');
 
             // Fast lookups
             $table->index(['sourceable_type','sourceable_id','catalog_measure_id'], 'measures_src_lookup_idx');

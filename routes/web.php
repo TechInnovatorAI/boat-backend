@@ -15,7 +15,6 @@ use App\Http\Controllers\Admin\ReqNodes\ReqNodeEdit;
 use App\Http\Controllers\Admin\ReqNodes\ReqNodeEditUpdate;
 use App\Http\Controllers\Admin\ReqNodes\ReqNodeParentCreate;
 use App\Http\Controllers\Admin\ReqNodes\ReqNodeParentCreateStore;
-
 use App\Http\Controllers\Admin\ReqNodes\ReqNodeParents;
 use App\Http\Controllers\Admin\ReqNodes\ReqNodeShow;
 use App\Http\Controllers\Admin\ReqNodes\ReqNodesIndex;
@@ -40,8 +39,12 @@ use App\Http\Controllers\Admin\SpcNodes\SpcNodeParentCreate;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeParentCreateStore;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeParents;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodesIndex;
+use App\Http\Controllers\Admin\Uom\UnitController;
+use App\Http\Controllers\Admin\Uom\UnitConversionController;
+use App\Http\Controllers\Admin\Uom\UomIndex;
 use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\Ajax\MeasureUomsIndex;
+use App\Http\Controllers\Ajax\SpcGroupChildIndex;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\AppVersionController;
 use App\Http\Controllers\AssayTemplateController;
@@ -76,36 +79,40 @@ use App\Http\Controllers\SubscriptionsHistoryController;
 use App\Http\Controllers\SwitchTeamController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\ThemeController;
-use App\Http\Controllers\UnitController;
-use App\Http\Controllers\UnitConversionController;
 use App\Http\Controllers\User\UserContactController;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\UserSubscriptionsController;
 use App\Http\Controllers\Yacht\Web\Crew\YachtCrewIndex;
-use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureUpdate;
-use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreate;
-use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreateStore;
-use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupChildren;
-use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupParent;
-use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcNodeParent;
+use App\Http\Controllers\Yacht\Web\Document\YachtDocumentController;
+use App\Http\Controllers\Yacht\Web\Document\YachtDocumentIndex;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureCreate;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureDestroy;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureEdit;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureIndex;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureSetDisplayUom;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureStore;
+use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureUpdate;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreate;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneFromSpcNodeCreateStore;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupChildren;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcGroupParent;
+use App\Http\Controllers\Yacht\Web\System\Clone\YachtSystemCloneSelectSpcNodeParent;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemChildren;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemIndex;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeCreate;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeCreateStore;
-use App\Http\Controllers\Yacht\Web\System\YachtSystemIndex;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeEdit;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeEditUpdate;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeMeasureCreate;
 use App\Http\Controllers\Yacht\Web\System\YachtSystemNodeMeasureCreateStore;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemParentCreate;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemParentCreateStore;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemParents;
+use App\Http\Controllers\Yacht\Web\System\YachtSystemShow;
 use App\Http\Controllers\Yacht\Web\YachtCreate;
 use App\Http\Controllers\Yacht\Web\YachtCreateStore;
-use App\Http\Controllers\Yacht\Web\YachtDocumentController;
 use App\Http\Controllers\Yacht\Web\YachtEdit;
 use App\Http\Controllers\Yacht\Web\YachtEditUpdate;
 use App\Http\Controllers\Yacht\Web\YachtFleet;
@@ -410,24 +417,7 @@ Route::group(['middleware' => 'auth', 'prefix' => 'specifications-groups/{group}
 #endregion
 #endregion // end specifications
 
-#region UOM
-#region UOM Units
-Route::get('/units/list', [UnitController::class, 'index'])->name('UnitList');
-Route::post('/unit/store', [UnitController::class, 'store'])->name('UnitStore');
-Route::any('/unit/manage/{unitId}', [UnitController::class, 'manage'])->name('UnitManage');
-Route::get('/unit/approve/{unitId}', [UnitController::class, 'approve'])->name('UnitApprove');
-Route::get('/unit/unapprove/{unitId}', [UnitController::class, 'unapprove'])->name('UnitUnapprove');
-#endregion
 
-#region UOM Unit conversions
-Route::get('/unit-conversions/list', [UnitConversionController::class, 'index'])->name('UnitConversionList');
-Route::get('/unit-conversions/list/{unitId}', [UnitConversionController::class, 'getUnitConversionFrom'])->name('UnitConversionFrom');
-Route::post('/unit-conversions/store', [UnitConversionController::class, 'store'])->name('UnitConversionStore');
-Route::any('/unit-conversions/manage/{unitId}', [UnitConversionController::class, 'manage'])->name('UnitConversionManage');
-Route::get('/unit-conversions/approve/{unitId}', [UnitConversionController::class, 'approve'])->name('UnitConversionApprove');
-Route::get('/unit-conversions/unapprove/{unitId}', [UnitConversionController::class, 'unapprove'])->name('UnitConversionUnapprove');
-#endregion
-#endregion // end UOM
 
 #region Consent
 Route::get('/consent/list', [ConsentController::class, 'getConsentList'])->name('ConsentList');
@@ -477,6 +467,16 @@ Route::get('/subregion/list', [SubregionController::class, 'index'])->name('Subr
 
 // Region Routes
 Route::get('/region/list', [RegionController::class, 'index'])->name('RegionList');
+#endregion
+
+#region UOM Units
+Route::group(['middleware' => 'auth', 'prefix' => 'admin/uom'], function () {
+    Route::get('/', UomIndex::class)->name('uom.index');
+    Route::post('/store', [UnitController::class, 'store'])->name('UnitStore');
+    Route::any('/edit/{uom}', [UnitController::class, 'manage'])->name('UnitManage');
+    Route::get('/edit/approve/{uom}', [UnitController::class, 'approve'])->name('UnitApprove');
+    Route::get('/edit/unapprove/{uom}', [UnitController::class, 'unapprove'])->name('UnitUnapprove');
+});
 #endregion
 
 #region Language
@@ -584,14 +584,21 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/mea
 
 #region ajax
 Route::get('/ajax/measures/{measure}/uoms', MeasureUomsIndex::class)->name('ajax.measure.uoms');
+Route::get('/ajax/spcGroups/{spcGroup}/children', SpcGroupChildIndex::class)->name('ajax.spcgroup.child');
 #endregion
 
 #region Yacht Systems
 Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system')->scopeBindings()->group(function () {
     // Index System Nodes
-    Route::get('', YachtSystemIndex::class)->name('yacht.system.index');
-    // Clone>Select SpcGrp
+    Route::get('/', YachtSystemParents::class)->name('yacht.system.parents');
+    Route::get('/allNodes', YachtSystemIndex::class)->name('yacht.system.index');
+    Route::get('/create', YachtSystemParentCreate::class)->withoutScopedBindings()->name('yacht.system.parent.create');
+    Route::post('/store', YachtSystemParentCreateStore::class)->withoutScopedBindings()->name('yacht.system.parent.store');
     Route::get('/select', YachtSystemCloneSelectSpcGroupParent::class)->withoutScopedBindings()->name('yacht.system.clone.select.parent');
+    Route::get('/{yachtSystemNode}', YachtSystemShow::class)->name('yacht.system.show');
+    Route::get('/{parent}', YachtSystemChildren::class)->name('yacht.system.children');
+
+    // Clone>Select SpcGrp
     Route::get('/groups/{group}', YachtSystemCloneSelectSpcGroupChildren::class)->withoutScopedBindings()->name('yacht.system.clone.select.children');
     // Clone>Select>SpcNode
     Route::get('/groups/{group}/{group2}', YachtSystemCloneSelectSpcNodeParent::class)->withoutScopedBindings()->name('yacht.system.clone.select.node.parent');
@@ -604,7 +611,7 @@ Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system')->scopeBind
 #endregion
 
 #region Yacht System Nodes
-Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system/{node}')->scopeBindings()->group(function () {
+Route::middleware('auth')->prefix('user/{user}/yacht/{yacht}/system/{yachtSystemNode}')->scopeBindings()->group(function () {
         // Create System Node
     Route::get('/create', YachtSystemNodeCreate::class)->name('yacht.system.node.create');
     Route::post('/store', YachtSystemNodeCreateStore::class)->name('yacht.system.node.store');
@@ -630,8 +637,8 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/yacht/{yacht}/crew'], fu
 #endregion
 
 #region Yacht Documents
-Route::group(['middleware' => 'auth', 'prefix' => 'user/yacht/{id}/documents'], function () {
-    Route::get('/', [YachtDocumentController::class, 'index'])->name('user.yacht.document.index');
+Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/documents'], function () {
+    Route::get('/', YachtDocumentIndex::class)->name('yacht.document.index');
 
 });
 #endregion

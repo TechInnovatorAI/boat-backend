@@ -47,6 +47,7 @@ class cloneSpcNodeToYacht
                 $yachtNode = YachtSystemNode::create([
                     'yacht_id'         => $yachtId,
                     'spc_node_id'      => $spc->id,              // keep reference if you want
+                    'spc_node_type_id' => $spc->spc_node_type_id,
                     'source_spc_node_id' => $spc->id,             // provenance
                     'parent_id'        => $newParentId,
                     'catalog_item_id'  => $spc->catalog_item_id, // may be null

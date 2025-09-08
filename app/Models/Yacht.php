@@ -47,7 +47,6 @@ class Yacht extends Model
         return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id');
     }
 
-
     public function country()
     {
         return $this->belongsTo(Country::class);
@@ -68,17 +67,24 @@ class Yacht extends Model
         return $this->hasMany(Measure::class);
     }
 
-    public function specSystem()
+    public function documentNodes()
     {
-        return $this->hasMany(YachtSystemNode::class);
+        return $this->hasMany(YachtSystemNode::class)
+            ->whereIn('spc_node_type_id', [13, 14]);
     }
 
     public function documents()
     {
-        return $this->morphMany(CatalogDocument::class, 'documentable');
+        return $this->morphMany(spcNodeType::class, 'documentable');
     }
-    public function nodes()
+    public function yachtSystemNodes()
     {
-        return $this->hasMany(\App\Models\YachtSystemNode::class, 'yacht_id');
+        return $this->hasMany(YachtSystemNode::class, 'yacht_id');
     }
+
+    public function parents()
+    {
+        return $this->hasMany(YachtSystemNode::class)
+            ->whereNull('parent_id');
+}
 }

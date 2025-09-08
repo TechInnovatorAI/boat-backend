@@ -16,87 +16,166 @@ class YachtSystemNodeSeeder extends Seeder
      */
     public function run(): void
     {
-
         $yachtSystemNodes = [
+            // Engine L1
             [
+                // node info
                 'id' => 1,
-                'spc_node_id' => 1,
                 'yacht_id' => 1,
+                'spc_group_id' => 2, // Engines
+                'spc_node_type_id' => 2, // Engine
                 'parent_id' => null,
                 'catalog_item_id' => 1,
                 'node' => 'Main Engine',
-                'created_at' => now(),
-                'updated_at' => now(),
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
             ],
+            // Engine L2
             [
+                // node info
                 'id' => 2,
-                'spc_node_id' => 1,
                 'yacht_id' => 1,
+                'spc_group_id' => 2, // Engines
+                'spc_node_type_id' => 4, // Air Induction
                 'parent_id' => 1,
                 'catalog_item_id' => null,
                 'node' => 'Air Induction Systems',
-                'created_at' => now(),
-                'updated_at' => now(),
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
             ],
             [
                 'id' => 3,
-                'spc_node_id' => 1,
                 'yacht_id' => 1,
+                'spc_group_id' => 2, // Engines
+                'spc_node_type_id' => 4, // Air Induction
                 'parent_id' => 2,
                 'catalog_item_id' => 6,
                 'node' => 'Air Inlet Manifold Assembly',
-                'created_at' => now(),
-                'updated_at' => now(),
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
             ],
             [
                 'id' => 4,
-                'spc_node_id' => 1,
                 'yacht_id' => 1,
+                'spc_group_id' => 2, // Engines
+                'spc_node_type_id' => 4, // Air Induction
                 'parent_id' => 2,
                 'catalog_item_id' => 7,
                 'node' => 'Manifold - Air Inlet - 2 block - Left hand, with 126ST, 106NU',
-                'created_at' => now(),
-                'updated_at' => now(),
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
             ],
             [
                 'id' => 5,
-                'spc_node_id' => 1,
                 'yacht_id' => 1,
+                'spc_group_id' => 2, // Engines
+                'spc_node_type_id' => 4, // Air Induction
                 'parent_id' => 2,
                 'catalog_item_id' => 8,
                 'node' => 'Manifold - Air Inlet - 2 block - Left hand, with 126ST, 106NU',
-                'created_at' => now(),
-                'updated_at' => now(),
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
             ],
+            // Hull marking node
             [
                 'id' => 6,
-                'spc_node_id' => 2, // Markings & Identification
                 'yacht_id' => 1,
+                'spc_group_id' => 8, // Markings & Identification
+                'spc_node_type_id' => 10, // Hull Markings
                 'parent_id' => null,
                 'catalog_item_id' => null,
                 'node' => 'Markings',
-                'created_at' => now(),
-                'updated_at' => now(),
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
             ],
             [
                 'id' => 7,
-                'spc_node_id' => 2, // Markings & Identification
                 'yacht_id' => 1,
+                'spc_group_id' => 8, // Markings & Identification
+                'spc_node_type_id' => 10, // Hull Marking
                 'parent_id' => 6,
                 'catalog_item_id' => null,
-                'node' => 'Ship name',
-                'created_at' => now(),
-                'updated_at' => now(),
+                'node' => 'Llanreath',
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
             ],
             [
                 'id' => 8,
-                'spc_node_id' => 3, // Markings & Identification
                 'yacht_id' => 1,
+                'spc_group_id' => 8, // Markings & Identification
+                'spc_node_type_id' => 10, // TO DO
                 'parent_id' => 6,
                 'catalog_item_id' => null,
-                'node' => 'Port of registry',
-                'created_at' => now(),
-                'updated_at' => now(),
+                'node' => 'Basel',
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
+            ],
+            // Document > Registration Certificate
+            [
+                'id' => 9,
+                'yacht_id' => 1,
+                'spc_group_id' => 12, // Certificates
+                'spc_node_type_id' => 9, // Yacht Registration Certificates
+                'parent_id' => null,
+                'catalog_item_id' => null,
+                'node' => 'Swiss Yacht Certificate',
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
+            ],
+            [
+                'id' => 10,
+                'yacht_id' => 1,
+                'spc_group_id' => 12, // Certificates
+                'spc_node_type_id' => 9, // Yacht Registration Certificates
+                'parent_id' => 9,
+                'catalog_item_id' => null,
+                'node' => 'LOA',
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
+            ],
+            [
+                'id' => 11,
+                'yacht_id' => 1,
+                'spc_group_id' => 12, // Certificates
+                'spc_node_type_id' => 9, // Yacht Registration Certificates
+                'parent_id' => 9,
+                'catalog_item_id' => null,
+                'node' => 'Richard',
+                // clone info
+                'source_spc_node_id' => null,
+                'origin' => 'custom',
+                'linkage' => null,
+                'source_id' => null,
             ],
         ];
 

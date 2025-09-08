@@ -14,7 +14,6 @@ return new class extends Migration {
             $table->id();
 
             $table->foreignId('parent_id')->nullable()->constrained('spc_groups')->onDelete('cascade');
-            $table->string('type');
             $table->string('name');
             $table->string('description');
             $table->boolean('can_select');

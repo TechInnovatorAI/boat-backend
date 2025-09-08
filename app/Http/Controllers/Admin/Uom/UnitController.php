@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin\Uom;
 
 use App\Helpers\DataTableHelper;
-use Illuminate\Routing\Controller;
-use App\Models\CatalogUom;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use Auth;
 use App\Models\ActionLog;
+use App\Models\CatalogUom;
+use Auth;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
 
 class UnitController extends Controller
 {
@@ -17,28 +17,6 @@ class UnitController extends Controller
         $this->middleware('auth');
     }
 
-    /**
-     *  Unit List Page.
-     */
-    public function index(Request $request)
-    {
-        if ($request->ajax() and $request->isMethod('get')) {
-            $data = $request->all();
-            $conditions = [];
-            if (isset($data['search']['value']) and !empty($data['search']['value'])) {
-                $conditions = [['name', 'like', "%{$data['search']['value']}%"]];
-            }
-            // Pagination Parameters
-            $datatable = new DataTableHelper();
-            $params = $datatable->paginateParams($data);
-            $data['data'] = CatalogUom::where($conditions)->orderBy($params['orderColumn'], $params['orderDirection'])->limit($params['perpage'])->offset($params['offset'])->get();
-            $data['recordsFiltered'] = $data['recordsTotal'] = CatalogUom::where($conditions)->count();
-            $data['offset'] = $params['offset'];
-
-            return response($data, 200, []);
-        }
-        return view('unit.index');
-    }
 
     /**
      *  Unit Store .

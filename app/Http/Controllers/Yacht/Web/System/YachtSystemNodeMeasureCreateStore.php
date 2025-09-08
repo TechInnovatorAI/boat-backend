@@ -18,7 +18,7 @@ class YachtSystemNodeMeasureCreateStore
         Request $request,
         User $user,
         Yacht $yacht,
-        YachtSystemNode $node,
+        YachtSystemNode $yachtSystemNode,
         MeasureValueService $measureSvc,
 
 //        MeasureConversionService $converter
@@ -43,8 +43,8 @@ class YachtSystemNodeMeasureCreateStore
         );
 
         Measure::create([
-                'sourceable_type'    => 'YachtSystemNode::class',
-                'sourceable_id'      => $node->id,
+                'sourceable_type'    => YachtSystemNode::class,
+                'sourceable_id'      => $yachtSystemNode->id,
             ] + $norm);
 
         return redirect()->route('yacht.system.index', [

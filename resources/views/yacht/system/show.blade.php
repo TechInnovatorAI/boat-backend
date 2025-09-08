@@ -3,13 +3,17 @@
 
         <!-- Breadcrumb -->
         <nav class="text-gray-500 mb-4 space-x-1">
-            <a href="/user/dashboard" class="hover:underline">Home</a>
-            <span>&gt;</span>
-            <a href="/user/yacht" class="hover:underline">My Yachts</a>
-            <span>&gt;</span>
-            <a href="/user/yacht/{{ $yacht->id }}" class="hover:underline">{{ $yacht->name }}</a>
-            <span>&gt;</span>
-            <span class="text-gray-700">Systems</span>
+            <a href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}" class="hover:underline">Home</a>
+            <span>&gt</span>
+            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">Yachts</a>
+            <span>&gt</span>
+            <a href="{{ route('yacht.show', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}"
+               class="hover:underline">{{ $yacht->name }}</a>
+            <span>&gt</span>
+            <a href="{{ route('yacht.system.parents', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}"
+               class="hover:underline">Systems</a>
+            <span>&gt</span>
+            <span class="text-gray-700">{{ $yachtSystemNode->spcNodeType->name }} - {{ $yachtSystemNode->node }}</span>
         </nav>
 
         <!-- Session & Validation -->
@@ -18,7 +22,7 @@
 
         <!-- Header -->
         <div class="flex items-center justify-between mb-4">
-            <h2>{{ $yacht->name }} Systems</h2>
+            <h2>{{ $yacht->name }} System > {{ $yachtSystemNode->id }}</h2>
             <div class="space-x-2">
                 <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Edit</a>
@@ -30,7 +34,7 @@
         <hr class="mb-6">
 
         <!-- Specification - Yacht Systems -->
-        @include('user.yacht.partials.user-system-node', ['nodes' => $rootNodes])
+        @include('yacht.system.partials.system-show-node', ['nodes' => $rootNodes])
     </div>
 
 </x-user-layout>

@@ -17,12 +17,11 @@
         <!-- Page Heading -->
         <h2 class="text-3xl font-bold text-gray-800 mb-2">Add Yacht Measure</h2>
 
-        <form class="w-full max-w-xl" action="{{ route('yacht.system.node.measure.store', ['user' => auth()->id(), 'yacht' => $yacht->id, 'node' => $node->id]) }}" method="POST">
+        <form class="w-full max-w-xl" action="{{ route('yacht.system.node.measure.store', ['user' => auth()->id(), 'yacht' => $yacht->id, 'yachtSystemNode' => $node->id]) }}" method="POST">
             @csrf
 
             <!-- Hidden -->
             <input type="hidden" name="yacht" value="{{ $yacht->id }}">
-
 
             <!-- Measure -->
             <div class="flex mb-4">

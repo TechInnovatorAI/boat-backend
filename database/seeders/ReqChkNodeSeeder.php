@@ -70,12 +70,15 @@ class ReqChkNodeSeeder extends Seeder
                 "req_node_id" => 18,
                 "text" => "Length on certificate matches boat LOA",
                 "sort_order" => 1,
+                // "catalog_measure_id" => 1, // LOA
             ],
             [
                 "id" => 10,
                 "req_node_id" => 18,
                 "text" => "Width on certificate matches boat Beam",
                 "sort_order" => 1,
+                // "catalog_measure_id" => 3, // Beam
+                // 'spc_node_type' => 7 // Yacht registration certificate
             ],
             [
                 "id" => 11,

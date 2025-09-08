@@ -7,14 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 class CatalogMeasureModel extends Model
 {
     protected $fillable = [
-        'model_type',
+        'typable_type',
+        'typable_id',
         'catalog_measure_id',
-        'default_display_uom_id',
     ];
 
+    // polymorph to the object being measured (Yacht, YachtSystemNode, etc.)
+    public function typable()
+    {
+        return $this->morphTo();
+    }
     public function measure()
     {
         return $this->belongsTo(CatalogMeasure::class, 'catalog_measure_id');
     }
-
 }

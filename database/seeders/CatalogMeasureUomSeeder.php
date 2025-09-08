@@ -161,7 +161,7 @@ class CatalogMeasureUomSeeder extends Seeder
             [
                 'id' => 23,
                 'catalog_measure_id' => 11, // 'HOLDING_CAP' => ['L','gal_us','gal_imp'],
-                'catalog_uom_id' => 1, // 'L'
+                'catalog_uom_id' => 19, // 'L'
                 'is_default_for_measure' => 1, // default display NOT default UOM base storage
             ],
             [
@@ -232,7 +232,7 @@ class CatalogMeasureUomSeeder extends Seeder
             [
                 'id' => 35,
                 'catalog_measure_id' => 15, // 'ENG_POWER'   => ['kW','hp'],
-                'catalog_uom_id' => 10, // 'kw'
+                'catalog_uom_id' => 31, // 'kw'
                 'is_default_for_measure' => 1, // default display NOT default UOM base storage
             ],  [
                 'id' => 36,
@@ -254,6 +254,19 @@ class CatalogMeasureUomSeeder extends Seeder
                 'catalog_uom_id' => 26, // 'ea'
                 'is_default_for_measure' => '1', // default display NOT default UOM base storage
             ],
+            // 'LENGTH'>OK
+            [
+                'id' => 39,
+                'catalog_measure_id' => 18, // 'LENGTH'   => ['m','ft', 'nm'],
+                'catalog_uom_id' => 8, // 'm'
+                'is_default_for_measure' => 1, // default display NOT default UOM base storage
+            ],  [
+                'id' => 40,
+                'catalog_measure_id' => 18, // 'LENGTH'   => ['m','ft', 'nm'],
+                'catalog_uom_id' => 9, // 'ft'
+                'is_default_for_measure' => 0,
+            ],
+
         ];
 
         foreach ($measureUoms as $key => $measureUom) {

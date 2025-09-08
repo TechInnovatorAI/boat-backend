@@ -43,7 +43,7 @@ class SpcNode extends Model
 
     public function spcNodes()
     {
-        return $this->hasMany(SpcNodeAttributeValue::class, 'spc_node_id');
+        return $this->hasMany(YachtSystemNode::class);
     }
 
     public function item()
@@ -53,7 +53,10 @@ class SpcNode extends Model
 
     public function type()
     {
-        return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id', 'id');
+        return $this->belongsTo(
+            SpcNodeType::class,
+            'spc_node_type_id',
+            'id');
     }
 
     public function scopeParents($q)
@@ -65,8 +68,6 @@ class SpcNode extends Model
     {
         return $q->where('spc_group_id', $groupId);
     }
-    /*  public function specifications()
-      {
-          return $this->morphMany(UserRequirement::class, 'App/Regulation', 'requirementable');
-      } */
+
+
 }

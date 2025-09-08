@@ -12,7 +12,8 @@ return new class extends Migration {
             $table->id();
 
             $table->foreignId('yacht_id')->constrained();
-            $table->foreignId('spc_node_id')->constrained()->index();
+            $table->foreignId('spc_group_id')->constrained()->index();
+            $table->foreignId('spc_node_type_id')->constrained();
             $table->foreignId('parent_id')->nullable()->constrained('yacht_system_nodes')->onDelete('cascade');
             $table->foreignId('catalog_item_id')->nullable()->constrained();
 
@@ -22,7 +23,7 @@ return new class extends Migration {
                                             // template: seeded from spc_nodes
                                             // yacht: duplicated from another yacht’s node
                                             // custom: user-built
-            $table->enum('linkage', ['linked','forked'])->default('forked');
+            $table->enum('linkage', ['linked','forked'])->nullable()->default('forked');
                                             // linked: stays connected to the template for updates
                                             //forked: snapshot, no sync
             $table->nullableMorphs('source'); // source_type, source_id (SpcNode or YachtSystemNode)

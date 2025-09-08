@@ -34,6 +34,21 @@ class DatabaseSeeder extends Seeder
         $this->call([
 
             AppConfigurationTableSeeder::class,
+            // --- SPATIE PERMISSIONS ---
+            // + load core spatie tables
+            TeamsTableSeeder::class,
+            RolesTableSeeder::class,
+            PermissionsTableSeeder::class,
+            // + load pivot tables for teams/roles/permissions
+            RoleHasPermissionsTableSeeder::class,
+            // seed Users AFTER foreign kex dependecnceis (team) AND before model_has_tables
+            UserTableSeeder::class,
+            UserContactSeeder::class,
+            // + load pivot tables for models (users)
+            ModelHasRolesTableSeeder::class,
+            ModelHasTeamsSeeder::class,
+            ModelHasPermissions::class,
+
             // Master data
             CatalogEmailSeeder::class,
             CatalogCompanySeeder::class,
@@ -49,12 +64,7 @@ class DatabaseSeeder extends Seeder
             CatalogMeasureSeeder::class,
             CatalogMeasureUomSeeder::class,
             CatalogMeasureModelSeeder::class,
-            // Catalog Master Data
-            SpcNodeTypeSeeder::class,
-            CatalogMakeSeeder::class,
-            CatalogModelSeeder::class,
-            CatalogSystemTableSeeder::class,
-            CatalogItemSeeder::class,
+
             // Requirements
             ReqGroupSeeder::class,
             ReqNodeSeeder::class,
@@ -62,24 +72,17 @@ class DatabaseSeeder extends Seeder
             ReqChkNodeSeeder::class,
             // Specifications
             SpcGroupSeeder::class,
+            // Catalog Master Data
+            SpcNodeTypeSeeder::class,
+            CatalogMakeSeeder::class,
+            CatalogModelSeeder::class,
+            CatalogSystemTableSeeder::class,
+            CatalogItemSeeder::class,
             SpcNodeSeeder::class,
             SpcTextSeeder::class,
             //Status table
             StatusTableSeeder::class, // must be loaded before User Requirements as have foreign key dependency
-            // --- SPATIE PERMISSIONS ---
-            // + load core spatie tables
-            TeamsTableSeeder::class,
-            RolesTableSeeder::class,
-            PermissionsTableSeeder::class,
-            // + load pivot tables for teams/roles/permissions
-            RoleHasPermissionsTableSeeder::class,
-            // seed Users AFTER foreign kex dependecnceis (team) AND before model_has_tables
-            UserTableSeeder::class,
-            UserContactSeeder::class,
-            // + load pivot tables for models (users)
-            ModelHasRolesTableSeeder::class,
-            ModelHasTeamsSeeder::class,
-            ModelHasPermissions::class,
+
 
 
 

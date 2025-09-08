@@ -44,8 +44,14 @@ class CatalogItem extends Model
         return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id');
     }
 
-    public function catalogMake()
+    public function make()
     {
         return $this->belongsTo(CatalogMake::class, 'make_id');
     }
+
+    public function model()
+    {
+        return $this->belongsTo(CatalogModel::class, 'model_id');
+    }
+
 }

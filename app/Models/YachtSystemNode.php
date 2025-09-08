@@ -14,7 +14,8 @@ class YachtSystemNode extends Model
 {
     protected $fillable = [
         'yacht_id',
-        'spc_node_id',
+        'spc_group_id',
+        'spc_node_type_id',
         'parent_id',
         'catalog_item_id',
         'source_spc_node_id',
@@ -27,7 +28,12 @@ class YachtSystemNode extends Model
 
     public function item()
     {
-        return $this->belongsTo(SpcNodeType::class, 'catalog_item_id', 'id');
+        return $this->belongsTo(CatalogItem::class, 'catalog_item_id', 'id');
+    }
+
+    public function measures()
+    {
+        return $this->morphMany(Measure::class, 'sourceable');
     }
 
     public function yacht()
@@ -35,9 +41,14 @@ class YachtSystemNode extends Model
         return $this->belongsTo(Yacht::class);
     }
 
-    public function specification()
+    public function spcNodeType()
     {
-        return $this->belongsTo(SpcNode::class, 'specification_category_id', 'id');
+        return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id');
+    }
+
+    public function spcGroup()
+    {
+        return $this->belongsTo(SpcGroup::class, 'spc_group_id', 'id');
     }
 
     public function children()
@@ -55,4 +66,6 @@ class YachtSystemNode extends Model
         return $this->hasMany(self::class, 'parent_id')
             ->where('id', '!=', $this->id);
     }
+
+
 }

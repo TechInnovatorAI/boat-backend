@@ -14,7 +14,10 @@ class YachtSystemIndex
 
         $languageId = 1; // English language
 
-        $rootNodes = YachtSystemNode::with(['children.children.children', 'item', 'specification'])
+        $rootNodes = YachtSystemNode::with([
+            'children.children.children',
+            'item:id,name',
+            'spcGroup:id,name', ])
             ->where('yacht_id', $yacht->id)
             ->whereNull('parent_id')
             ->get();

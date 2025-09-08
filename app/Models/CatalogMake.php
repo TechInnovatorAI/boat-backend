@@ -11,20 +11,14 @@ class CatalogMake extends Model
         'name',     // Make
     ];
 
-    /**
-     * Get the company associated with the yacht model.
-     */
     public function company()
     {
-        return $this->belongsTo(CatalogCompany::class, 'company_id', 'id');
+        return $this->belongsTo(CatalogCompany::class, 'catalog_company_id', 'id');
     }
 
-    /**
-     * Get the company associated with the yacht model.
-     */
-    public function models()
+    public function items()
     {
-        return $this->hasMany(CatalogModel::class, 'make_id');
+        return $this->hasMany(CatalogItem::class, 'make_id');
     }
 }
 

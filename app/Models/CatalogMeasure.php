@@ -28,4 +28,9 @@ class CatalogMeasure extends Model
     {
         return $this->belongsTo(CatalogUom::class, 'base_uom_id');
     }
+
+    public function modelAssignments()
+    {
+        return $this->hasMany(CatalogMeasureModel::class, 'catalog_measure_id');
+    }
 }
