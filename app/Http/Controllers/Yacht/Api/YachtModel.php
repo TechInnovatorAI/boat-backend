@@ -2,22 +2,19 @@
 
 namespace App\Http\Controllers\Yacht\Api;
 
-use App\Models\Country;
-use App\Models\User;
-use App\Models\Yacht;
-use App\Services\Catalog\CatalogMakeService;
+use App\Models\CatalogMake;
+use App\Models\CatalogModel;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class YachtModel
 {
-        public function __invoke(Yacht $yacht, CatalogMakeService $makeService)
+    public function __invoke(CatalogMake $make): JsonResponse
     {
-        // $countries = Country::select('id', 'name')->get();
-        $yachtMakes = $makeService->getYachtMakes();
+        $models = CatalogModel::query()
+            ->where('catalog_make_id', $make->id)
+            ->orderBy('name')
+            ->get(['id','name']);
 
-        return response()->json([
-            'makes'     => $yachtMakes,
-        ]);
+        return response()->json($models);
     }
 }

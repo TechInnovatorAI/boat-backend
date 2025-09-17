@@ -206,7 +206,7 @@ Route::group(['middleware' => ['api', 'auth:api']], function () {
 
     #region Yacht Controller
     Route::get('/yacht/makes', YachtMake::class);
-    Route::get('/yacht/models', YachtModel::class);
+    Route::get('/yacht/models/{make}', YachtModel::class);
     Route::post('/yacht/create', YachtCreateStore::class);
 
 });
