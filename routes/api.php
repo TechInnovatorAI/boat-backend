@@ -25,8 +25,9 @@ use App\Http\Controllers\API\UnitController;
 use App\Http\Controllers\API\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SocialiteController;
-use App\Http\Controllers\Yacht\Api\YachtCreate;
+use App\Http\Controllers\Yacht\Api\YachtMake;
 use App\Http\Controllers\Yacht\Api\YachtCreateStore;
+use App\Http\Controllers\Yacht\Api\YachtModel;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/welcome', ['as' => 'welcome', 'uses' => 'App\Http\Controllers\ASDController@viewWelcome']);
@@ -204,10 +205,14 @@ Route::group(['middleware' => ['api', 'auth:api']], function () {
     #endregion
 
     #region Yacht Controller
-    Route::get('/yacht/create', YachtCreate::class);
+    Route::get('/yacht/makes', YachtMake::class);
+    Route::get('/yacht/models', YachtModel::class);
     Route::post('/yacht/create', YachtCreateStore::class);
 
 });
+
+#endregion
+
 
 # region Yacht measure lookup
 Route::prefix('yacht/api')->group(function () {
@@ -217,6 +222,7 @@ Route::prefix('yacht/api')->group(function () {
 #endregion
 
 #endregion
+
 
 #region unprotected
 

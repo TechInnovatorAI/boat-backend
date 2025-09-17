@@ -9,9 +9,9 @@ use App\Services\Catalog\CatalogMakeService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class YachtCreate
+class YachtMake
 {
-        public function __invoke(User $User, Yacht $yacht, CatalogMakeService $makeService)
+        public function __invoke(Yacht $yacht, CatalogMakeService $makeService)
     {
         // $countries = Country::select('id', 'name')->get();
         $yachtMakes = $makeService->getYachtMakes();
