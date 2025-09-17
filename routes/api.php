@@ -25,19 +25,9 @@ use App\Http\Controllers\API\UnitController;
 use App\Http\Controllers\API\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SocialiteController;
-use App\Http\Controllers\Yacht\Api\YachtController;
+use App\Http\Controllers\Yacht\Api\YachtCreate;
+use App\Http\Controllers\Yacht\Api\YachtCreateStore;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
-|
-*/
 
 // Route::get('/welcome', ['as' => 'welcome', 'uses' => 'App\Http\Controllers\ASDController@viewWelcome']);
 // Route::get('/user_not_logged', ['as' => 'user_not_logged', 'uses' => 'App\Http\Controllers\ASDController@userNotLogged']);
@@ -214,9 +204,9 @@ Route::group(['middleware' => ['api', 'auth:api']], function () {
     #endregion
 
     #region Yacht Controller
-    Route::get('/yacht-create', [YachtController::class, 'create']);
-    Route::post('/yacht-create', [YachtController::class, 'store']);
-    #endregion
+    Route::get('/yacht/create', YachtCreate::class);
+    Route::post('/yacht/create', YachtCreateStore::class);
+
 });
 
 # region Yacht measure lookup

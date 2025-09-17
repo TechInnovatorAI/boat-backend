@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Reference users table
             $table->foreignId('yacht_id')->constrained()->onDelete('cascade'); // Reference yachts table
             $table->morphs('specificationable'); // Creates `specificationable_type' and`specification_id`
-            $table->foreignId('status_id')->constrained('statuses')->onDelete('cascade');
+            $table->foreignId('status_id')->constrained('catalog_statuses')->onDelete('cascade');
             $table->unique(['user_id', 'specificationable_type', 'specificationable_id'], 'user_specification_unique'); // unique field so ONLY one combination of (for example) requirement and its clause CAN be created
 
             $table->timestamps();

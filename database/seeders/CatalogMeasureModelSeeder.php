@@ -107,21 +107,33 @@ class CatalogMeasureModelSeeder extends Seeder
                 'typable_id'  => null,
                 'catalog_measure_id' => 17, // 'CABINS'      => ['ea'],
             ],
-            // ALL Spc Nodes for User Custom Node
+            // SpcNodeTypes
+            // SpcNode>Liferaft
             [
                 'typable_type' => SpcNodeType::class,
-                'typable_id' => null,
-                'catalog_measure_id' => 17, // 'COUNT'      => ['ea'],
+                'typable_id' => 1, // Liferaft
+                'catalog_measure_id' => 17, // 'COUNT',
             ],
             [
                 'typable_type' => SpcNodeType::class,
-                'typable_id' => null,
-                'catalog_measure_id' => 18, // 'LENGTH'      => ['ea'],
+                'typable_id' => 1, // Liferaft
+                'catalog_measure_id' => 18, // 'LENGTH'
             ],
+            [
+                'typable_type' => SpcNodeType::class,
+                'typable_id' => 1, // Liferaft
+                'catalog_measure_id' => 19, // 'LENGTH'      => ['ea'],
+            ],
+            [
+                'typable_type' => SpcNodeType::class,
+                'typable_id' => 1, // Liferaft
+                'catalog_measure_id' => 21, // 'LENGTH'      => ['ea'],
+            ],
+
             // Engine Spc Nodes
             [
                 'typable_type' => SpcNodeType::class,
-                'typable_id' => 2,
+                'typable_id' => 2, // Engine
                 'catalog_measure_id' => 15, // 'ENG POWER'      => ['kw'],
             ]
         ];

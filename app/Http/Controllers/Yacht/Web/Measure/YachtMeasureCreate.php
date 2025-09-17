@@ -14,7 +14,7 @@ class YachtMeasureCreate
 {
     public function __invoke(User $user, Yacht $yacht)
     {
-        $modelType = 'yacht';
+        $modelType = yacht::class;
 
         // Measures already recorded for this yacht
         $existingMeasureIds = Measure::query()
@@ -23,7 +23,7 @@ class YachtMeasureCreate
             ->pluck('catalog_measure_id');
 
         $yachtMeasures = CatalogMeasureModel::query()
-            ->where('model_type', $modelType)
+            ->where('typable_type', $modelType)
             ->whereNotIn('catalog_measure_id', $existingMeasureIds)
             ->with(['measure:id,name,symbol',])
             ->orderBy(
@@ -34,7 +34,7 @@ class YachtMeasureCreate
             ->get([
                 'id',
                 'catalog_measure_id',
-                'model_type',
+                'typable_type',
             ]);
 
         return view('yacht.measure.create',[

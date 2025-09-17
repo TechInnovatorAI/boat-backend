@@ -23,11 +23,13 @@ class YachtShow
             'name' => $yacht->name,
             'buildDate' => $yacht->build_date,
             'type' => $yacht->spcType?->name,
-            'make' => $yacht->catalogMake?->name,
+            'make' => $yacht->catalogModel?->make->name,
 //            'make' => $yacht->catalogItem?->catalogModel?->catalogMake?->name,
             'model' => $yacht->catalogItem?->catalogModel?->name,
+            'model2' => $yacht->catalogModel?->name,
             'itemName' => $yacht->catalogItem?->name,
             'manufacturer' => $yacht->catalogItem?->catalogModel?->catalogMake?->company?->name,
+            'manufacturer2' => $yacht->catalogModel?->make?->company?->name,
             'country' => $yacht->country?->name,
             'crewList' => $yacht->yachtCrew->map(function ($crewList) {
                 return [

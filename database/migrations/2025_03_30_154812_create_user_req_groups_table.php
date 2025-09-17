@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('req_group_id')->constrained('req_groups')->onDelete('cascade');
             $table->boolean('in_scope')->default(false); // allows user to tag as compliant relevant
-            $table->foreignId('status_id')->constrained('statuses')->onDelete('cascade');
+            $table->foreignId('status_id')->constrained('catalog_statuses')->onDelete('cascade');
             $table->unique(['user_id', 'req_group_id'], 'user_req_group_unique'); //
 
             $table->timestamps();

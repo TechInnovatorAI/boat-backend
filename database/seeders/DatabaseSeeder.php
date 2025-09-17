@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Checklist;
 use App\Models\SpcNodeType;
 use App\Models\CatalogLang;
 use App\Models\ReqItem;
@@ -64,7 +65,7 @@ class DatabaseSeeder extends Seeder
             CatalogMeasureSeeder::class,
             CatalogMeasureUomSeeder::class,
             CatalogMeasureModelSeeder::class,
-
+            CatalogEventKindSeeder::class,
             // Requirements
             ReqGroupSeeder::class,
             ReqNodeSeeder::class,
@@ -75,32 +76,36 @@ class DatabaseSeeder extends Seeder
             // Catalog Master Data
             SpcNodeTypeSeeder::class,
             CatalogMakeSeeder::class,
+            CatalogMakeScopeSeeder::class,
             CatalogModelSeeder::class,
             CatalogSystemTableSeeder::class,
             CatalogItemSeeder::class,
             SpcNodeSeeder::class,
             SpcTextSeeder::class,
-            //Status table
-            StatusTableSeeder::class, // must be loaded before User Requirements as have foreign key dependency
-
-
-
+            //CatalogStatus table
+            CatalogStatusTableSeeder::class, // must be loaded before User Requirements as have foreign key dependency
 
             // --- PRODUCT TEMPLATES ---
             MasterProductTableSeeder::class,
+            // Maintenance checklists
+            CatalogCheckListSeeder::class,
 
             // --- Yachts ---
             YachtsSeeder::class,
             YachtSystemsSeeder::class,
             YachtSystemItemSeeder::class,
-
+            YachtEventSeeder::class,
+            YachtEventCheckItemSeeder::class,
             // --- Crews ---
             YachtUserSeeder::class,
             YachtCrewsSeeder::class,
             YachtTripsSeeder::class,
-
-            // --- User Specification Data ---
+            // --- Systems ---
             YachtSystemNodeSeeder::class,
+            // --- Events ---
+            ChecklistSeeder::class,
+            ChecklistItemSeeder::class,
+            ChecklistChecklistItemSeeder::class,
         ]);
 
 //		$this->call(ResultTableSeeder::class);

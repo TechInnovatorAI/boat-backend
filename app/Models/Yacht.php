@@ -12,6 +12,7 @@ class Yacht extends Model
         'spc_node_type_id',
         'item_id',
         'country_id',
+        'catalog_model_id',
         'build_date',
         'country_id',
         'uom_system'
@@ -34,7 +35,7 @@ class Yacht extends Model
      */
     public function catalogModel() // this must NOT be called Model as this is a reserved term in laravel and functions will not work
     {
-        return $this->belongsTo(CatalogModel::class, 'model_id');
+        return $this->belongsTo(CatalogModel::class, 'catalog_model_id');
     }
 
    /* public function catalogItem() //
@@ -72,6 +73,11 @@ class Yacht extends Model
         return $this->hasMany(YachtSystemNode::class)
             ->whereIn('spc_node_type_id', [13, 14]);
     }
+
+    public function events() {
+        return $this->morphMany(YachtEvent::class, 'eventable');
+    }
+
 
     public function documents()
     {

@@ -21,4 +21,5 @@ class CatalogMeasureModel extends Model
     {
         return $this->belongsTo(CatalogMeasure::class, 'catalog_measure_id');
     }
+
 }

@@ -20,20 +20,21 @@
             <div class="space-x-2">
                 <a href="{{ route('yacht.edit', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Edit</a>
-
             </div>
         </div>
 
         <!-- Buttons -->
         <div class="flex items-center justify-between mb-4">
             <div class="space-x-2">
-                <!-- Button>System>Parents-->
+                <!-- Button>System>Parents Nodes-->
                 <a href="{{ route('yacht.system.parents', ['user' => $userId, 'yacht' => $yacht->id]) }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems</a>
-
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">System Parents</a>
                 <!-- Button>Systems-->
                 <a href="{{ route('yacht.system.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">System Nodes</a>
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">System All</a>
+                <!-- Button>Events-->
+                <a href="{{ route('yacht.event.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Events</a>
                 <!-- Button>Measures-->
                 <a href="{{ route('yacht.measure.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Measures</a>
@@ -51,7 +52,7 @@
 
         <hr class="mb-6">
 
-        <!-- Yacht Information Group via item  id-->
+        <!-- Yacht Information -->
         <div class="space-y-4 text-gray-700">
 
             <!-- Yacht Id -->
@@ -87,13 +88,13 @@
             <!-- Yacht Model -->
             <div class="flex">
                 <span class="w-48 font-medium">Model:</span>
-                <span>{{ $yacht->model ?? '' }}</span>
+                <span>{{ $yacht->model2 ?? '' }}</span>
             </div>
 
             <!-- Yacht Manufacturer -->
             <div class="flex">
                 <span class="w-48 font-medium">Manufacturer:</span>
-                <span>{{ $yacht->manufacturer ?? '' }}</span>
+                <span>{{ $yacht->manufacturer2 ?? '' }}</span>
             </div>
 
             <!-- Yacht Country -->

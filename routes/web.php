@@ -39,9 +39,11 @@ use App\Http\Controllers\Admin\SpcNodes\SpcNodeParentCreate;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeParentCreateStore;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodeParents;
 use App\Http\Controllers\Admin\SpcNodes\SpcNodesIndex;
+use App\Http\Controllers\Admin\SpcNodeTypeMeasures\ModelMeasureIndex;
 use App\Http\Controllers\Admin\Uom\UnitController;
 use App\Http\Controllers\Admin\Uom\UnitConversionController;
 use App\Http\Controllers\Admin\Uom\UomIndex;
+use App\Http\Controllers\Admin\YachtSystemMeasures\YachtSystemNodeMeasureIndex;
 use App\Http\Controllers\AffiliateController;
 use App\Http\Controllers\Ajax\MeasureUomsIndex;
 use App\Http\Controllers\Ajax\SpcGroupChildIndex;
@@ -84,9 +86,15 @@ use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\UserDashboardController;
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\UserSubscriptionsController;
+use App\Http\Controllers\Yacht\Web\Checklist\YachtChecklistIndex;
+use App\Http\Controllers\Yacht\Web\Checklist\YachtChecklistSelectForm;
+use App\Http\Controllers\Yacht\Web\Checklist\YachtChecklistSelectSubmit;
+use App\Http\Controllers\Yacht\Web\Checklist\YachtChecklistShow;
 use App\Http\Controllers\Yacht\Web\Crew\YachtCrewIndex;
 use App\Http\Controllers\Yacht\Web\Document\YachtDocumentController;
 use App\Http\Controllers\Yacht\Web\Document\YachtDocumentIndex;
+use App\Http\Controllers\Yacht\Web\Event\YachtEventCreate;
+use App\Http\Controllers\Yacht\Web\Event\YachtEventIndex;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureCreate;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureDestroy;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureEdit;
@@ -254,8 +262,8 @@ Route::get('/deeplink/{path}', function (Request $request, $path) {
 Route::get('/{user}/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 #endregion
 
-#region App Status & Data
-// App Status Routes
+#region App CatalogStatus & Data
+// App CatalogStatus Routes
 Route::get('/app-status', [AppController::class, 'getAppConfiguration'])->name('AppStatus');
 Route::post('/app-status', [AppController::class, 'setAppStatus'])->name('AppStatusSet');
 Route::post('/maintenance-mode', [AppController::class, 'setMaintenanceModeDetails'])->name('MaintenanceModeSet');
@@ -283,7 +291,7 @@ Route::get('/themes/list', [ThemeController::class, 'index'])->name('ThemesList'
 
 // Themes Routes
 Route::get('/images/list', [ImageController::class, 'index'])->name('ImagesList');
-#endregion // App Status & Data
+#endregion // App CatalogStatus & Data
 
 #region Medical
 Route::get('/diagnoses-illness/list', [DiagnosesIllnessController::class, 'index'])->name('DiagnosesIllnessList');
@@ -469,9 +477,11 @@ Route::get('/subregion/list', [SubregionController::class, 'index'])->name('Subr
 Route::get('/region/list', [RegionController::class, 'index'])->name('RegionList');
 #endregion
 
-#region UOM Units
+#region UOM
 Route::group(['middleware' => 'auth', 'prefix' => 'admin/uom'], function () {
     Route::get('/', UomIndex::class)->name('uom.index');
+    Route::get('/model', ModelMeasureIndex::class)->name('model.measure.index');
+
     Route::post('/store', [UnitController::class, 'store'])->name('UnitStore');
     Route::any('/edit/{uom}', [UnitController::class, 'manage'])->name('UnitManage');
     Route::get('/edit/approve/{uom}', [UnitController::class, 'approve'])->name('UnitApprove');
@@ -581,6 +591,30 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/mea
     Route::patch('/{measure}/display-uom', YachtMeasureSetDisplayUom::class)->name('yacht.measure.display_uom');
 });
 #endregion
+
+#region Yacht Events
+Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/events'], function () {
+    Route::get('/',YachtEventIndex::class)->name('yacht.event.index');
+    Route::get('/checklist/select',YachtChecklistSelectForm::class)->name('yacht.checklist.select.form');
+    Route::post('/checklist/select',YachtChecklistSelectSubmit::class)->name('yacht.checklist.select.submit');
+    Route::get('/checklist/{checklist}',YachtChecklistShow::class)->name('yacht.checklist.show');
+    Route::get('/create',      YachtEventCreate::class)->name('yacht.event.create');
+ //   Route::get('/{checklists}/checklist',      YachtChecklists::class)->name('yacht.checklist.index');
+
+
+    // Route::get('/clone', YachtSystemCloneSelectSpcGroupParent::class)->withoutScopedBindings()->name('yacht.system.clone.select.parent');
+
+    /*
+    Route::post('/',           YachtMeasureStore::class)->name('yacht.measure.store');
+    Route::get('/{measure}/edit', YachtMeasureEdit::class)->name('yacht.measure.edit');
+    Route::put('/{measure}',   YachtMeasureUpdate::class)->name('yacht.measure.update');
+    Route::delete('/{measure}',YachtMeasureDestroy::class)->name('yacht.measure.destroy');
+
+    Route::patch('/{measure}/display-uom', YachtMeasureSetDisplayUom::class)->name('yacht.measure.display_uom');
+    */
+});
+#endregion
+
 
 #region ajax
 Route::get('/ajax/measures/{measure}/uoms', MeasureUomsIndex::class)->name('ajax.measure.uoms');

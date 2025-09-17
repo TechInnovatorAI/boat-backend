@@ -7,20 +7,18 @@ use App\Models\CatalogMake;
 use App\Models\Country;
 use App\Models\User;
 use App\Models\Yacht;
+use App\Services\Catalog\CatalogMakeService;
 
 class YachtCreate
 {
-    public function __invoke(User $User, Yacht $yacht)
+    public function __invoke(User $User, Yacht $yacht, CatalogMakeService $makeService)
     {
-        $companies = CatalogCompany::select('id', 'name')->get();
         $countries = Country::select('id', 'name')->get();
-        $yachtMakes = CatalogMake::select('id', 'name')
-            ->with(['models' => function ($query) {
-                $query->select('id', 'make_id', 'name');
-            }])->get();
+
+        $yachtMakes = $makeService->getYachtMakes();
 
         return view('yacht.create', compact(
-            'companies',
+          //  'companies',
             'countries',
             'yachtMakes'
         ));

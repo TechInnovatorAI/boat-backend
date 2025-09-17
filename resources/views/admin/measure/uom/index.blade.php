@@ -27,10 +27,7 @@
 						<span class="block">System</span>
 						<span class="block">Kind</span></th>
 					<th class="thl">Measures</th>
-					<th class="thl">Kind</th>
-					<th class="thc">System</th>
-					<th class="thc">Is Base</th>
-					<th class="thc">Measures</th>
+					<th class="thl">Model</th>
 					<th class="thc">Action</th>
 				</tr>
 				</thead>

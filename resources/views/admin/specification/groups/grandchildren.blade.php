@@ -10,7 +10,7 @@
 
 
 
-    <!--- Status --->
+    <!--- CatalogStatus --->
     @if (session('status'))
         <div class="text-green-500">{{ session('status') }}</div>
     @endif

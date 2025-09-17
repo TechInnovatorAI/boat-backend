@@ -22,7 +22,7 @@ return new class extends Migration {
             $table->index(['requirementable_type', 'requirementable_id'], 'req_item_reqable_idx');
 
             $table->boolean('in_scope')->default(false); // allows user to tag as compliant relevant
-            $table->foreignId('status_id')->constrained('statuses')->onDelete('cascade');
+            $table->foreignId('status_id')->constrained('catalog_statuses')->onDelete('cascade');
 
             $table->unique(['user_id', 'requirementable_type', 'requirementable_id'], 'user_requirement_unique');
 

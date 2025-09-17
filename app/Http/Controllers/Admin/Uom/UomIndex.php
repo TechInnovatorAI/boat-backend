@@ -23,7 +23,7 @@ class UomIndex
             ->orderBy('is_base')
             ->get();
 
-        return view('admin.uom.index', [
+        return view('admin.measure.uom.index', [
             'uoms' => $uoms,
           ]);
     }

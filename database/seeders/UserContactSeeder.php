@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Status;
+use App\Models\CatalogStatus;
 use App\Models\UserContact;
 use Illuminate\Database\Seeder;
 

@@ -68,7 +68,7 @@ class AppController extends Controller
             'entityType' => 'appStatus',
             'actionType' => 'update',
             'value' => $statusValue,
-            'details' => 'App Status updated to ' . $statusValue,
+            'details' => 'App CatalogStatus updated to ' . $statusValue,
         ]);
 
         return response($appStatus, 200, []);

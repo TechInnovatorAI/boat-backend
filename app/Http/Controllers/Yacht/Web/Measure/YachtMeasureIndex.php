@@ -14,7 +14,7 @@ class YachtMeasureIndex
         $userId = auth()->id();
 
         $yachtMeasures = Measure::query()
-            ->where('measures.sourceable_type', 'Yacht::class' )
+            ->where('measures.sourceable_type', Yacht::class )
             ->where('measures.sourceable_id', $yacht->id)
             ->with([
                 'catalogMeasure:id,name,symbol,base_uom_id',

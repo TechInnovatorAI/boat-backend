@@ -71,7 +71,7 @@ class CatalogMeasureSeeder extends Seeder
             ],
             [
                 'id' => 8,
-                'symbol'         => 'SAIL_AREA',
+                'symbol'         => 'AREA_SAIL',
                 'name'           => 'Sail Area',
                 'description'    => 'Total sail area.',
                 'base_uom_id'    => 35, //'m2',
@@ -79,7 +79,7 @@ class CatalogMeasureSeeder extends Seeder
             ],
             [
                 'id' => 9,
-                'symbol'         => 'FUEL_CAP',
+                'symbol'         => 'CAP_FUEL',
                 'name'           => 'Fuel Capacity',
                 'description'    => 'Total fuel capacity.',
                 'base_uom_id'    => 19, // 'L',
@@ -87,7 +87,7 @@ class CatalogMeasureSeeder extends Seeder
             ],
             [
                 'id' => 10,
-                'symbol'         => 'WATER_CAP',
+                'symbol'         => 'CAP_WATER',
                 'name'           => 'Fresh Water Capacity',
                 'description'    => 'Potable/fresh water tank capacity.',
                 'base_uom_id'    => 19, // 'L',
@@ -95,7 +95,7 @@ class CatalogMeasureSeeder extends Seeder
             ],
             [
                 'id' => 11,
-                'symbol'         => 'HOLDING_CAP',
+                'symbol'         => 'CAP_HOLDING',
                 'name'           => 'Holding Tank Capacity',
                 'description'    => 'Black/grey water holding tank capacity.',
                 'base_uom_id'    => 19, // 'L',
@@ -103,7 +103,7 @@ class CatalogMeasureSeeder extends Seeder
             ],
             [
                 'id' => 12,
-                'symbol'         => 'CRUISE_SPD',
+                'symbol'         => 'SPD_CRUISE',
                 'name'           => 'Cruising Speed',
                 'description'    => 'Typical cruising speed.',
                 'base_uom_id'    => 27, // 'kn', // adjust to 'kt' if your UoM uses that symbol
@@ -111,7 +111,7 @@ class CatalogMeasureSeeder extends Seeder
             ],
             [
                 'id' => 13,
-                'symbol'         => 'MAX_SPD',
+                'symbol'         => 'SPD_MAX',
                 'name'           => 'Maximum Speed',
                 'description'    => 'Top speed.',
                 'base_uom_id'    => 27, // 'kn',
@@ -127,7 +127,7 @@ class CatalogMeasureSeeder extends Seeder
             ],
             [
                 'id' => 15,
-                'symbol'         => 'ENG_POWER',
+                'symbol'         => 'POWER_ENG',
                 'name'           => 'Engine Power (Total)',
                 'description'    => 'Total installed propulsion power.',
                 'base_uom_id'    => 31, // 'kW',
@@ -135,7 +135,7 @@ class CatalogMeasureSeeder extends Seeder
             ],
             [
                 'id' => 16,
-                'symbol'         => 'BERTHS',
+                'symbol'         => 'COUNT_BERTHS',
                 'name'           => 'Berths',
                 'description'    => 'Number of sleeping berths.',
                 'base_uom_id'    => 26, // 'ea',
@@ -157,6 +157,63 @@ class CatalogMeasureSeeder extends Seeder
                 'base_uom_id'    => 8, // 'm',
                 'decimal_places' => 3,
             ],
+            [
+                'id' => 19,
+                'symbol'         => 'CAP_PASSENGER',
+                'name'           => 'Passenger Capacity',
+                'description'    => 'Capacity to carry passengers .',
+                'base_uom_id'    => 26, // 'ea',
+                'decimal_places' => 0,
+            ],
+            [
+                'id' => 21,
+                'symbol'         => 'LENGTH_INFLATED',
+                'name'           => 'Inflated length',
+                'description'    => 'Length given device is inflated.',
+                'base_uom_id'    => 8, // 'm',
+                'decimal_places' => 0,
+            ],
+            [
+                'id' => 22,
+                'symbol'         => 'LENGTH_WIDTH_INFLATED',
+                'name'           => 'Inflated width',
+                'description'    => 'Width given device is inflated.',
+                'base_uom_id'    => 8, // 'm',
+                'decimal_places' => 0,
+            ],
+            [
+                'id' => 23,
+                'symbol'         => 'LENGTH_HEIGHT_INFLATED',
+                'name'           => 'Inflated height',
+                'description'    => 'Height given device is inflated.',
+                'base_uom_id'    => 8, // 'm',
+                'decimal_places' => 0,
+            ],
+            [
+                'id' => 24,
+                'symbol'         => 'LENGTH_PACKED',
+                'name'           => 'Packed length',
+                'description'    => 'Length given device is packed.',
+                'base_uom_id'    => 8, // 'm',
+                'decimal_places' => 0,
+            ],
+            [
+                'id' => 25,
+                'symbol'         => 'LENGTH_WIDTH_PACKED',
+                'name'           => 'Packed width',
+                'description'    => 'Width given device is packed.',
+                'base_uom_id'    => 8, // 'm',
+                'decimal_places' => 0,
+            ],
+            [
+                'id' => 26,
+                'symbol'         => 'LENGTH_HEIGHT_PACKED',
+                'name'           => 'Packed height',
+                'description'    => 'Height given device is inflated.',
+                'base_uom_id'    => 8, // 'm',
+                'decimal_places' => 0,
+            ],
+
         ];
 
         foreach ($yachtMeasures as $key => $yachtMeasure) {

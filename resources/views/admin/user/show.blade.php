@@ -24,7 +24,7 @@
         <div class="py-1">
             <a href="/dashboard">Home</a> &#62; <a href="/users">Users</a> &#62; <a href="#">{{$userName}}</a>
         </div>
-        <!-- Session Status -->
+        <!-- Session CatalogStatus -->
         <x-auth-session-status class="mb-4" :status="session('status')"/>
         <!-- Validation Errors -->
         <x-auth-validation-errors class="mb-4" :errors="$errors"/>
@@ -43,7 +43,7 @@
                 <div class="mr-2 w-36">ID &#58;</div>
                 <div class="user-value">{{isset($user->id) ? $user->id : ''}}</div>
             </div>
-            <!-- User Status -->
+            <!-- User CatalogStatus -->
             <div class="flex">
                 <label class="mr-2 w-36">Status &#58;</label>
                 <p class="">{{isset($user->user_status) ? ($user->user_status ? 'Active' : 'Inactive') : ''}}</p>
