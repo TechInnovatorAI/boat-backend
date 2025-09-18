@@ -8,7 +8,7 @@ return new class extends Migration {
 
     public function up(): void
     {
-        Schema::create('yacht_events', function (Blueprint $table) {
+        Schema::create('events', function (Blueprint $table) {
             $table->id();
 
             $table->morphs('eventable'); // eventable_type, eventable_id (YachtSystemNode, etc.)
@@ -22,12 +22,13 @@ return new class extends Migration {
             $table->timestamp('started_at')->nullable();
             $table->timestamp('completed_at')->nullable();
             $table->timestamps();
+
             $table->index(['event_kind_id','status_id']);
         });    }
 
     public function down(): void
     {
-        Schema::dropIfExists('yacht_events');
+        Schema::dropIfExists('events');
     }
 };
 

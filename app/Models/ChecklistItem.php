@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ChecklistItem extends Model
@@ -16,16 +15,31 @@ class ChecklistItem extends Model
         'targetable_id',
     ];
 
-    public function checklists() {
+    protected $casts = [
+        'required' => 'boolean',
+    ];
+
+    public function checklists()
+    {
         return $this->belongsToMany(
             Checklist::class,
             'checklist_checklist_items',
             'item_id',
             'checklist_id'
-        );
+        )
+            ->withPivot('sort_order')
+            ->withTimestamps();
     }
 
-    public function targetable() {
+    /** Polymorphic target (YachtSystemNode, Yacht, Crew, etc.) */
+    public function targetable()
+    {
         return $this->morphTo();
+    }
+
+    /** Instantiated event check items cloned from this template */
+    public function eventCheckItems()
+    {
+        return $this->hasMany(EventCheckItem::class, 'checklist_item_id');
     }
 }

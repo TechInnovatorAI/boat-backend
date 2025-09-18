@@ -75,7 +75,7 @@ class Yacht extends Model
     }
 
     public function events() {
-        return $this->morphMany(YachtEvent::class, 'eventable');
+        return $this->morphMany(Event::class, 'eventable');
     }
 
 

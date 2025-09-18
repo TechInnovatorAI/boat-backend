@@ -39,5 +39,10 @@ class CatalogUom extends Model
         return $this->hasMany(CatalogMeasureUom::class, 'catalog_uom_id');
     }
 
+    public function effects() {
+        return $this->hasMany(EventEffect::class, 'value_uom_id');
+    }
+
+
 
 }

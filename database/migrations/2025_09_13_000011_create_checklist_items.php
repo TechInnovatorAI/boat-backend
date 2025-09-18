@@ -18,13 +18,18 @@ return new class extends Migration {
 
             $table->morphs('targetable'); // (YachtSystemNode, Yacht, Crew etc.)
 
+            $table->foreignId('catalog_measure_id')
+                ->nullable()
+                ->constrained('catalog_measures')
+                ->nullOnDelete();
+
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('catalog_checklist_items');
+        Schema::dropIfExists('checklist_items');
     }
 };
 

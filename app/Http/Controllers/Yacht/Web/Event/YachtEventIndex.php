@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Yacht\Web\Event;
 
 use App\Models\User;
 use App\Models\Yacht;
-use App\Models\YachtEvent;
+use App\Models\Event;
 use App\Models\YachtSystemNode;
 
 class YachtEventIndex
@@ -14,7 +14,7 @@ class YachtEventIndex
         $userId = auth()->id();
         $yachtId = $yacht->id;
 
-        $events = YachtEvent::whereHasMorph(
+        $events = Event::whereHasMorph(
             'eventable',
             [YachtSystemNode::class, Yacht::class],
             function ($q, $type) use ($yachtId) {
@@ -28,7 +28,7 @@ class YachtEventIndex
             ->with([
                 'kind:id,name',
                 'status:id,name',
-                'checkItems:id,event_id,label,required,result_status_id,comment,sort_order',
+                'items:id,event_id,label,required,result_status_id,comment,sort_order',
                 // optionally:
                 // 'works:id,event_id,action,description,planned,started_at,completed_at,performed_by',
                 // 'effects:id,event_id,catalog_measure_id,op,value,value_uom_id,value_base,measured_before_base,measured_after_base,note',
@@ -49,8 +49,8 @@ class YachtEventIndex
                 ],
                 'started_at'    => $event->started_at, // if you want status label
                 'completed_at'    => $event->started_at, // if you want status label
-                'check_items' => $event->checkItems
-                    ->sortBy('sort_order')
+                'check_items' => $event->items
+                   ->sortBy('sort_order')
                     ->values()
                     ->map(function ($ci) {
                         return [
@@ -63,7 +63,7 @@ class YachtEventIndex
                         ];
                     })->all(),
                 // optionally include counts for UI badges:
-                'check_items_count' => $event->checkItems->count(),
+                'check_items_count' => $event->items->count(),
             ];
         })->toArray();
 

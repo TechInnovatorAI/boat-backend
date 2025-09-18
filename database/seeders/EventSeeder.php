@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Models\YachtEvent;
+use App\Models\Event;
 use App\Models\YachtSystemNode;
 use Illuminate\Database\Seeder;
 
-class YachtEventSeeder extends Seeder
+class EventSeeder extends Seeder
 {
     public function run(): void
     {
@@ -24,7 +24,7 @@ class YachtEventSeeder extends Seeder
         ];
 
         foreach ($kinds as $kind) {
-            YachtEvent::create($kind);
+            Event::create($kind);
         }
     }
 }

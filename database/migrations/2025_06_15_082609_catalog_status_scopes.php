@@ -11,7 +11,7 @@ return new class extends Migration {
         Schema::create('catalog_status_scopes', function (Blueprint $table) {
             $table->id();
             $table->foreignId('catalog_status_id')->constrained('catalog_statuses')->cascadeOnDelete();
-            $table->string('model');                  // e.g. App\Models\YachtEvent, App\Models\YachtEventCheckItem
+            $table->string('model');                  // e.g. App\Models\Event, App\Models\EventCheckItem
             $table->string('field')->nullable();      // e.g. 'status', 'result'
             $table->foreignId('catalog_event_kind_id')->nullable()->constrained('catalog_event_kinds')->nullOnDelete();
             $table->boolean('is_allowed')->default(true);

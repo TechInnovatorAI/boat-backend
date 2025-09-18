@@ -95,6 +95,7 @@ use App\Http\Controllers\Yacht\Web\Document\YachtDocumentController;
 use App\Http\Controllers\Yacht\Web\Document\YachtDocumentIndex;
 use App\Http\Controllers\Yacht\Web\Event\YachtEventCreate;
 use App\Http\Controllers\Yacht\Web\Event\YachtEventIndex;
+use App\Http\Controllers\Yacht\Web\Event\YachtEventExecuteShow;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureCreate;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureDestroy;
 use App\Http\Controllers\Yacht\Web\Measure\YachtMeasureEdit;
@@ -592,26 +593,19 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/mea
 });
 #endregion
 
+#region Yacht Checklists
+Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/checklist'], function () {
+    Route::get('/select',YachtChecklistSelectForm::class)->name('yacht.checklist.select.form');
+    Route::post('/select',YachtChecklistSelectSubmit::class)->name('yacht.checklist.select.submit');
+    Route::get('/{checklist}',YachtChecklistShow::class)->name('yacht.checklist.show');
+});
+#endregion
+
 #region Yacht Events
 Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/events'], function () {
     Route::get('/',YachtEventIndex::class)->name('yacht.event.index');
-    Route::get('/checklist/select',YachtChecklistSelectForm::class)->name('yacht.checklist.select.form');
-    Route::post('/checklist/select',YachtChecklistSelectSubmit::class)->name('yacht.checklist.select.submit');
-    Route::get('/checklist/{checklist}',YachtChecklistShow::class)->name('yacht.checklist.show');
     Route::get('/create',      YachtEventCreate::class)->name('yacht.event.create');
- //   Route::get('/{checklists}/checklist',      YachtChecklists::class)->name('yacht.checklist.index');
-
-
-    // Route::get('/clone', YachtSystemCloneSelectSpcGroupParent::class)->withoutScopedBindings()->name('yacht.system.clone.select.parent');
-
-    /*
-    Route::post('/',           YachtMeasureStore::class)->name('yacht.measure.store');
-    Route::get('/{measure}/edit', YachtMeasureEdit::class)->name('yacht.measure.edit');
-    Route::put('/{measure}',   YachtMeasureUpdate::class)->name('yacht.measure.update');
-    Route::delete('/{measure}',YachtMeasureDestroy::class)->name('yacht.measure.destroy');
-
-    Route::patch('/{measure}/display-uom', YachtMeasureSetDisplayUom::class)->name('yacht.measure.display_uom');
-    */
+    Route::get('/{event}/execute', YachtEventExecuteShow::class)->name('yacht.event.execute');
 });
 #endregion
 

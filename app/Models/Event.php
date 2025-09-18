@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use Database\Seeders\YachtEventCheckItemSeeder;
+use Database\Seeders\EventCheckItemSeeder;
 use Illuminate\Database\Eloquent\Model;
 
-class YachtEvent extends Model
+class Event extends Model
 {
     protected $fillable = [
         'eventable_type',
@@ -30,16 +30,16 @@ class YachtEvent extends Model
         return $this->morphTo();
     } // YachtSystemNode, Yacht, etc.
 
-    public function checkItems() {
-        return $this->hasMany(YachtEventCheckItem::class, 'event_id')->orderBy('sort_order');
+    public function items() {
+        return $this->hasMany(EventCheckItem::class, 'event_id')->orderBy('sort_order');
     }
 
     public function works() {
-        return $this->hasMany(YachtEventWork::class, 'event_id');
+        return $this->hasMany(EventWork::class, 'event_id');
     }
 
     public function effects() {
-        return $this->hasMany(YachtEventEffect::class, 'event_id');
+        return $this->hasMany(EventEffect::class, 'event_id');
     }
 
     public function template() {
@@ -56,6 +56,16 @@ class YachtEvent extends Model
 
     public function kind() {
         return $this->belongsTo(CatalogEventKind::class, 'event_kind_id');
+    }
+    // Users
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function assignee()
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
     }
 
 }

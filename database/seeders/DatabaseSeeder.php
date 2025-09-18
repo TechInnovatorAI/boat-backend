@@ -94,8 +94,8 @@ class DatabaseSeeder extends Seeder
             YachtsSeeder::class,
             YachtSystemsSeeder::class,
             YachtSystemItemSeeder::class,
-            YachtEventSeeder::class,
-            YachtEventCheckItemSeeder::class,
+            EventSeeder::class,
+            EventCheckItemSeeder::class,
             // --- Crews ---
             YachtUserSeeder::class,
             YachtCrewsSeeder::class,

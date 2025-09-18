@@ -148,4 +148,9 @@ class User extends Authenticatable
     {
         return $this->morphMany(CatalogDocument::class, 'documentable');
     }
+
+    public function performs()
+    {
+        return $this->hasMany(EventWork::class, 'performed_by');
+    }
 }

@@ -8,9 +8,10 @@ return new class extends Migration {
 
     public function up(): void
     {
-        Schema::create('yacht_event_effects', function (Blueprint $table) {
+        Schema::create('event_effects', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('event_id')->constrained('yacht_events')->cascadeOnDelete();
+
+            $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->foreignId('catalog_measure_id')->constrained('catalog_measures')->cascadeOnDelete();
             $table->enum('op', ['set','add','subtract','reset']);
             $table->decimal('value', 34, 18)->default(0);
@@ -19,7 +20,9 @@ return new class extends Migration {
             $table->decimal('measured_before_base', 34, 18)->nullable();
             $table->decimal('measured_after_base', 34, 18)->nullable();
             $table->text('note')->nullable();
+
             $table->timestamps();
+
             $table->index(['catalog_measure_id', 'op']);
         });
     }

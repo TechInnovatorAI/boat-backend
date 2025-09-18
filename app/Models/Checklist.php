@@ -16,16 +16,32 @@ class Checklist extends Model
         'is_active'
     ];
 
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
     public function ownerable() {
         return $this->morphTo();
     }
 
-    public function items() {
+    /*
+    public function works() {
+        return $this->hasMany( EventWork::class, 'checklist_id');
+    }
+    */
+
+    public function items()
+    {
         return $this->belongsToMany(
             ChecklistItem::class,
-            'checklist_checklist_items', // pivot table
-            'checklist_id',              // FK to checklist
-            'item_id'                    // FK to checklist_item
-        );
+            'checklist_checklist_items',
+            'checklist_id',
+            'item_id'
+            )
+            ->withPivot('sort_order')
+            ->withTimestamps()
+            ->orderByPivot('sort_order')
+            ->orderBy('checklist_items.id');
     }
+
 }

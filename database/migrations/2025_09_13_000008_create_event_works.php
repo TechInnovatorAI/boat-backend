@@ -8,9 +8,9 @@ return new class extends Migration {
 
     public function up(): void
     {
-        Schema::create('yacht_event_works', function (Blueprint $table) {
+        Schema::create('event_works', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('event_id')->constrained('yacht_events')->cascadeOnDelete();
+            $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->foreignId('action_id')->constrained('catalog_actions')->cascadeOnDelete();
             $table->string('description')->nullable();
             $table->boolean('planned')->default(false);
@@ -23,7 +23,7 @@ return new class extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('yacht_event_works');
+        Schema::dropIfExists('event_works');
     }
 };
 

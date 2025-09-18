@@ -11,7 +11,7 @@ return new class extends Migration {
         Schema::create('catalog_action_models', function (Blueprint $table) {
             $table->id();
             $table->foreignId('catalog_action_id')->constrained('catalog_actions')->cascadeOnDelete();
-            $table->string('model');                // e.g. App\Models\YachtEventWork
+            $table->string('model');                // e.g. App\Models\EventWork
             $table->string('field')->nullable();    // optional
             $table->timestamps();
 

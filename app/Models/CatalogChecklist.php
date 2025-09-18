@@ -12,7 +12,20 @@ class CatalogChecklist extends Model
         'name',
         'description',
         'sort_order',
-
     ];
+
+    public function items()
+    {
+        return $this->belongsToMany(
+            CatalogChecklistItem::class,
+            'catalog_checklist_checklist_items',
+            'checklist_id',
+            'item_id'
+        )
+            ->withPivot('sort_order')
+            ->withTimestamps()
+            ->orderByPivot('sort_order')
+            ->orderBy('catalog_checklist_items.id');
+    }
 
 }

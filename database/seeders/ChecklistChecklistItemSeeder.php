@@ -17,7 +17,20 @@ class ChecklistChecklistItemSeeder extends Seeder
             [
                 'id' => 1,
                 'checklist_id' => 1,
-                'item_id' => 1,
+                'item_id' => 1, // ITEM_1
+                'sort_order' => 1,
+            ],
+            [
+                'id' => 2,
+                'checklist_id' => 1,
+                'item_id' => 2, // ITEM_2
+                'sort_order' => 3,
+            ],
+            [
+                'id' => 3,
+                'checklist_id' => 1,
+                'item_id' => 3, //// ITEM_2
+                'sort_order' => 2,
             ],
         ];
 

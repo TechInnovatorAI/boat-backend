@@ -19,8 +19,12 @@ return new class extends Migration {
             $table->boolean('required')->default(false);
             $table->foreignId('checklist_id')->constrained('catalog_checklists')->cascadeOnDelete();
             $table->foreignId('item_id')->constrained('catalog_checklist_items')->cascadeOnDelete();
+            $table->unsignedInteger('sort_order')->default(1);
 
             $table->timestamps();
+
+            $table->unique(['checklist_id', 'item_id']);
+            $table->index(['checklist_id', 'sort_order']);
         });
     }
 

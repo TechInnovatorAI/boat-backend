@@ -8,23 +8,29 @@ return new class extends Migration {
 
     public function up(): void
     {
-        Schema::create('yacht_event_check_items', function (Blueprint $table) {
+        Schema::create('event_check_items', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('event_id')->constrained('yacht_events')->cascadeOnDelete();
+            $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
+            $table->foreignId('checklist_item_id')->nullable()->constrained('checklist_items')->nullOnDelete();
+            $table->nullableMorphs('targetable');
+
+
             $table->string('label');
             $table->boolean('required')->default(false);
             $table->foreignId('result_status_id')->nullable()->constrained('catalog_statuses')->nullOnDelete();
-           // $table->enum('result', ['pending','pass','fail','na'])->default('pending');
             $table->text('comment')->nullable();
             $table->unsignedInteger('sort_order')->default(0);
+
             $table->timestamps();
+
+            $table->index(['event_id','sort_order']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('yacht_event_check_items');
+        Schema::dropIfExists('event_check_items');
     }
 };
 

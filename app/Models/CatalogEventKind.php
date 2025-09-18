@@ -18,7 +18,7 @@ class CatalogEventKind extends Model
 
     public function events()
     {
-        return $this->hasMany(YachtEvent::class, 'event_kind_id');
+        return $this->hasMany(Event::class, 'event_kind_id');
     }
 
 }
