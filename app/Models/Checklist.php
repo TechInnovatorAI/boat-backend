@@ -24,11 +24,9 @@ class Checklist extends Model
         return $this->morphTo();
     }
 
-    /*
     public function works() {
         return $this->hasMany( EventWork::class, 'checklist_id');
     }
-    */
 
     public function items()
     {

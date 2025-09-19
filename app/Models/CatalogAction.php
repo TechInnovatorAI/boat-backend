@@ -16,4 +16,12 @@ class CatalogAction extends Model
         'is_active',
     ];
 
+    protected $casts = [
+        'is_active' => 'boolean'
+    ];
+
+    public function works()
+    {
+        return $this->hasMany(EventWork::class, 'action_id');
+    }
 }

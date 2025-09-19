@@ -42,4 +42,14 @@ class EventCheckItem extends Model
         return $this->belongsTo(CatalogStatus::class, 'result_status_id');
     }
 
+    public function works()
+    {
+        return $this->hasMany(EventWork::class, 'event_check_item_id');
+    }
+
+    public function effects() // optional, if you added item-level effects
+    {
+        return $this->hasMany(EventEffect::class, 'event_check_item_id');
+    }
+
 }

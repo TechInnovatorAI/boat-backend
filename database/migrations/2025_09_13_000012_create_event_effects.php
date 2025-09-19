@@ -12,6 +12,10 @@ return new class extends Migration {
             $table->id();
 
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
+            $table->foreignId('event_check_item_id')
+                ->nullable()
+                ->constrained('event_check_items')
+                ->nullOnDelete();
             $table->foreignId('catalog_measure_id')->constrained('catalog_measures')->cascadeOnDelete();
             $table->enum('op', ['set','add','subtract','reset']);
             $table->decimal('value', 34, 18)->default(0);
@@ -24,12 +28,13 @@ return new class extends Migration {
             $table->timestamps();
 
             $table->index(['catalog_measure_id', 'op']);
+            $table->index(['event_check_item_id']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('yacht_event_effects');
+        Schema::dropIfExists('event_effects');
     }
 };
 

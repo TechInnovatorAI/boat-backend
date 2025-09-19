@@ -8,6 +8,7 @@ class EventEffect extends Model
 {
     protected $fillable = [
         'event_id',
+        'event_check_item_id',
         'catalog_measure_id',
         'op',
         'value',
@@ -36,4 +37,8 @@ class EventEffect extends Model
         return $this->belongsTo(CatalogUom::class, 'value_uom_id');
     }
 
+    public function eventCheckItem()
+    {
+        return $this->belongsTo(EventCheckItem::class, 'event_check_item_id');
+    }
 }

@@ -8,6 +8,7 @@ class EventWork extends Model
 {
     protected $fillable = [
         'event_id',
+        'event_check_item_id',
         'action_id',
         'description',
         'planned',
@@ -36,5 +37,9 @@ class EventWork extends Model
     public function performedBy()
     {
         return $this->belongsTo(User::class, 'performed_by');
+    }
+
+    public function eventCheckItem() {
+        return $this->belongsTo(EventCheckItem::class, 'event_check_item_id');
     }
 }

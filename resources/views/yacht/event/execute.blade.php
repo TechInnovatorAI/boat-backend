@@ -53,7 +53,7 @@
             </div>
         </div>
 
-        {{-- Items table --}}
+        {{-- Items table (now shows per-item works/effects) --}}
         <div class="rounded-2xl border bg-white shadow">
             <div class="border-b px-6 py-4">
                 <h2 class="text-lg font-medium">Checklist Items</h2>
@@ -65,48 +65,90 @@
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">#</th>
                         <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Item</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Expected</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Input</th>
                         <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Required</th>
                         <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Status</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Result</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Works</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Effects</th>
                         <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Notes</th>
                     </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 bg-white">
                     @forelse ($event->items as $idx => $item)
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 text-sm text-gray-500">{{ $item->sort_order ?? ($idx+1) }}</td>
+                        <tr class="align-top hover:bg-gray-50">
+                            <td class="px-6 py-4 text-sm text-gray-500">{{ $item->sort_order ?? ($idx + 1) }}</td>
+
                             <td class="px-6 py-4">
-                                <div class="text-sm font-medium text-gray-900">{{ $item->title ?? $item->label ?? '—' }}</div>
-                                @if(!empty($item->description))
-                                    <div class="text-sm text-gray-500">{{ $item->description }}</div>
+                                <div class="text-sm font-medium text-gray-900">{{ $item->label ?? '—' }}</div>
+                                @if($item->targetable)
+                                    <div class="text-xs text-gray-500">
+                                        Target: {{ class_basename($item->targetable_type) }} #{{ $item->targetable_id }}
+                                    </div>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 text-sm text-gray-700">{{ $item->expected_value ?? '—' }}</td>
-                            <td class="px-6 py-4 text-sm text-gray-700">{{ $item->input_type ?? 'checkbox' }}</td>
+
                             <td class="px-6 py-4">
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium {{ ($item->required ?? false) ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-50 text-gray-600 border' }}">
-                                        {{ ($item->required ?? false) ? 'Required' : 'Optional' }}
-                                    </span>
+            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium {{ ($item->required ?? false) ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-gray-50 text-gray-600 border' }}">
+              {{ ($item->required ?? false) ? 'Required' : 'Optional' }}
+            </span>
                             </td>
+
                             <td class="px-6 py-4">
-                                    <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium
-                                        @switch($item->status)
-                                            @case('done') bg-emerald-50 text-emerald-700 border-emerald-200 @break
-                                            @case('failed') bg-rose-50 text-rose-700 border-rose-200 @break
-                                            @case('n/a') bg-gray-50 text-gray-600 border-gray-200 @break
-                                            @default bg-amber-50 text-amber-700 border-amber-200
-                                        @endswitch">
-                                        {{ $event->status->name ?? 'error' }}
-                                    </span>
+                                @php $statusName = optional($item->resultStatus)->name ?? 'Pending'; @endphp
+                                <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium
+              @switch(Str::lower($statusName))
+                @case('done') bg-emerald-50 text-emerald-700 border-emerald-200 @break
+                @case('failed') bg-rose-50 text-rose-700 border-rose-200 @break
+                @case('n/a') bg-gray-50 text-gray-600 border-gray-200 @break
+                @default bg-amber-50 text-amber-700 border-amber-200
+              @endswitch">
+              {{ $statusName }}
+            </span>
                             </td>
-                            <td class="px-6 py-4 text-sm text-gray-700">{{ $item->result_value ?? '—' }}</td>
-                            <td class="px-6 py-4 text-sm text-gray-700">{{ $item->notes ?? '—' }}</td>
+
+                            <td class="px-6 py-4 text-sm">
+                                <div class="font-medium">{{ $item->works->count() }} work{{ $item->works->count() === 1 ? '' : 's' }}</div>
+                                @if($item->works->isNotEmpty())
+                                    <ul class="mt-1 space-y-1 text-xs text-gray-600">
+                                        @foreach($item->works as $w)
+                                            <li class="flex items-center justify-between">
+                                                <span>{{ $w->description ?? '—' }}</span>
+                                                <span class="text-[11px] text-gray-500">
+                      @if($w->started_at) started {{ $w->started_at->diffForHumans() }} @endif
+                                                    @if($w->completed_at) • done {{ $w->completed_at->diffForHumans() }} @endif
+                    </span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </td>
+
+                            <td class="px-6 py-4 text-sm">
+                                <div class="font-medium">{{ $item->effects->count() }} effect{{ $item->effects->count() === 1 ? '' : 's' }}</div>
+                                @if($item->effects->isNotEmpty())
+                                    <ul class="mt-1 space-y-1 text-xs text-gray-600">
+                                        @foreach($item->effects as $fx)
+                                            <li class="flex items-center justify-between">
+                    <span>
+                      {{ optional($fx->catalogMeasure)->name ?? '—' }}
+                        @if(!is_null($fx->value))
+                            — {{ $fx->value }} {{ optional($fx->valueUom)->symbol }}
+                        @endif
+                    </span>
+                                                <span class="text-[11px] text-gray-500">
+                      @if(!is_null($fx->measured_after_base)) after*: {{ $fx->measured_after_base }}
+                                                    @endif
+                    </span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </td>
+
+                            <td class="px-6 py-4 text-sm text-gray-700">{{ $item->comment ?? '—' }}</td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="px-6 py-8 text-center text-sm text-gray-500">No items found on this event.</td>
+                            <td colspan="7" class="px-6 py-8 text-center text-sm text-gray-500">No items found on this event.</td>
                         </tr>
                     @endforelse
                     </tbody>
@@ -114,62 +156,4 @@
             </div>
         </div>
 
-        {{-- Optional: Works & Effects --}}
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div class="rounded-2xl border bg-white shadow">
-                <div class="border-b px-6 py-4">
-                    <h2 class="text-lg font-medium">Works</h2>
-                </div>
-                <ul class="divide-y divide-gray-100">
-                    @forelse($event->works as $work)
-                        <li class="px-6 py-4">
-                            <div class="flex items-start justify-between">
-                                <div>
-                                    <div class="text-sm font-medium text-gray-900">{{ $work->title ?? ('Action #'.$work->id) }}</div>
-                                    @if($work->description)
-                                        <p class="text-sm text-gray-600 mt-1">{{ $work->description }}</p>
-                                    @endif
-                                    <div class="mt-2 text-xs text-gray-500 space-x-3">
-                                        <span>Status: {{ $work->status ?? 'pending' }}</span>
-                                        @if($work->performed_by) <span>By: #{{ $work->performed_by }}</span> @endif
-                                    </div>
-                                </div>
-                                <div class="text-xs text-gray-500 text-right space-y-1">
-                                    @if($work->started_at) <div>Started: {{ $work->started_at }}</div> @endif
-                                    @if($work->completed_at) <div>Done: {{ $work->completed_at }}</div> @endif
-                                </div>
-                            </div>
-                        </li>
-                    @empty
-                        <li class="px-6 py-6 text-sm text-gray-500">No works.</li>
-                    @endforelse
-                </ul>
-            </div>
-
-            <div class="rounded-2xl border bg-white shadow">
-                <div class="border-b px-6 py-4">
-                    <h2 class="text-lg font-medium">Effects</h2>
-                </div>
-                <ul class="divide-y divide-gray-100">
-                    @forelse($event->effects as $fx)
-                        <li class="px-6 py-4">
-                            <div class="text-sm font-medium text-gray-900">{{ $fx->title ?? ('Effect #'.$fx->id) }}</div>
-                            @if($fx->notes)
-                                <p class="text-sm text-gray-600 mt-1">{{ $fx->notes }}</p>
-                            @endif
-                            <div class="mt-2 text-xs text-gray-500 space-x-3">
-                                @if(!is_null($fx->severity)) <span>Severity: {{ $fx->severity }}</span> @endif
-                                @if(!is_null($fx->value)) <span>Value: {{ $fx->value }} {{ optional($fx->valueUom)->symbol }}</span> @endif
-                                @if(!is_null($fx->measured_before_base)) <span>Before*: {{ $fx->measured_before_base }}</span> @endif
-                                @if(!is_null($fx->measured_after_base)) <span>After*: {{ $fx->measured_after_base }}</span> @endif
-                            </div>
-                        </li>
-                    @empty
-                        <li class="px-6 py-6 text-sm text-gray-500">No effects.</li>
-                    @endforelse
-                </ul>
-                <div class="px-6 py-3 text-xs text-gray-400">* base units</div>
-            </div>
-        </div>
-    </div>
 </x-user-layout>

@@ -13,7 +13,7 @@ class Event extends Model
         'event_kind_id',
         'title',
         'status_id',
-        'checklist_template_id',
+        'checklist_id',
         'created_by',
         'assigned_to',
         'notes',

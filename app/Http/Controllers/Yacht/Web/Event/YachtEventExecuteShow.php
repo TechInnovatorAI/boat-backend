@@ -11,6 +11,13 @@ class YachtEventExecuteShow
 {
     public function __invoke(User $user, Yacht $yacht, Event $event)
     {
+
+        // Safety: ensure the event is for this yacht
+        abort_if(
+            $event->eventable_type !== Yacht::class || (int)$event->eventable_id !== (int)$yacht->id,
+            404
+        );
+
         // Eager-load relations for the execute page
         $event->load([
             'eventable',
@@ -22,6 +29,11 @@ class YachtEventExecuteShow
             'kind',
             'createdBy',
             'assignee',
+            'items.resultStatus',
+            'items.targetable',
+            'items.works.performedBy',
+            'items.effects.measure',
+            'items.effects.valueUom',
         ]);
 
         // Basic progress stats

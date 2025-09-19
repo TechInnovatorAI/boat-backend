@@ -10,13 +10,9 @@ class YachtChecklistIndex
 {
     public function __invoke(User $User, Yacht $yacht)
     {
-        $userId = auth()->id();
-        $yachtId = $yacht->id;
+        $checklists = Checklist::withCount('items')->get();
 
-        $checklists = Checklist::all();
-
-
-        return view('yacht.event.create', [
+        return view('yacht.checklist.index', [
             'checklists' => $checklists,
             'yacht' => $yacht,
             'user' => $User,

@@ -88,6 +88,7 @@ use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\UserSubscriptionsController;
 use App\Http\Controllers\Yacht\Web\Checklist\YachtChecklistIndex;
 use App\Http\Controllers\Yacht\Web\Checklist\YachtChecklistSelectForm;
+use App\Http\Controllers\Yacht\Web\Checklist\CloneChecklistToEvent;
 use App\Http\Controllers\Yacht\Web\Checklist\YachtChecklistSelectSubmit;
 use App\Http\Controllers\Yacht\Web\Checklist\YachtChecklistShow;
 use App\Http\Controllers\Yacht\Web\Crew\YachtCrewIndex;
@@ -595,8 +596,11 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/mea
 
 #region Yacht Checklists
 Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/checklist'], function () {
+    Route::get('/',YachtChecklistIndex::class)->name('yacht.checklist.index');
     Route::get('/select',YachtChecklistSelectForm::class)->name('yacht.checklist.select.form');
     Route::post('/select',YachtChecklistSelectSubmit::class)->name('yacht.checklist.select.submit');
+    Route::get('/{checklist}',YachtChecklistShow::class)->name('yacht.checklist.show');
+    Route::get('/{checklist}/clone',CloneChecklistToEvent::class)->name('yacht.checklist.clone-to-event');
     Route::get('/{checklist}',YachtChecklistShow::class)->name('yacht.checklist.show');
 });
 #endregion
@@ -604,7 +608,7 @@ Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/che
 #region Yacht Events
 Route::group(['middleware' => 'auth', 'prefix' => 'user/{user}/yacht/{yacht}/events'], function () {
     Route::get('/',YachtEventIndex::class)->name('yacht.event.index');
-    Route::get('/create',      YachtEventCreate::class)->name('yacht.event.create');
+    Route::get('/create',YachtEventCreate::class)->name('yacht.event.create');
     Route::get('/{event}/execute', YachtEventExecuteShow::class)->name('yacht.event.execute');
 });
 #endregion

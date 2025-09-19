@@ -66,6 +66,7 @@ class DatabaseSeeder extends Seeder
             CatalogMeasureUomSeeder::class,
             CatalogMeasureModelSeeder::class,
             CatalogEventKindSeeder::class,
+            CatalogActionSeeder::class,
             // Requirements
             ReqGroupSeeder::class,
             ReqNodeSeeder::class,
