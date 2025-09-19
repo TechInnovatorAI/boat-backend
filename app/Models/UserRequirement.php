@@ -29,7 +29,7 @@ class UserRequirement extends Model
 
     public function status()
     {
-        return $this->belongsTo(Status::class);
+        return $this->belongsTo(CatalogStatus::class);
     }
 
     public function specifications()
@@ -39,7 +39,7 @@ class UserRequirement extends Model
 
     public function requirementCategory()
     {
-        return $this->belongsToMany(RequirementCategory::class, 'requirement_category');
+        return $this->belongsToMany(ReqGroup::class, 'requirement_category');
     }
 
 }

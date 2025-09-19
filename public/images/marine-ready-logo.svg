@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="600" height="240">
+  <!-- Circle background -->
+  <circle cx="40" cy="40" r="34" fill="none" stroke="#0A2A4A" stroke-width="4"/>
+  
+  <!-- Waves -->
+  <path d="M14 54c6 0 6 6 12 6s6-6 12-6 6 6 12 6 6-6 12-6" 
+        fill="none" stroke="#12B3A6" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Hull with bow protruding -->
+  <path d="M15 45c10-1 22-3 32-6 8-2 14-3 22-3 7 0 14 1 21 3 
+           2 1 4 2 4 3 0 1-2 2-4 3-7 2-14 3-21 3-7 1-12 2-20 3
+           -6 1-13 2-20 2"
+        fill="#0A2A4A"/>
+  
+  <!-- Wheelhouse -->
+  <path d="M72 34 h14 a6 6 0 0 1 6 6 v2 h-28 v-2 a6 6 0 0 1 6-6 z" fill="#0A2A4A"/>
+  
+  <!-- Protruding bow -->
+  <path d="M103 39 l12 4 -12 4" fill="#0A2A4A"/>
+  
+  <!-- Text -->
+  <g transform="translate(110,49)">
+    <text x="0" y="0" font-size="22" font-weight="700"
+          font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial">
+      <tspan fill="#0A2A4A">MARINE </tspan>
+      <tspan fill="#12B3A6">READY</tspan>
+    </text>
+  </g>
+</svg>

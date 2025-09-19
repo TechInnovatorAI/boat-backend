@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use App\Models\User;
 use App\Models\UserSettings;
@@ -141,7 +142,7 @@ class AuthController extends Controller
             try {
                 $verify_token = base64_encode(Str::random(40));
 
-                /* Deprecated - no longer supported by firebase
+                /* Deprecated - no longer supported by firebase - REPLACE WITH NEW APPROACH
                 $shortLink = ResponseHelper::generateVerificationDeepLink($verify_token);
                 */
 
@@ -179,8 +180,8 @@ class AuthController extends Controller
                  Mail::to(trim($request->email))->send(new Verification($shortLink));
                 */
                 $deepLink = ResponseHelper::generateVerificationDeepLink($verify_token);
- 
-// Send email with the deep link  
+
+// Send email with the deep link
 Mail::raw("
 Hello!
 
@@ -312,7 +313,7 @@ Best regards,
 {
     $token = $request->query('token');
     $screen = $request->query('screen', 'emailVerify');
-    
+
     if (!$token) {
         return Redirect::to(env("APP_WEB_URL") . "/verify/?verified=false&error=missing_token");
     }
@@ -369,7 +370,7 @@ Best regards,
      *     ),
      *     @OA\Response(
      *       response=422,
-     *       description="Invalid or expire token."
+     *       description="Invalid or expired token."
      *     ),
      * )
      */
@@ -481,8 +482,10 @@ Best regards,
      */
     public function login(Request $request)
     {
-        $input = $request->all();
-        $validator = Validator::make($input, [
+// TO DO: remove commented (codrin) code after testing.
+//        $input = $request->all();
+//        $validator = Validator::make($input, [
+        $validator = Validator::make($request->all(), [
             'email' => 'required|email',
             'password' => 'required|string',
             'device_type' => 'required'
@@ -491,32 +494,31 @@ Best regards,
         if ($validator->fails()) {
             return $this->api_response([], false, $validator->errors()->first(), 422, 'entityMissing');
         } else {
-            $userCount = User::where([['email', '=', $request->email]])->get();
+            // $userCount = User::where([['email', '=', $request->email]])->get(); Returns collection NOT single user
+            // model
+            $user = User::where('email', $request->email)->first(); // returns single user model
 
-            if (empty($userCount) || count($userCount) === 0) {
-                $apiMessage = trans('Incorrect details email. Please try again.');
-
+            // if (empty($userCount) || count($userCount) === 0) {
+            if (!$user) {
+                $apiMessage = trans('Incorrect email. Please try again.');
                 return $this->api_response([], false, $apiMessage, 422, 'invalidCredential');
             }
 
-            $user = $userCount[0];
-
+            // $user = $userCount[0];
             if ($user->signin_method !== 'basic') {
                 $apiMessage = trans('This account exists with a different login method.');
-
                 return $this->api_response([], false, $apiMessage, 422, 'ssoAccountExist');
             }
 
-//            if ($user->password !== bcrypt($request->password)) {
-            if (!\Illuminate\Support\Facades\Hash::check($request->password, $user->password)) {
+            // if ($user->password !== bcrypt($request->password)) {
+            if (!Hash::check($request->password, $user->password)) {
                 $apiMessage = trans('Incorrect pw details. Please try again.');
-
                 return $this->api_response([], false, $apiMessage, 422, 'invalidCredential');
             }
 
-            if ($user->status === 0) {
+            if ($user->status === 0) { // TO DO investigate why we have a status === 0 that can be found via an email
+                //. i.e. if status = 0 THEN account should/must be deleted?
                 $apiMessage = trans('This account is deactivated.');
-
                 return $this->api_response([], false, $apiMessage, 422, 'accountDeactivated');
             }
 
@@ -527,15 +529,13 @@ Best regards,
 
          //   $user->medical_condition = Diagnose::where('user_id', $user->id)->get();
 
-            if ($user->email_verified_at || $request->device_type === 'wordpress') {
-                unset($user->password);
-
-                $apiMessage = trans('Sign in successfully.');
-
+// remove special case of bypassing email verification for wordpress: if ($user->email_verified_at || $request->device_type ==='wordpress') {
+            if ($user->email_verified_at) { //allowed to proceed IF email verified
+                unset($user->password); // remove PW from $user object before API response.
+                $apiMessage = trans('Sign in successful.');
                 return $this->api_response(['user' => $user, 'token' => $token], true, $apiMessage, 200);
             } else {
                 $apiMessage = trans('Please validate your email first.');
-
                 return $this->api_response([], false, $apiMessage, 200);
             }
         }
@@ -617,7 +617,8 @@ Best regards,
 
                 if ($request->apple_hidden) {
                     $user->email = $request->email;
-                    $user->social_temp_email = $request->email;
+                // TODO: delete social_temp_email from controller and delete from DB
+                //  $user->social_temp_email = $request->email;
                 } else {
                     $user->email = $request->email;
                 }
@@ -650,7 +651,7 @@ Best regards,
                 //     break;
                 // }
 
-                $user->password = bcrypt('dummypass');
+                $user->password = bcrypt('dummypass'); // TO DO: change to hash
 
                 $saveUser = $user->save();
 
@@ -792,27 +793,28 @@ Best regards,
             'email' => 'required|email',
         ]);
 
+        // 1. Validate Request
         if ($validator->fails()) {
             return $this->api_response([], false, $validator->errors()->first(), 422, 'error');
         } else {
             $userCount = User::where([['email', '=', $request->email]])->get();
 
+            // 2. Get Regex Password rules
             $configuration = AppConfiguration::select('value')->where('key', 'password_rules')->first();
 
+            // 3. If email NOT in DB THEN return 'email' + 'regex'
             if (empty($userCount) || count($userCount) === 0) {
-                $data = [];
+                $data = ['email' => $request->email];
                 $apiMessage = trans('Email is available.');
 
                 if ($configuration) {
-
                     $data['password_rules'] = json_decode($configuration['value'], true);
                 }
-
-                return $this->api_response(['email' => $request->email], true, $apiMessage, 200);
+                return $this->api_response($data, true, $apiMessage, 200);
             }
 
             $user = $userCount[0];
-
+            // 4. If signin_method NOT basic THEN return error
             if ($user->signin_method !== 'basic') {
                 $apiMessage = trans('This account exists with a different login method.');
 
@@ -947,7 +949,7 @@ Best regards,
                // Mail::to(trim($email))->send(new ForgotPassword($shortLink, $userName));
                       // Generate deep link using your ResponseHelper
         $deepLink = ResponseHelper::generateForgetPasswordDeepLink($reset_token);
-        
+
         // Send email with deep link (similar to verification email)
         Mail::raw("
 Hello!

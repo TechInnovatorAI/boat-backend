@@ -12,9 +12,11 @@ return new class extends Migration {
     {
         Schema::create('yacht_system_items', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+
             $table->foreignId('yacht_system_id')->constrained('yacht_systems')->onDelete('cascade');
             $table->foreignId('item_id')->nullable()->constrained('catalog_items')->onDelete('set null');
+
+            $table->timestamps();
         });
     }
 

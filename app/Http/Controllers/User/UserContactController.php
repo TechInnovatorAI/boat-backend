@@ -1,0 +1,217 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Models\Country;
+use App\Models\Language;
+use App\Models\Team;
+use App\Models\User;
+use App\Models\UserContact;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
+
+class UserContactController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    /**
+     *  User List Page.
+     */
+    public function index(Request $request)
+    {
+
+        $contacts = UserContact::with('contactable')
+            ->where('user_id', auth()->id())
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('user.contact.index', compact('contacts'));
+    }
+
+    public function show($id)
+    {
+        $contact = UserContact::with('contactable')
+            ->where('user_id', auth()->id())
+            ->where('id', $id)
+            ->firstOrFail();
+
+        return view('user.contact.show', compact('contact'));
+    }
+
+    public function create()
+    {
+
+
+        $countries = Country::all();
+        $languages = Language::all();
+//        $roles = Role::pluck('name', 'name')->all();
+        $roles = Role::all();
+        $teams = Team::all();
+
+        return view('user.create', [
+            'roles' => $roles,
+            'countries' => $countries,
+            'languages' => $languages,
+            'teams' => $teams
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:6|max:20',
+            'country_id' => 'required|integer|exists:countries,id',
+            'language_id' => 'required|integer|exists:languages,id',
+            'roles' => 'required',
+            'current_team_id' => 'required|integer|exists:teams,id',
+        ]);
+
+        $user = User::create(
+            [
+                'first_name' => $request->first_name,
+                'last_name' => $request->last_name,
+                'email' => $request->email,
+                'password' => bcrypt($request->password),
+                'country_id' => $request->country_id,
+                'language_id' => $request->language_id,
+                'current_team_id' => $request->current_team_id
+            ]);
+
+        // Set the team ID for Spatie's multi-team support
+        setPermissionsTeamId($request->get('current_team_id'));
+
+        // Assign the role to the user
+        $user->syncRoles($request->roles);
+
+        // Retrieve the role(s) and assign their permissions to the user
+        $roles = Role::whereIn('name', (array)$request->roles)->where('team_id', $request->current_team_id)->get();
+
+        foreach ($roles as $role) {
+            $user->syncPermissions($role->permissions); // Assign all permissions from the role
+        }
+
+        return redirect('/users/' . $user->id)->with('success', 'User created successfully.')->with($validated);
+    }
+
+    public function addRoleToUser($id)
+    {
+        $user = User::findorFail($id);
+        $roles = Role::get(); // Get all roles
+        $teams = Team::all(); // Get all teams
+
+        $userRoles = DB::table('model_has_roles')
+            ->where('model_has_roles.model_id', $id)
+            ->pluck('model_has_roles.role_id', 'model_has_roles.role_id')
+            ->toArray();
+
+        $userTeams = DB::table('model_has_roles')
+            ->where('model_has_roles.model_id', $id)
+            ->pluck('model_has_roles.team_id', 'model_has_roles.team_id')
+            ->toArray();
+
+        return view('admin.user.add-roles', [
+            'user' => $user,
+            'roles' => $roles,
+            'teams' => $teams,
+            'userRoles' => $userRoles,
+            'userTeams' => $userTeams
+        ]);
+    }
+
+    public function giveRoleToUser(Request $request, User $id)
+    {
+        $user = $id;
+
+        $validated = $request->validate([
+            'team_id' => 'required|array', // Ensure team_id is an array
+            'team_id.*' => 'integer|exists:teams,id', // Validate each team ID
+            'roles' => 'required|array', // Ensure roles are an array
+//            'roles.*' => 'string|exists:roles,id', // Validate each role name
+        ]);
+
+
+        // Loop through each selected team and assign roles
+        foreach ($request->team_id as $teamId) {
+            // Set team ID for Spatie's multi-team support
+            setPermissionsTeamId($teamId);
+
+            // Clear existing roles for the team to avoid conflicts
+            $user->syncRoles([]);
+
+            // Flatten the roles array for this team and ensure it's only a simple array of role names
+            $rolesForTeam = array_key_exists($teamId, $request->roles) ? $request->roles[$teamId] : [];
+
+            // Assign roles to the user for this team
+            if (!empty($rolesForTeam)) {
+                // Get the roles for the current team
+                $roles = Role::whereIn('name', $rolesForTeam)
+                    ->where('team_id', $teamId)
+                    ->get();
+
+                // Assign roles and their permissions for this team
+                foreach ($roles as $role) {
+                    $user->assignRole($role);
+                    $user->syncPermissions($role->permissions);  // Assign all permissions from the role
+                }
+            }
+        }
+
+        // Redirect after roles and permissions have been updated
+        return redirect('/users/' . $user->ID)
+            ->with('success', 'Roles successfully assigned.')
+            ->with($validated);
+    }
+
+    public function edit($id)
+    {
+        $user = User::findOrFail($id);
+        $userRoles = $user->roles->pluck('name', 'name')->all();
+        $countries = Country::all();
+        $languages = Language::all();
+
+        return view('user.edit', [
+            'user' => $user,
+            'userRoles' => $userRoles,
+            'countries' => $countries,
+            'languages' => $languages
+        ]);
+    }
+
+    public function update(Request $request, User $user)
+    {
+        $request->validate([
+            'title' => 'string|nullable|max:255',
+            'first_name' => 'string|nullable|max:255',
+            'last_name' => 'string|nullable|max:255',
+            'display_name' => 'string|nullable|max:255',
+            'dob' => 'nullable|date',
+            'country_id' => 'required|exists:countries,id',
+            'gender' => 'string|nullable|in:male,female',
+            'language_id' => 'required|integer|exists:languages,id',
+        ]);
+
+        $validated = $request->all();
+        $user->update($validated);
+
+        return redirect('/users' . $user->id)->with([
+            'status' => 'User updated successfully'
+        ]);
+
+    }
+
+    public function destroy($id)
+    {
+        $user = User::findOrFail($id);
+        $user->delete();
+        return redirect('/users')->with('status', 'User deleted successfully.');
+    }
+
+}

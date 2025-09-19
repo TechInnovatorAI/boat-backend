@@ -28,33 +28,33 @@ class RolesTableSeeder extends Seeder
         $roles = [
             [
                 'name' => 'Master Administrator',
-                'team_id' => $adminTeam->id, // Admin Team
-                'guard_name' => 'web',
+                'team_id' => $adminTeam->id, // admin Team
+                'guard_name' => 'Web',
             ],
             [
                 'name' => 'Customer Service',
-                'team_id' => $adminTeam->id, // Admin Team
-                'guard_name' => 'web',
+                'team_id' => $adminTeam->id, // admin Team
+                'guard_name' => 'Web',
             ],
             [
                 'name' => 'Owner',
                 'team_id' => $llanreathTeam->id, // Llanreath
-                'guard_name' => 'web',
+                'guard_name' => 'Web',
             ],
             [
                 'name' => 'Captain',
                 'team_id' => $llanreathTeam->id, // Llanreath
-                'guard_name' => 'web',
+                'guard_name' => 'Web',
             ],
             [
                 'name' => 'Navigator',
                 'team_id' => $llanreathTeam->id, // Llanreath
-                'guard_name' => 'web',
+                'guard_name' => 'Web',
             ],
             [
                 'name' => 'Medic',
                 'team_id' => $llanreathTeam->id, // Llanreath
-                'guard_name' => 'web',
+                'guard_name' => 'Web',
             ],
         ];
 

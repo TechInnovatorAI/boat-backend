@@ -1,5 +1,4 @@
-@extends('layouts.main')
-@section('page')
+<x-user-layout>
 
 <div id="page-wrapper">
 	<div class="row">
@@ -45,9 +44,8 @@
 		<!-- /.col-lg-12 -->
 	</div>
 </div>
-@include('unit-conversion/modal-add-unit-conversion')
+@include('admin.unit-conversion/modal-add-unit-conversion')
 <input type="hidden" name="_token" id="csrf_id" value="{{ csrf_token() }}">
 <script src="{{asset('js/unit-conversion/list.js')}}"></script>
-@endsection
-@section('foot')
-@endsection
+
+	</x-user-layout>

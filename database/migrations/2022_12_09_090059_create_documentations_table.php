@@ -13,11 +13,13 @@ return new class extends Migration {
   public function up() {
     Schema::create('documentations', function (Blueprint $table) {
       $table->id();
+
       $table->string('folder', 255)->nullable();
       $table->string('title', 255)->nullable();
       $table->string('branch', 255)->nullable();
       $table->string('tag', 255)->nullable();
       $table->string('sha', 255)->nullable();
+
       $table->timestamps();
     });
     \DB::statement("ALTER TABLE `documentations` ADD `content` LONGBLOB NULL DEFAULT NULL AFTER `title`;");

@@ -109,6 +109,11 @@ class User extends Authenticatable
 
     public function yachts()
     {
+        return $this->hasMany(Yacht::class);
+    }
+
+    public function yachtMember()
+    {
         return $this->hasMany(YachtUser::class);
     }
 
@@ -142,5 +147,10 @@ class User extends Authenticatable
     public function documents()
     {
         return $this->morphMany(CatalogDocument::class, 'documentable');
+    }
+
+    public function performs()
+    {
+        return $this->hasMany(EventWork::class, 'performed_by');
     }
 }

@@ -1,23 +1,5 @@
 <?php
 
-use App\Http\Controllers\API\RequirementsController;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
-|
-*/
-
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\SocialiteController;
-
 use App\Http\Controllers\API\AppController;
 use App\Http\Controllers\API\AppVersionController;
 use App\Http\Controllers\API\AssayController;
@@ -27,20 +9,26 @@ use App\Http\Controllers\API\ConsentController;
 use App\Http\Controllers\API\ConsentNoAuthController;
 use App\Http\Controllers\API\CountryController;
 use App\Http\Controllers\API\DiagnoseController;
+use App\Http\Controllers\API\GoogleInAppController;
 use App\Http\Controllers\API\ImageController;
 use App\Http\Controllers\API\JiraController;
 use App\Http\Controllers\API\LanguageController;
 use App\Http\Controllers\API\ProductController;
 use App\Http\Controllers\API\ProductNoAuthController;
+use App\Http\Controllers\API\PubSubController;
 use App\Http\Controllers\API\ReportsController;
+use App\Http\Controllers\API\RequirementsController;
 use App\Http\Controllers\API\ResultController;
+use App\Http\Controllers\API\StripeController;
 use App\Http\Controllers\API\ThemeController;
 use App\Http\Controllers\API\UnitController;
 use App\Http\Controllers\API\UserController;
-use App\Http\Controllers\API\PubSubController;
-use App\Http\Controllers\API\GoogleInAppController;
-use App\Http\Controllers\API\StripeController;
-
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SocialiteController;
+use App\Http\Controllers\Yacht\Api\YachtMake;
+use App\Http\Controllers\Yacht\Api\YachtCreateStore;
+use App\Http\Controllers\Yacht\Api\YachtModel;
+use Illuminate\Support\Facades\Route;
 
 // Route::get('/welcome', ['as' => 'welcome', 'uses' => 'App\Http\Controllers\ASDController@viewWelcome']);
 // Route::get('/user_not_logged', ['as' => 'user_not_logged', 'uses' => 'App\Http\Controllers\ASDController@userNotLogged']);
@@ -53,9 +41,10 @@ use App\Http\Controllers\API\StripeController;
 Route::post('/check-email', [AuthController::class, 'checkEmail']);
 
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/resend-email-verification', [AuthController::class, 'resendEmailVerification']);
-Route::post('/login', [AuthController::class, 'login']);
 Route::post('/email-verify', [AuthController::class, 'emailVerify']);
+Route::post('/resend-email-verification', [AuthController::class, 'resendEmailVerification']);
+
+Route::post('/login', [AuthController::class, 'login']);
 Route::post('/login-sso', [AuthController::class, 'loginSSO']);
 
 Route::post('/forget-password', [AuthController::class, 'forgetPassword']);
@@ -103,7 +92,7 @@ Route::get('/yacht-requirements', [RequirementsController::class, 'yachtRequirem
 #endregion
 
 #region Protected
-Route::group(['middleware' => ['api']], function () {
+Route::group(['middleware' => ['api', 'auth:api']], function () {
 
     #region AuthController
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -215,8 +204,25 @@ Route::group(['middleware' => ['api']], function () {
     Route::post('/contact-us', [UserController::class, 'contactUs']);
     #endregion
 
+    #region Yacht Controller
+    Route::get('/yacht/makes', YachtMake::class);
+    Route::get('/yacht/models/{make}', YachtModel::class);
+    Route::post('/yacht/create', YachtCreateStore::class);
+
+});
+
+#endregion
+
+
+# region Yacht measure lookup
+Route::prefix('yacht/api')->group(function () {
+    Route::get('kinds/{kind}/measures', [\App\Http\Controllers\Yacht\Api\MeasureLookupController::class, 'measuresByKind']);
+    Route::get('measures/{measure}/uoms', [\App\Http\Controllers\Yacht\Api\MeasureLookupController::class, 'uomsForMeasure']);
 });
 #endregion
+
+#endregion
+
 
 #region unprotected
 

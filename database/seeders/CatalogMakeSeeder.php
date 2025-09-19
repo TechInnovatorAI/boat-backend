@@ -16,7 +16,7 @@ class CatalogMakeSeeder extends Seeder
         $catalogMakes = [
             [
                 'id' => 1,
-                'catalog_company_id' => 5,
+                'catalog_company_id' => 6,
                 'name' => 'Bering',
             ],
 

@@ -13,13 +13,15 @@ return new class extends Migration {
 	public function up() {
 		Schema::create('countries', function (Blueprint $table) {
 			$table->id();
+
 			$table->string('name');
 			$table->string('alpha_2');
 			$table->string('alpha_3');
 			$table->string('code');
 			$table->integer('region');
 			$table->integer('subregion');
-			$table->timestamps();
+
+            $table->timestamps();
 		});
 	}
 

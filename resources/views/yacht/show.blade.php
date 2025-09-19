@@ -3,9 +3,9 @@
 
         <!-- Breadcrumb -->
         <nav class="text-gray-500 mb-4 space-x-1">
-            <a href="/user/dashboard" class="hover:underline">Home</a>
+            <a href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}" class="hover:underline">Home</a>
             <span>&gt;</span>
-            <a href="/user/yacht" class="hover:underline">My Yachts</a>
+            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">Yachts</a>
             <span>&gt;</span>
             <span class="text-gray-700">{{ $yacht->name }}</span>
         </nav>
@@ -16,36 +16,43 @@
 
         <!-- Header -->
         <div class="flex items-center justify-between mb-4">
-            <h2>Yacht: {{ $yacht->name }}</h2>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">MV {{ $yacht->name }}</h2>
             <div class="space-x-2">
-                <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
+                <a href="{{ route('yacht.edit', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Edit</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/edit/') }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-red-500 rounded hover:bg-red-600">Delete</a>
             </div>
         </div>
 
+        <!-- Buttons -->
         <div class="flex items-center justify-between mb-4">
-            <!-- Buttons-->
             <div class="space-x-2">
-                <a href="{{ url('user/yacht/' . $yacht->id .'/system/') }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Systems</a>
+                <!-- Button>System>Parents Nodes-->
+                <a href="{{ route('yacht.system.parents', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">System Parents</a>
+                <!-- Button>Systems-->
+                <a href="{{ route('yacht.system.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">System All</a>
+                <!-- Button>Events-->
+                <a href="{{ route('yacht.event.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Events</a>
+                <!-- Button>Measures-->
+                <a href="{{ route('yacht.measure.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
+                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Measures</a>
+                <!-- Button>Crew-->
                 <a href="{{ url('user/yacht/' . $yacht->id .'/crew/') }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Crew</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/documents/') }}"
+                <!-- Documents -->
+                <a href="{{ route('yacht.document.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Documents</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/documents/') }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Manuals</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/crew/') }}"
+                <!-- Checklists -->
+                <a href="{{ route('yacht.checklist.index', ['user' => $userId, 'yacht' => $yacht->id]) }}"
                    class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Checklists</a>
-                <a href="{{ url('user/yacht/' . $yacht->id .'/crew/') }}"
-                   class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700">Contracts</a>
             </div>
         </div>
 
         <hr class="mb-6">
 
-        <!-- Yacht Information Group via item  id-->
+        <!-- Yacht Information -->
         <div class="space-y-4 text-gray-700">
 
             <!-- Yacht Id -->
@@ -58,6 +65,12 @@
             <div class="flex">
                 <span class="w-48 font-medium">Name:</span>
                 <span>{{ $yacht->name ?? '' }}</span>
+            </div>
+
+            <!-- Type -->
+            <div class="flex">
+                <span class="w-48 font-medium">Type:</span>
+                <span>{{ $yacht->type ?? '' }}</span>
             </div>
 
             <!-- Yacht Item -->
@@ -75,13 +88,13 @@
             <!-- Yacht Model -->
             <div class="flex">
                 <span class="w-48 font-medium">Model:</span>
-                <span>{{ $yacht->model ?? '' }}</span>
+                <span>{{ $yacht->model2 ?? '' }}</span>
             </div>
 
             <!-- Yacht Manufacturer -->
             <div class="flex">
                 <span class="w-48 font-medium">Manufacturer:</span>
-                <span>{{ $yacht->manufacturer ?? '' }}</span>
+                <span>{{ $yacht->manufacturer2 ?? '' }}</span>
             </div>
 
             <!-- Yacht Country -->

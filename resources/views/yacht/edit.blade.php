@@ -1,12 +1,14 @@
 <x-user-layout>
-    <section class="my-4 mx-4">
-        <!-- Breadcrumb -->
-        <div class="py-1">
-            <a href="/user/dashboard">Home</a>
-            <a href="/user/yacht">&#62; My Yachts</a>
-            <a href="'{{'/user/yacht/' . $yacht->id}}">&#62; {{ $yacht->name }} </a>&#62; Edit</a>
+    <section class="py-6 px-8 max-w-8xl mx-auto bg-white ">
 
-        </div>
+        <!-- Breadcrumb -->
+        <nav class="text-gray-500 mb-4 space-x-1">
+            <a href="{{ route('user.dashboard.index', ['user' => auth()->id()]) }}" class="hover:underline">Home</a>
+            <span>&#62;</span>
+            <a href="{{ route('fleet.index', ['user' => auth()->id()]) }}" class="hover:underline">My Yachts</a>
+            <span>&#62;</span>
+            <a href="{{route('yacht.show', ['user' => auth()->id(), 'yacht' => $yacht->id]) }}"> {{ $yacht->name }} </a>&#62; Edit</a>
+        </nav>
 
         <!-- Page Heading -->
         <div>
@@ -15,7 +17,7 @@
 
         <!-- Edit Yacht Form -->
         <div class="my-4 ">
-            <form method="POST" action="{{ route('user.yacht.update', $yacht->id) }}">
+            <form method="POST" action="{{ route('yacht.update', ['user' => $userId, 'yacht' => $yacht->id]) }}">
                 @csrf  <!-- CSRF protection -->
                 @method('PUT')
 
@@ -45,7 +47,7 @@
                                 name="make_id"
                                 required
                         >
-                            <option value="" disabled selected>{{ $yacht->yachtModel->make->make }}</option>
+                            <option value="" disabled selected>{{ $yacht->catalogModel }}</option>
                             @foreach($yachtMakes as $make)
                                 <option value="{{ $make->id }}">{{ $make->make }}</option>
                             @endforeach
@@ -65,7 +67,7 @@
                                 required
                                 disabled
                         >
-                            <option value="" disabled selected>{{ $yacht->yachtModel->model }}</option>
+                            <option value="" disabled selected>{{ $yacht->yachtModel }}</option>
                         </select>
                         <button
                                 type="button"
@@ -79,7 +81,7 @@
 
                 <!-- Button -->
                 <button type="submit" class="btn-yt1">Save</button>
-                <a href="{{ route('user.yacht.show', $yacht->id) }}" class="btn-yt1">
+                <a href="{{ route('yacht.show', ['user' => $userId, 'yacht' => $yacht->id]) }}" class="btn-yt1">
                     Cancel
                 </a>
 

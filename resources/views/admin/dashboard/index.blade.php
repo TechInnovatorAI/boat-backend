@@ -112,12 +112,5 @@
             </span>
         </x-card>
 
-        <!-- Units of Measure  -->
-        <x-card href="{{ url('unit-conversions/list') }}">
-            <h4 class="grow">Units Conversion</h4>
-            <span>
-                <div class="huge pr-6">{{$unit_conversion_count}}</div>
-            </span>
-        </x-card>
 
 </x-admin-layout>

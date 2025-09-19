@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\CatalogItem;
+use App\Models\SpcNodeType;
 use App\Models\Clause;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -20,7 +21,7 @@ class CatalogItemSeeder extends Seeder
                 'name' => 'Gardner, 8L3B',
                 'make_id' => 2,
                 'model_id' => 3,
-                'type_id' => 2, // can be deleted - replaced by specification_node_id
+                'spc_node_type_id' => 2, // can be deleted - replaced by specification_node_id
                 'system_id' => 1,// can be deleted - replaced by specification_node_id which traces to systems.
             ],
             [
@@ -28,7 +29,7 @@ class CatalogItemSeeder extends Seeder
                 'name' => 'Bering 65',
                 'make_id' => 1,
                 'model_id' => 1,
-                'type_id' => 1,
+                'spc_node_type_id' => 1,
             ],
 
             [
@@ -36,42 +37,42 @@ class CatalogItemSeeder extends Seeder
                 'name' => 'Bering 72',
                 'make_id' => 1,
                 'model_id' => 2,
-                'type_id' => 1,
+                'spc_node_type_id' => 1,
             ],
             [
                 'id' => 4,
                 'name' => 'Milford Haven Pilot Boat',
                 'make_id' => 3, // custom
                 'model_id' => 4, // custom
-                'type_id' => 1, // yacht
+                'spc_node_type_id' => 1, // yacht
             ],
             [
                 'id' => 5,
                 'name' => 'Milford Haven Pilot Boat',
                 'make_id' => 3, // custom
                 'model_id' => 4, // custom
-                'type_id' => 1, // yacht
+                'spc_node_type_id' => 1, // yacht
             ],
             [
                 'id' => 6,
                 'name' => 'Air Inlet Manifold Assembly (L3/14/78)',
                 'make_id' => 3, // custom
                 'model_id' => 4, // custom
-                'type_id' => 1, // yacht
+                'spc_node_type_id' => 1, // yacht
             ],
             [
                 'id' => 7,
                 'name' => 'Air Inlet Manifold Assembly (L3/14/13)',
                 'make_id' => 3, // custom
                 'model_id' => 4, // custom
-                'type_id' => 1, // yacht
+                'spc_node_type_id' => 1, // yacht
             ],
             [
                 'id' => 8,
                 'name' => 'Air Inlet Manifold Assembly (L3/14/14)',
                 'make_id' => 3, // custom
                 'model_id' => 4, // custom
-                'type_id' => 1, // yacht
+                'spc_node_type_id' => 1, // yacht
             ],
         ];
 

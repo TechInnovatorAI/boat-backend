@@ -9,9 +9,11 @@ return new class extends Migration {
     {
         Schema::create('yacht_users', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('yacht_id')->constrained('yachts')->onDelete('cascade');
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('status_id', 255)->nullable(); // application status
+
             $table->timestamps();
         });
     }

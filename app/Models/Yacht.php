@@ -9,10 +9,13 @@ class Yacht extends Model
     protected $fillable = [
         'user_id',
         'name',
-        'model_id',
+        'spc_node_type_id',
         'item_id',
         'country_id',
+        'catalog_model_id',
         'build_date',
+        'country_id',
+        'uom_system'
     ];
 
     protected $casts = [
@@ -32,12 +35,17 @@ class Yacht extends Model
      */
     public function catalogModel() // this must NOT be called Model as this is a reserved term in laravel and functions will not work
     {
-        return $this->belongsTo(CatalogModel::class, 'model_id');
+        return $this->belongsTo(CatalogModel::class, 'catalog_model_id');
     }
 
-    public function catalogItem() //
+   /* public function catalogItem() //
     {
-        return $this->belongsTo(CatalogItem::class, 'item_id');
+        return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id');
+    }*/
+
+    public function spcType() //
+    {
+        return $this->belongsTo(SpcNodeType::class, 'spc_node_type_id');
     }
 
     public function country()
@@ -55,13 +63,34 @@ class Yacht extends Model
         return $this->hasMany(YachtUser::class);
     }
 
-    public function specSystem()
+    public function measurements()
     {
-        return $this->hasMany(UserSystemNode::class);
+        return $this->hasMany(Measure::class);
     }
+
+    public function documentNodes()
+    {
+        return $this->hasMany(YachtSystemNode::class)
+            ->whereIn('spc_node_type_id', [13, 14]);
+    }
+
+    public function events() {
+        return $this->morphMany(Event::class, 'eventable');
+    }
+
 
     public function documents()
     {
-        return $this->morphMany(CatalogDocument::class, 'documentable');
+        return $this->morphMany(spcNodeType::class, 'documentable');
     }
+    public function yachtSystemNodes()
+    {
+        return $this->hasMany(YachtSystemNode::class, 'yacht_id');
+    }
+
+    public function parents()
+    {
+        return $this->hasMany(YachtSystemNode::class)
+            ->whereNull('parent_id');
+}
 }

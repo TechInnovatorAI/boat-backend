@@ -12,12 +12,14 @@ return new class extends Migration {
     {
         Schema::create('catalog_models', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('company_id')->nullable()->constrained('catalog_companies')->onDelete('set null');
             $table->foreignId('make_id')->constrained('catalog_makes')->onDelete('cascade');
             $table->string('name')->nullable(); // optional additional detail
-            $table->string('type_id')->constrained('catalog_types')->onDelete('cascade'); // optional additional detail
+            $table->foreignId('spc_node_type_id')->constrained('spc_node_types')->onDelete('cascade'); // optional additional detail
             $table->boolean('is_custom')->default(false);
             $table->foreignId('created_by_user_id')->nullable()->constrained('users')->onDelete('set null');
+
             $table->timestamps();
         });
     }

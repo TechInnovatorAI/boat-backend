@@ -12,14 +12,17 @@ return new class extends Migration {
     {
         Schema::create('yachts', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('name', 255)->nullable(); // user defined boat name
             $table->foreignId('item_id')->nullable()->constrained('catalog_items')->onDelete('set null');
-            $table->foreignId('type_id')->nullable()->constrained('catalog_types')->onDelete('set null');
+            $table->foreignId('catalog_model_id')->nullable()->constrained('catalog_models')->onDelete('set null');
+//            $table->foreignId('spc_node_type_id')->nullable()->constrained('spc_node_types')->onDelete('set null');
             $table->date('build_date')->nullable();
             $table->foreignId('country_id')->nullable()->constrained('countries')->onDelete('set null');
             $table->boolean('is_recruiting')->default(false);
+            $table->enum('uom_system', ['metric','imperial'])->default('metric');
+            $table->timestamps();
         });
     }
 
