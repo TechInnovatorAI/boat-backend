@@ -38,6 +38,6 @@ class Country extends Model
     // Define the inverse of the relationship with yachts
     public function yachts()
     {
-        return $this->hasMany(Yacht::class, 'country_of_origin_id');
+        return $this->hasMany(Yacht::class, 'country_id');
     }
 }

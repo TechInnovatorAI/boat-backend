@@ -30,11 +30,11 @@ class Specification extends Model
 
     public function status()
     {
-        return $this->belongsTo(Status::class);
+        return $this->belongsTo(CatalogStatus::class);
     }
 
     public function requirements()
     {
-        return $this->belongsToMany(Requirement::class, 'requirement_specification');
+        return $this->belongsToMany(UserRequirement::class, 'requirement_specification');
     }
 }

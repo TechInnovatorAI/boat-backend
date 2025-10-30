@@ -51,7 +51,9 @@ class User extends Authenticatable
         'subscriber_id',
         'country_id',
         'language_id',
-        'current_team_id'
+        'current_team_id',
+        'signin_method',
+        'verify_token'
     ];
 
     /**
@@ -72,6 +74,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'reset_hash_expiry' => 'datetime',
     ];
 
     public function country()
@@ -88,7 +91,7 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Team::class, 'current_team_id', 'id');
     }
-    
+
     public function userImage()
     {
         return $this->hasOne('App\Models\Image', 'profile_img');
@@ -104,4 +107,50 @@ class User extends Authenticatable
         return $this->belongsToMany(Team::class, 'model_has_teams', 'user_id', 'team_id');
     }
 
+    public function yachts()
+    {
+        return $this->hasMany(Yacht::class);
+    }
+
+    public function yachtMember()
+    {
+        return $this->hasMany(YachtUser::class);
+    }
+
+    public function contacts()
+    {
+        return $this->morphedByMany(User::class, 'contactable', 'user_contacts')
+            ->withTimestamps();
+    }
+
+    public function companyContacts()
+    {
+        return $this->morphedByMany(CatalogCompany::class, 'contactable', 'user_contacts')
+            ->withTimestamps();
+    }
+
+    public function addedByUsers()
+    {
+        return $this->morphToMany(User::class, 'contactable', 'user_contacts');
+    }
+
+    public function getDisplayNameAttribute(): string
+    {
+        return "{$this->first_name} {$this->last_name}";
+    }
+
+    public function getContactTypeAttribute(): string
+    {
+        return 'Person';
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(CatalogDocument::class, 'documentable');
+    }
+
+    public function performs()
+    {
+        return $this->hasMany(EventWork::class, 'performed_by');
+    }
 }

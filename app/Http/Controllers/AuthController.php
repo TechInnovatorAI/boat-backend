@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use App\Models\User;
 use App\Models\UserSettings;
@@ -141,7 +142,7 @@ class AuthController extends Controller
             try {
                 $verify_token = base64_encode(Str::random(40));
 
-                /* Deprecated - no longer supported by firebase
+                /* Deprecated - no longer supported by firebase - REPLACE WITH NEW APPROACH
                 $shortLink = ResponseHelper::generateVerificationDeepLink($verify_token);
                 */
 
@@ -164,7 +165,7 @@ class AuthController extends Controller
                 $token = $user->createToken('API Register')->accessToken;
 
                 $userSettings = new UserSettings;
-                $userSettings->user_id = $user->ID;
+                $userSettings->user_id = $user->id;
                 $saveUserSettings = $userSettings->save();
 
                 /* deprecated - mailwizz server not implemented / mailing solution to be evaluated
@@ -176,8 +177,28 @@ class AuthController extends Controller
                         $user->save();
                     }
                 }
-                Mail::to(trim($request->email))->send(new Verification($shortLink));
+                 Mail::to(trim($request->email))->send(new Verification($shortLink));
                 */
+                $deepLink = ResponseHelper::generateVerificationDeepLink($verify_token);
+
+// Send email with the deep link
+Mail::raw("
+Hello!
+
+Welcome to " . env('APP_NAME', 'PURI') . "!
+
+Please verify your email address by clicking one of the links below:
+ 
+Web Browser: {$deepLink['deeplink_url']}
+
+This link will expire in 24 hours.
+
+Best regards,
+" . env('APP_NAME', 'PURI') . " Team
+", function ($message) use ($request) {
+    $message->to($request->email)
+            ->subject('Welcome! Please Verify Your Email - ' . env('APP_NAME', 'PURI'));
+});
 
             } catch (\Throwable $e) {
                 Log::error($e->getMessage() . " Line no:" . $e->getLine() . " File:" . $e->getFile());
@@ -254,10 +275,28 @@ class AuthController extends Controller
                 return $this->api_response([], false, $apiMessage, 200);
             }
             try {
-                $verify_token = $user->verify_token;
-                $shortLink = ResponseHelper::generateVerificationDeepLink($verify_token);
+               // $verify_token = $user->verify_token;
+               // $shortLink = ResponseHelper::generateVerificationDeepLink($verify_token);
+                 $verify_token = $user->verify_token;
+            $deepLink = ResponseHelper::generateVerificationDeepLink($verify_token);
 
-                Mail::to(trim($request->email))->send(new Verification($shortLink));
+            // Send raw email with deep link
+            Mail::raw("
+Hello!
+
+Please verify your email address by clicking one of the links below:
+
+Web Browser: {$deepLink['deeplink_url']}
+
+This link will expire in 24 hours.
+
+Best regards,
+" . env('APP_NAME', 'PURI') . " Team
+            ", function ($message) use ($request) {
+                $message->to($request->email)
+                        ->subject('Verify Your Email Address - ' . env('APP_NAME', 'PURI'));
+            });
+               // Mail::to(trim($request->email))->send(new Verification($shortLink));
             } catch (\Throwable $e) {
                 Log::error($e->getMessage() . " Line no:" . $e->getLine() . " File:" . $e->getFile());
                 return $this->api_response([], false, 'Internal error occurred. Please contact administrator.', 500);
@@ -266,25 +305,56 @@ class AuthController extends Controller
 
             unset($user->password);
 
-            return $this->api_response(['user' => $user], true, $apiMessage, 200);
+            return $this->api_response(['user' => $user,'deep_link' => $deepLink], true, $apiMessage, 200);
         }
     }
 
-    public function verify()
-    {
-        $token = $_GET['token'];
-        $user = User::where('verify_token', $token)->first();
+   public function verify(Request $request)
+{
+    $token = $request->query('token');
+    $screen = $request->query('screen', 'emailVerify');
 
-        if (!empty($user)) {
-            $user->verify_token = null;
-            $user->email_verified_at = now();
-            $user->save();
-
-            return Redirect::to(env("APP_WEB_URL") . "/verify/?verified=true");
-        }
-
-        return Redirect::to(env("APP_WEB_URL") . "/verify/?verified=false");
+    if (!$token) {
+        return Redirect::to(env("APP_WEB_URL") . "/verify/?verified=false&error=missing_token");
     }
+
+    $user = User::where('verify_token', $token)->first();
+
+    if (!empty($user)) {
+        // Verify the user
+        // $user->verify_token = null;
+        // $user->email_verified_at = now();
+        // $user->save();
+
+        // Instead of redirecting to web, serve deep link redirect page
+        $customScheme = "cat0app://verify?token=" . urlencode($token) . "&screen=" . urlencode($screen) . "&verified=true";
+        $fallbackUrl = env("APP_WEB_URL") . "/verify/?verified=true";
+
+        return response()->view('deeplink', [
+            'customScheme' => $customScheme,
+            'fallbackUrl' => $fallbackUrl,
+            'type' => 'verify',
+            'token' => $token,
+            'screen' => $screen,
+            'verified' => true,
+            'message' => 'Email verified successfully! Opening app...'
+        ]);
+    }
+
+    // Token invalid/expired - also serve deep link redirect page
+    $customScheme = "cat0app://verify?token=" . urlencode($token) . "&screen=" . urlencode($screen) . "&verified=false";
+    $fallbackUrl = env("APP_WEB_URL") . "/verify/?verified=false";
+
+    return response()->view('deeplink', [
+        'customScheme' => $customScheme,
+        'fallbackUrl' => $fallbackUrl,
+        'type' => 'verify',
+        'token' => $token,
+        'screen' => $screen,
+        'verified' => false,
+        'message' => 'Invalid or expired verification link. Please try again.'
+    ]);
+}
 
     /**
      * @OA\Post(
@@ -300,7 +370,7 @@ class AuthController extends Controller
      *     ),
      *     @OA\Response(
      *       response=422,
-     *       description="Invalid or expire token."
+     *       description="Invalid or expired token."
      *     ),
      * )
      */
@@ -412,8 +482,10 @@ class AuthController extends Controller
      */
     public function login(Request $request)
     {
-        $input = $request->all();
-        $validator = Validator::make($input, [
+// TO DO: remove commented (codrin) code after testing.
+//        $input = $request->all();
+//        $validator = Validator::make($input, [
+        $validator = Validator::make($request->all(), [
             'email' => 'required|email',
             'password' => 'required|string',
             'device_type' => 'required'
@@ -422,31 +494,31 @@ class AuthController extends Controller
         if ($validator->fails()) {
             return $this->api_response([], false, $validator->errors()->first(), 422, 'entityMissing');
         } else {
-            $userCount = User::where([['email', '=', $request->email]])->get();
+            // $userCount = User::where([['email', '=', $request->email]])->get(); Returns collection NOT single user
+            // model
+            $user = User::where('email', $request->email)->first(); // returns single user model
 
-            if (empty($userCount) || count($userCount) === 0) {
-                $apiMessage = trans('Incorrect details. Please try again.');
-
+            // if (empty($userCount) || count($userCount) === 0) {
+            if (!$user) {
+                $apiMessage = trans('Incorrect email. Please try again.');
                 return $this->api_response([], false, $apiMessage, 422, 'invalidCredential');
             }
 
-            $user = $userCount[0];
-
+            // $user = $userCount[0];
             if ($user->signin_method !== 'basic') {
                 $apiMessage = trans('This account exists with a different login method.');
-
                 return $this->api_response([], false, $apiMessage, 422, 'ssoAccountExist');
             }
 
-            if ($user->password !== bcrypt($request->password)) {
-                $apiMessage = trans('Incorrect details. Please try again.');
-
+            // if ($user->password !== bcrypt($request->password)) {
+            if (!Hash::check($request->password, $user->password)) {
+                $apiMessage = trans('Incorrect pw details. Please try again.');
                 return $this->api_response([], false, $apiMessage, 422, 'invalidCredential');
             }
 
-            if ($user->status === 0) {
+            if ($user->status === 0) { // TO DO investigate why we have a status === 0 that can be found via an email
+                //. i.e. if status = 0 THEN account should/must be deleted?
                 $apiMessage = trans('This account is deactivated.');
-
                 return $this->api_response([], false, $apiMessage, 422, 'accountDeactivated');
             }
 
@@ -455,17 +527,15 @@ class AuthController extends Controller
             $user->device_token = $request->device_token;
             $user->save();
 
-            $user->medical_condition = Diagnose::where('user_id', $user->id)->get();
+         //   $user->medical_condition = Diagnose::where('user_id', $user->id)->get();
 
-            if ($user->email_verified_at || $request->device_type === 'wordpress') {
-                unset($user->password);
-
-                $apiMessage = trans('Sign in successfully.');
-
+// remove special case of bypassing email verification for wordpress: if ($user->email_verified_at || $request->device_type ==='wordpress') {
+            if ($user->email_verified_at) { //allowed to proceed IF email verified
+                unset($user->password); // remove PW from $user object before API response.
+                $apiMessage = trans('Sign in successful.');
                 return $this->api_response(['user' => $user, 'token' => $token], true, $apiMessage, 200);
             } else {
                 $apiMessage = trans('Please validate your email first.');
-
                 return $this->api_response([], false, $apiMessage, 200);
             }
         }
@@ -547,7 +617,8 @@ class AuthController extends Controller
 
                 if ($request->apple_hidden) {
                     $user->email = $request->email;
-                    $user->social_temp_email = $request->email;
+                // TODO: delete social_temp_email from controller and delete from DB
+                //  $user->social_temp_email = $request->email;
                 } else {
                     $user->email = $request->email;
                 }
@@ -580,7 +651,7 @@ class AuthController extends Controller
                 //     break;
                 // }
 
-                $user->password = bcrypt('dummypass');
+                $user->password = bcrypt('dummypass'); // TO DO: change to hash
 
                 $saveUser = $user->save();
 
@@ -615,7 +686,7 @@ class AuthController extends Controller
                 } */
 
                 $userSettings = new UserSettings;
-                $userSettings->user_id = $user->ID;
+                $userSettings->user_id = $user->id;
                 $saveUserSettings = $userSettings->save();
 
                 if (isset($saveUser) && isset($saveUserSettings)) {
@@ -722,27 +793,28 @@ class AuthController extends Controller
             'email' => 'required|email',
         ]);
 
+        // 1. Validate Request
         if ($validator->fails()) {
             return $this->api_response([], false, $validator->errors()->first(), 422, 'error');
         } else {
             $userCount = User::where([['email', '=', $request->email]])->get();
 
+            // 2. Get Regex Password rules
             $configuration = AppConfiguration::select('value')->where('key', 'password_rules')->first();
 
+            // 3. If email NOT in DB THEN return 'email' + 'regex'
             if (empty($userCount) || count($userCount) === 0) {
-                $data = [];
+                $data = ['email' => $request->email];
                 $apiMessage = trans('Email is available.');
 
                 if ($configuration) {
-
                     $data['password_rules'] = json_decode($configuration['value'], true);
                 }
-
-                return $this->api_response(['email' => $request->email], true, $apiMessage, 200);
+                return $this->api_response($data, true, $apiMessage, 200);
             }
 
             $user = $userCount[0];
-
+            // 4. If signin_method NOT basic THEN return error
             if ($user->signin_method !== 'basic') {
                 $apiMessage = trans('This account exists with a different login method.');
 
@@ -873,9 +945,31 @@ class AuthController extends Controller
                 }
 
                 // Send email with reset password link
-                $shortLink = ResponseHelper::generateForgetPasswordDeepLink($reset_token);
-                Mail::to(trim($email))->send(new ForgotPassword($shortLink, $userName));
+               // $shortLink = ResponseHelper::generateForgetPasswordDeepLink($reset_token);
+               // Mail::to(trim($email))->send(new ForgotPassword($shortLink, $userName));
+                      // Generate deep link using your ResponseHelper
+        $deepLink = ResponseHelper::generateForgetPasswordDeepLink($reset_token);
 
+        // Send email with deep link (similar to verification email)
+        Mail::raw("
+Hello!
+
+You requested to reset your password for " . env('APP_NAME', 'PURI') . ".
+
+Please reset your password by clicking one of the links below:
+
+Web Browser: {$deepLink['deeplink_url']}
+
+This link will expire in 24 hours.
+
+If you didn't request this, please ignore this email.
+
+Best regards,
+" . env('APP_NAME', 'PURI') . " Team
+        ", function ($message) use ($request) {
+            $message->to($request->email)
+                    ->subject('Reset Your Password - ' . env('APP_NAME', 'PURI'));
+        });
                 $apiMessage = trans('Reset password link sent successfully on your email address.');
 
                 return $this->api_response([], true, $apiMessage, 200);

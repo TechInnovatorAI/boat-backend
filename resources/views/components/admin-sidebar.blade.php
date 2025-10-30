@@ -24,14 +24,12 @@
                     </ul>
                 </details>
 
-                <!-- Requirements Group -->
-                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
-                    <summary class="text-gray-800">Requirements</summary>
-                    <ul class="nav-second-level">
-                        <li><a href={{ route('requirement.category.index') }} class="">&#8226; Requirements</a></li>
-                        <li><a href={{ route('regulations.index') }} class="">&#8226; Regulations</a></li>
-                    </ul>
-                </details>
+                <!-- Design Group -->
+                <li><a href={{ route('admin.yacht.index') }} class="">Yachts</a></li>
+                <li><a href={{ route('requirement.group.index') }} class="">Requirements</a></li>
+                <li><a href={{ route('specification.group.index') }} class="">Specifications</a></li>
+                <li><a href={{ route('uom.index') }} class="">UOM</a></li>
+                <li><a href={{ route('model.measure.index') }} class="">SpcNodeType Measure</a></li>
 
                 <!-- Results Group -->
                 <details class="block p-2 rounded-md border border-gray-300 shadow-md">
@@ -72,8 +70,7 @@
                     <summary class="text-gray-800">Master Data</summary>
                     <ul class="nav-second-level">
                         <li><a href="/database-tables">&#8226; Database</a></li>
-                        <li><a href="/units/list">&#8226; Unit of Measure</a></li>
-                        <li><a href="/unit-conversions/list">&#8226; Conversions</a></li>
+
                         <li><a href="/language-text/list">&#8226; Descriptions</a></li>
                         <li><a href="/master-assay/list">&#8226; Master Assay</a></li>
                         <li><a href="/diagnoses-illness/list">&#8226; Medical Conditions</a></li>

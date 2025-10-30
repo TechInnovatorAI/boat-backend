@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Status;
+use App\Models\CatalogStatus;
 use Illuminate\Http\Request;
 
 class StatusController
@@ -34,7 +34,7 @@ class StatusController
     /**
      * Display the specified resource.
      */
-    public function show(Status $stauts)
+    public function show(CatalogStatus $stauts)
     {
         //
     }
@@ -42,7 +42,7 @@ class StatusController
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Status $stauts)
+    public function edit(CatalogStatus $stauts)
     {
         //
     }
@@ -50,7 +50,7 @@ class StatusController
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Status $stauts)
+    public function update(Request $request, CatalogStatus $stauts)
     {
         //
     }
@@ -58,7 +58,7 @@ class StatusController
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Status $stauts)
+    public function destroy(CatalogStatus $stauts)
     {
         //
     }

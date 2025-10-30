@@ -21,8 +21,18 @@
                         <li><a href="{{ url('teams') }}" class="">&#8226; Teams</a></li>
                         <li><a href="{{ url('roles') }}" class="">&#8226; Roles</a></li>
                         <li><a href="{{ url('permissions') }}" class="">&#8226; Permissions</a></li>
+                        <li><a href="{{ url('user/contact') }}" class="">&#8226; Contacts</a></li>
+
                     </ul>
                 </details>
+
+                <!-- Yacht Group -->
+                <div class="block p-2 rounded-md border border-gray-300 shadow-md">
+                    <div class="text-gray-800">Fleet</div>
+                    <ul class="nav nav-second-level">
+                        <a href="{{ route('fleet.index', $userId = auth()->id()) }}" class="">&#8226; Fleet</a>
+                    </ul>
+                </div>
 
                 <!-- Requirements Group -->
                 <details class="block p-2 rounded-md border border-gray-300 shadow-md">
@@ -38,16 +48,6 @@
                     <ul class="nav-second-level">
                         <li><a href="/user/requirements">&#8226; Specifications</a></li>
                         <li><a href="/user/requirements">&#8226; Yacht</a></li>
-                    </ul>
-                </details>
-
-                <!-- Yacht Group -->
-                <details class="block p-2 rounded-md border border-gray-300 shadow-md">
-                    <summary class="text-gray-800">Yacht</summary>
-                    <ul class="nav nav-second-level">
-                        <li><a href="{{'/user/yacht' }}" class="">&#8226; Yachts</a></li>
-                        <li><a href="/results/list" class="">&#8226; Yachts</a></li>
-                        <li><a href="/results-master-assay/list" class="">&#8226; Results x Assay</a></li>
                     </ul>
                 </details>
 

@@ -5,7 +5,7 @@ namespace Database\Factories;
 use App\Models\Country;
 use App\Models\Language;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use app\Models\Regulation;
+use app\Models\ReqItem;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Clause>

@@ -12,11 +12,13 @@ return new class extends Migration {
 	 */
 	public function up() {
 		Schema::create('products_affiliates', function (Blueprint $table) {
-			$table->id();
-      $table->integer('product_id');
-      $table->integer('affiliate_id');
-			$table->string('url');
-			$table->timestamps();
+            $table->id();
+
+            $table->integer('product_id');
+            $table->integer('affiliate_id');
+            $table->string('url');
+
+            $table->timestamps();
 		});
 	}
 

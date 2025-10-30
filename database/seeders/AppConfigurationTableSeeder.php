@@ -15,7 +15,7 @@ class AppConfigurationTableSeeder extends Seeder {
 	public function run() {
 		AppConfiguration::truncate();
 
-		$defaultRules = '{"rule1": "^(?=.*?[#?!@$%^&*-])","rule2": "^(?=.*?[#?!@$%^&*-])","rule3": "^(?=.*[a-z])","rule4": "^(abc|bcd|cde|def|efg|fgh|ghi|hij|ijk|jkl|klm|lmn|mno|nop|opq|pqr|qrs|rst|stu|tuv|uvw|vwx|wxy|xyz|012|123|234|345|456|567|678|789)"}';
+		$defaultRules = '{"rule1": "^(?=.*?[#?!@$%^&*-])","rule2": "^(?=.*[a-z])","rule3": "^(?!.*(abc|bcd|cde|def|efg|fgh|ghi|hij|ijk|jkl|klm|lmn|mno|nop|opq|pqr|qrs|rst|stu|tuv|uvw|vwx|wxy|xyz|012|123|234|345|456|567|678|789))"}';
 
 		$appConfigurations = [
 			['key' => 'app_status', 'value' => 1],

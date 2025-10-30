@@ -8,7 +8,7 @@ use App\Models\Result;
 use App\Models\ResultMasterAssay;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Models\Unit;
+use App\Models\CatalogUom;
 
 class ReportsController extends Controller
 {
@@ -74,7 +74,7 @@ class ReportsController extends Controller
                     foreach ($articles as $articlesItem) {
                         $articleObj = $articlesItem;
 
-                        $articleObj->uom = Unit::find($articlesItem->unit_id);
+                        $articleObj->uom = CatalogUom::find($articlesItem->unit_id);
                         $newArticles[] = $articleObj;
                     }
                 }
